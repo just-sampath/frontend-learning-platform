@@ -8,6 +8,8 @@ const startedProgress = {
   startedAt: '2026-08-23T10:00:00.000Z',
   updatedAt: '2026-08-23T10:00:00.000Z',
   completedDayIds: [],
+  completedAtByDay: {},
+  profile: { name: '', targetRole: 'Frontend developer' },
   stageByDay: {},
   checklist: {},
   questionAttempts: {},
@@ -64,8 +66,8 @@ test.describe('started learner', () => {
     await expect(page.getByRole('heading', { name: 'Finish your current day first' })).toBeVisible();
   });
 
-  test('roadmap, projects, interview bank, and settings remain usable without horizontal page overflow', async ({ page }) => {
-    for (const link of ['Roadmap', 'Projects', 'Interview', 'Guides', 'Settings']) {
+  test('primary pages remain usable without horizontal page overflow', async ({ page }) => {
+    for (const link of ['Summary', 'Roadmap', 'Projects', 'Interview', 'Guides', 'Settings']) {
       await page.getByRole('link', { name: link, exact: true }).click();
       await expect(page.locator('#main-content')).toBeVisible();
       await expectNoSeriousAccessibilityViolations(page);
@@ -79,6 +81,11 @@ test.describe('started learner', () => {
         await expectNoSeriousAccessibilityViolations(page);
       }
 
+      if (link === 'Summary') {
+        await expect(page.getByRole('heading', { name: 'Learning summary' })).toBeVisible();
+        await expect(page.getByRole('region', { name: 'Completion activity calendar' })).toBeVisible();
+      }
+
       const pageOverflows = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
       expect(pageOverflows, `${link} page has horizontal overflow`).toBe(false);
     }
@@ -90,5 +97,13 @@ test.describe('started learner', () => {
     await page.getByRole('button', { name: 'Export progress' }).click();
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toBe('frontend-fieldbook-progress.json');
+  });
+
+  test('exports a shareable summary SVG', async ({ page }) => {
+    await page.getByRole('link', { name: 'Summary', exact: true }).click();
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Export summary' }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toMatch(/^frontend-fieldbook-summary-\d{4}-\d{2}-\d{2}\.svg$/);
   });
 });

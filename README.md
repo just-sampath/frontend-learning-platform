@@ -11,6 +11,7 @@ The Today page always opens the first unfinished day. A date change does not ski
 - Interactive pass criteria, interview practice, notes, and retrospectives
 - Locked future work with read-only previews for every week and day
 - List and connected-chart roadmap layouts with direct day-plan inspection
+- Learning summary with dated activity, current and best streaks, profile details, and SVG export
 - Project milestone requirements, working guides, and fixture viewer
 - Versioned local progress with JSON export, import, and reset
 - Typed Markdown-to-JSON compiler for any selected set of weeks
@@ -103,4 +104,4 @@ The workflow installs dependencies, generates all 14 weeks, validates the genera
 
 ## Progress data
 
-The app stores only curriculum progress under the versioned key `frontend-fieldbook:progress:v1`. It does not send answers to a server. The learner should export a progress file before clearing site data or changing devices.
+The app stores the learner profile and curriculum progress under the versioned key `frontend-fieldbook:progress:v1`. It does not send answers to a server. The learner should export a progress file before clearing site data or changing devices. Summary SVG files are for sharing and cannot restore progress.

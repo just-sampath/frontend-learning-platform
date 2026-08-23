@@ -111,6 +111,10 @@ describe('beginner flow', () => {
     await user.click(screen.getByRole('button', { name: 'Mark day complete' }));
 
     expect(await screen.findByRole('heading', { name: 'Meaningful content structure' })).toBeVisible();
+    const stored = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) ?? '{}') as {
+      completedAtByDay?: Record<string, string>;
+    };
+    expect(stored.completedAtByDay?.['week-01-day-01']).toMatch(/^\d{4}-\d{2}-\d{2}T/);
   });
 
   it('keeps a completed day review read-only', async () => {
@@ -161,5 +165,27 @@ describe('beginner flow', () => {
     expect(screen.getByRole('button', { name: 'Chart' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('list', { name: '14-week chart roadmap' })).toBeVisible();
     expect(screen.getByRole('region', { name: 'Week 2 day preview' })).toBeVisible();
+  });
+
+  it('saves learner profile details from the summary page', async () => {
+    seedStartedProgress();
+    window.location.hash = '#/summary';
+    const user = userEvent.setup();
+    renderApp();
+
+    expect(await screen.findByRole('heading', { name: 'Learning summary' })).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'Edit profile' }));
+    await user.type(screen.getByRole('textbox', { name: 'Name' }), 'Maya Rao');
+    const role = screen.getByRole('textbox', { name: 'Target role' });
+    await user.clear(role);
+    await user.type(role, 'React developer');
+    await user.click(screen.getByRole('button', { name: 'Save profile' }));
+
+    expect(screen.getByRole('heading', { name: 'Maya Rao' })).toBeVisible();
+    expect(screen.getByText('React developer')).toBeVisible();
+    const stored = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) ?? '{}') as {
+      profile?: { name: string; targetRole: string };
+    };
+    expect(stored.profile).toEqual({ name: 'Maya Rao', targetRole: 'React developer' });
   });
 });

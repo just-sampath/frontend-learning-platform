@@ -209,5 +209,12 @@ test('complete learner flow stays usable across the responsive matrix', async ({
     await page.getByRole('button', { name: 'Mark day complete' }).click();
     await expect(page.getByRole('heading', { name: 'Meaningful content structure' })).toBeVisible();
     await expectHealthyViewport(page, `${viewport.name} next day`);
+
+    await page.getByRole('link', { name: 'Summary', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Learning summary' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Completion activity calendar' })).toBeVisible();
+    await expect(page.locator('.summary-metric').filter({ hasText: 'Current streak' })).toContainText('1 day');
+    await expectHealthyViewport(page, `${viewport.name} summary`);
+    await capture(page, viewport.name, '11-summary');
   }
 });

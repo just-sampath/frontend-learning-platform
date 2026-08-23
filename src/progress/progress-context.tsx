@@ -3,6 +3,7 @@ import {
   createEmptyProgress,
   loadStoredProgress,
   saveStoredProgress,
+  type LearnerProfile,
   type Progress,
   type QuestionAttempt
 } from './progress';
@@ -13,6 +14,7 @@ type ProgressActions = {
   setChecklist: (checklistId: string, checked: boolean) => void;
   setQuestionAttempt: (questionId: string, attempt: QuestionAttempt) => void;
   setReflection: (fieldId: string, value: string) => void;
+  setProfile: (profile: LearnerProfile) => void;
   completeDay: (dayId: string) => void;
   replaceProgress: (progress: Progress) => void;
   resetProgress: () => void;
@@ -69,13 +71,24 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
           reflections: { ...current.reflections, [fieldId]: value }
         }));
       },
-      completeDay: (dayId) => {
+      setProfile: (profile) => {
         update((current) => ({
           ...current,
-          completedDayIds: current.completedDayIds.includes(dayId)
-            ? current.completedDayIds
-            : [...current.completedDayIds, dayId]
+          profile
         }));
+      },
+      completeDay: (dayId) => {
+        update((current) => {
+          if (current.completedDayIds.includes(dayId)) return current;
+          return {
+            ...current,
+            completedDayIds: [...current.completedDayIds, dayId],
+            completedAtByDay: {
+              ...current.completedAtByDay,
+              [dayId]: new Date().toISOString()
+            }
+          };
+        });
       },
       replaceProgress: (replacement) => {
         const next = stamp(replacement);

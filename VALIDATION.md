@@ -9,13 +9,13 @@ The repository contains the complete 14-week Markdown handbook and the checked-i
 Two-week sample-path digest:
 
 ```text
-sha256:6fc25ebaada0eac0671a28a9d4b688301adaa110f3c1ed350f81257f9bc20943
+sha256:ca5192b453be7f33b21ee33615914de4a8099ef9ba5d2ee81e1d2d3e25b3d8b0
 ```
 
 Checked-in full-curriculum digest:
 
 ```text
-sha256:6292e1413b64e5b4a13c3a9227d047c41eb68eebbcc91c84829b1c302a3b18a5
+sha256:d03e4a4edc2903ca3fc4b851209a360ced79bae6aa14946b018ac7e951ac6d8e
 ```
 
 ## Content compiler
@@ -41,18 +41,18 @@ The final full-source run found and repaired three input defects before it passe
 ## Automated code checks
 
 - Strict TypeScript project checks passed.
-- Six Vitest files passed with 36 parser, unit, and integration tests.
+- Seven Vitest files passed with 42 parser, unit, and integration tests.
 - The Vitest workers explicitly disable Node's experimental global Web Storage so JSDOM owns `localStorage` consistently across supported Node versions.
 - The production Vite build passed with React 19.2.7.
-- The Playwright runner discovered all 10 desktop/mobile project cases without configuration or compilation errors.
+- The Playwright runner discovered all 12 desktop/mobile project cases without configuration or compilation errors.
 
 Production build sizes from the final build:
 
 | Asset | Raw | Gzip |
 |---|---:|---:|
-| JavaScript | 471.18 kB | 139.12 kB |
-| CSS | 36.96 kB | 7.95 kB |
-| HTML | 0.58 kB | 0.34 kB |
+| JavaScript | 488.34 kB | 144.63 kB |
+| CSS | 44.42 kB | 9.27 kB |
+| HTML | 0.65 kB | 0.38 kB |
 
 ## Browser checks
 
@@ -68,6 +68,10 @@ The browser suite covers:
 - Future week and future day previews without exposing future work controls
 - The removal of the former Roadmap row action
 - Progress export
+- Learner profile persistence and backward-compatible progress loading
+- Dated completion activity, current and best streak calculations, and a 52-week calendar
+- Accessible text equivalents for the activity grid
+- Shareable SVG summary export and favicon packaging
 - Horizontal page overflow on primary pages
 
 Axe scans run on onboarding, Today, the review stage, both Roadmap layouts, Projects, Interview, Guides, and Settings. The deployment workflow treats any serious or critical finding as a failure.
@@ -85,7 +89,7 @@ An additional production-build flow passed at eight explicit CSS viewport sizes:
 | Balanced workspace | 1536 x 864 |
 | Wide workspace | 1920 x 950 |
 
-At every size, the test completes onboarding; moves through all four daily stages; uses checklists and reflections; checks both Roadmap layouts; inspects a locked Week 2 day; visits a week overview, project requirements, Projects, Interview, Guides, a guide document, and Settings; completes Day 1; and reaches Day 2. It also asserts that the page and primary navigation do not overflow horizontally.
+At every size, the test completes onboarding; moves through all four daily stages; uses checklists and reflections; checks both Roadmap layouts; inspects a locked Week 2 day; visits a week overview, project requirements, Projects, Interview, Guides, a guide document, and Settings; completes Day 1; reaches Day 2; and opens a populated Summary. It also asserts that the page and primary navigation do not overflow horizontally.
 
 This pass found and repaired four responsive defects:
 
@@ -102,9 +106,12 @@ This pass found and repaired four responsive defects:
 - The Roadmap is included in whole-page overflow assertions at all eight viewport widths.
 - The interface uses progressive disclosure so only one daily stage is open at a time.
 - Completed days remain available in read-only review mode.
+- The Summary counts only closed curriculum days, keeps undated older completions in the course total without inventing calendar history, and stores new dates in the existing versioned backup.
+- The activity calendar uses local dates, visible month and weekday labels, a text equivalent, and local horizontal scrolling on narrow screens.
+- The learner can edit a name and target role, then export a standalone SVG that contains no notes or reflection text.
 - The design has no gradients, glass effects, glow, floating decorative shapes, marketing hero, emoji, or ornamental animation.
 
-The local release gate passed content validation, strict TypeScript, all 36 Vitest checks, Playwright suite discovery, and the production build. A browser executable was not available in this workspace for re-running the screenshot matrix, so the GitHub Pages job remains the final browser and Axe gate before deployment.
+The local release gate passed content validation, strict TypeScript, all 42 Vitest checks, Playwright suite discovery, and the production build. The generated SVG summary and favicon were rendered and inspected at full size. A browser executable was not available in this workspace for re-running the updated screenshot matrix, so the GitHub Pages job remains the final browser and Axe gate before deployment.
 
 ## Deployment check
 

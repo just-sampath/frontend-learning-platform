@@ -4,6 +4,7 @@ import { parseHash, routeHref } from '../../src/navigation/routes';
 describe('hash routes', () => {
   it('parses the main pages', () => {
     expect(parseHash('#/today')).toEqual({ page: 'today' });
+    expect(parseHash('#/summary')).toEqual({ page: 'summary' });
     expect(parseHash('#/roadmap')).toEqual({ page: 'roadmap' });
     expect(parseHash('#/interview?week=1')).toEqual({ page: 'interview' });
   });

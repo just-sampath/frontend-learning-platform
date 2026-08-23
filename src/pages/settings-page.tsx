@@ -55,7 +55,7 @@ export function SettingsPage({ manifest }: { manifest: Manifest }) {
       <section className="settings-section">
         <div>
           <h2>Backup</h2>
-          <p>The JSON file contains checklists, interview notes, reflections, and completed day IDs.</p>
+          <p>The JSON file contains your profile, completion dates, checklists, interview notes, and reflections.</p>
         </div>
         <div className="settings-actions">
           <button className="primary-button" type="button" onClick={exportProgress}>Export progress</button>

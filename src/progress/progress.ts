@@ -8,12 +8,27 @@ const questionAttemptSchema = z.object({
   notes: z.string().max(10_000)
 });
 
+const learnerProfileSchema = z.object({
+  name: z.string().max(80),
+  targetRole: z.string().max(100)
+});
+
+const emptyProfile = {
+  name: '',
+  targetRole: 'Frontend developer'
+} as const;
+
 const progressSchema = z.object({
   version: z.literal(1),
   onboardingComplete: z.boolean(),
   startedAt: z.string().datetime().nullable(),
   updatedAt: z.string().datetime().nullable(),
   completedDayIds: z.array(z.string().regex(/^week-\d{2}-day-\d{2}$/)),
+  completedAtByDay: z.record(
+    z.string().regex(/^week-\d{2}-day-\d{2}$/),
+    z.string().datetime()
+  ).default({}),
+  profile: learnerProfileSchema.default(emptyProfile),
   stageByDay: z.record(z.string(), z.number().int().min(0).max(3)),
   checklist: z.record(z.string(), z.boolean()),
   questionAttempts: z.record(z.string(), questionAttemptSchema),
@@ -22,6 +37,7 @@ const progressSchema = z.object({
 
 export type Progress = z.infer<typeof progressSchema>;
 export type QuestionAttempt = z.infer<typeof questionAttemptSchema>;
+export type LearnerProfile = z.infer<typeof learnerProfileSchema>;
 
 export function createEmptyProgress(): Progress {
   return {
@@ -30,6 +46,8 @@ export function createEmptyProgress(): Progress {
     startedAt: null,
     updatedAt: null,
     completedDayIds: [],
+    completedAtByDay: {},
+    profile: { ...emptyProfile },
     stageByDay: {},
     checklist: {},
     questionAttempts: {},

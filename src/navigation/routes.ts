@@ -2,6 +2,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 
 export type Route =
   | { page: 'today' }
+  | { page: 'summary' }
   | { page: 'roadmap' }
   | { page: 'projects' }
   | { page: 'interview' }
@@ -33,6 +34,7 @@ export function parseHash(hash: string): Route {
 
   switch (page) {
     case 'roadmap':
+    case 'summary':
     case 'projects':
     case 'interview':
     case 'guides':
@@ -75,6 +77,7 @@ export function useRoute(): Route {
 export function routeHref(route: Route): string {
   switch (route.page) {
     case 'today':
+    case 'summary':
     case 'roadmap':
     case 'projects':
     case 'interview':

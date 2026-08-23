@@ -91,6 +91,14 @@ describe('progress file safety', () => {
     expect(parseProgressImport(serializeProgress(progress))).toEqual(progress);
   });
 
+  it('adds activity and profile defaults to an older version 1 backup', () => {
+    const { completedAtByDay: _completedAtByDay, profile: _profile, ...legacy } = createEmptyProgress();
+    const parsed = parseProgressImport(JSON.stringify(legacy));
+
+    expect(parsed.completedAtByDay).toEqual({});
+    expect(parsed.profile).toEqual({ name: '', targetRole: 'Frontend developer' });
+  });
+
   it('rejects a file from another schema version', () => {
     expect(() => parseProgressImport('{"version":2}')).toThrow();
   });

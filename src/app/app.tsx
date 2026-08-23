@@ -8,6 +8,7 @@ import { ProjectPage, ProjectsPage, RoadmapPage, WeekPage } from '../pages/curri
 import { FixturePage, GuidePage, GuidesPage } from '../pages/guide-pages';
 import { InterviewPage } from '../pages/interview-page';
 import { SettingsPage } from '../pages/settings-page';
+import { SummaryPage } from '../pages/summary-page';
 import { TodayPage } from '../pages/today-page';
 import { useProgress } from '../progress/progress-context';
 
@@ -15,6 +16,8 @@ function CurrentPage({ manifest, route }: { manifest: Manifest; route: Route }) 
   switch (route.page) {
     case 'today':
       return <TodayPage manifest={manifest} />;
+    case 'summary':
+      return <SummaryPage manifest={manifest} />;
     case 'day':
       return <TodayPage manifest={manifest} requestedDayId={route.dayId} />;
     case 'roadmap':

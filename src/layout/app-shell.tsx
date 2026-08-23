@@ -7,6 +7,7 @@ import { allDayIds, completedDayCount, firstIncompleteDayId } from '../progress/
 
 const mainNavigation: Array<{ label: string; route: Route; activePages: Route['page'][] }> = [
   { label: 'Today', route: { page: 'today' }, activePages: ['today', 'day'] },
+  { label: 'Summary', route: { page: 'summary' }, activePages: ['summary'] },
   { label: 'Roadmap', route: { page: 'roadmap' }, activePages: ['roadmap', 'week'] },
   { label: 'Projects', route: { page: 'projects' }, activePages: ['projects', 'project'] },
   { label: 'Interview', route: { page: 'interview' }, activePages: ['interview'] },
