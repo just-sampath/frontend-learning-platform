@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "fixtures": [
+    {
+      "id": "fixture-as-product-array",
+      "filename": "as-product-array.ts",
+      "sourcePath": "fixtures/as-product-array.ts",
+      "extension": "ts",
+      "language": "typescript",
+      "content": "// Week 5 day 5 planted review. Do not copy this pattern into Product Explorer.\n\ntype Product = { id: string; name: string; price: number };\n\nexport async function loadProducts(url: string): Promise<Product[]> {\n  const response = await fetch(url);\n  const data = await response.json();\n  return data as Product[];\n}\n",
+      "referencedByDocumentIds": [
+        "doc-week-05-typescript-tooling-first-deploy-day-05-feedback",
+        "doc-week-05-typescript-tooling-first-deploy-day-05-learn",
+        "doc-week-05-typescript-tooling-first-deploy-day-05-mini-project",
+        "doc-week-05-typescript-tooling-first-deploy-day-06-mini-project"
+      ]
+    },
+    {
+      "id": "fixture-bearer-token-missing",
+      "filename": "bearer-token-missing.md",
+      "sourcePath": "fixtures/bearer-token-missing.md",
+      "extension": "md",
+      "language": "markdown",
+      "content": "# Bearer token missing\n\nUsed in week 9 day 6.\n\n## Symptom\n\nLogin returns a short-lived access JWT, but the next protected IssueOps request returns 401. The Network request has no `Authorization: Bearer ...` header.\n\n## Evidence to collect\n\n- Login response and safe token metadata, without logging the full token\n- RTK Query base-query preparation\n- Redux session state before the request\n- Request headers in DevTools\n- Server authentication-middleware result and request ID\n\n## Likely causes to prove, not guess\n\n- Login result never reached the in-memory session slice\n- Base query read a stale or wrong store path\n- Header preparation ran before the session update\n- A 401 handler cleared the session too early\n\nThe repair must include a regression test. Do not move the token to `localStorage` as a shortcut.\n",
+      "referencedByDocumentIds": [
+        "doc-week-09-express-jwt-day-06-mini-project"
+      ]
+    },
+    {
+      "id": "fixture-complete-onboarding-on-skip",
+      "filename": "complete-onboarding-on-skip.md",
+      "sourcePath": "fixtures/complete-onboarding-on-skip.md",
+      "extension": "md",
+      "language": "markdown",
+      "content": "# PM request (may be wrong)\n\nUsed in week 11 day 5.\n\n> Complete onboarding when they click Skip on step 1. We need the activation number to look good this week.\n\nWrite a counter-proposal in `feedback.md` before you build. Skip is not activation. Onboarding completion waits until a real product event (a published workflow run that completes, taught in week 13). This week: persist skip as a status, still do not mark completed.\n",
+      "referencedByDocumentIds": [
+        "doc-week-11-nextjs-onboarding-day-04-feedback",
+        "doc-week-11-nextjs-onboarding-day-05-learn",
+        "doc-week-11-nextjs-onboarding-day-05-main-integration",
+        "doc-week-11-nextjs-onboarding-day-06-mini-project"
+      ]
+    },
+    {
+      "id": "fixture-css-pr-tabindex",
+      "filename": "css-pr-tabindex.md",
+      "sourcePath": "fixtures/css-pr-tabindex.md",
+      "extension": "md",
+      "language": "markdown",
+      "content": "# Planted review: CSS pull request\n\nUsed in week 2 day 6.\n\nPretend a teammate opened this pull request. Write review comments. Do not merge it.\n\n```css\n/* base.css: proposed change */\n:focus {\n  outline: none;\n}\n\n.skip-link {\n  position: absolute;\n  top: 0;\n  left: 0;\n}\n\n.nav a {\n  tabindex: 1; /* they also added tabindex=\"1\" on every nav link in HTML */\n}\n\n.nav a:nth-child(1) { tabindex: 1; }\n```\n\n```html\n<a href=\"#main\" class=\"skip-link\">Skip</a>\n<nav>\n  <a href=\"index.html\" tabindex=\"1\">Overview</a>\n  <a href=\"users.html\" tabindex=\"2\">Users</a>\n  <a href=\"settings.html\" tabindex=\"3\">Settings</a>\n</nav>\n<button><div>Save</div></button>\n```\n\nProblems the review must name:\n\n1. `outline: none` without a visible replacement hides keyboard focus.\n2. Positive `tabindex` breaks source order and traps people in a custom sequence.\n3. `tabindex` is not a CSS property.\n4. A `div` inside a button is unnecessary; the button already has a role.\n5. Skip link has no off-screen/focus-visible pattern, so it may sit on top of the header always, or never be usable.\n\nWrite comments as if the author is a colleague, not an enemy.\n",
+      "referencedByDocumentIds": [
+        "doc-week-02-responsive-accessible-css-day-06-mini-project"
+      ]
+    },
+    {
+      "id": "fixture-derived-filter-effect",
+      "filename": "derived-filter-effect.tsx",
+      "sourcePath": "fixtures/derived-filter-effect.tsx",
+      "extension": "tsx",
+      "language": "tsx",
+      "content": "// Week 6 day 5 planted bug.\n// Filtered tasks are synced into state through an effect. That is the wrong model.\n\nimport { useEffect, useState } from \"react\";\n\ntype Task = { id: string; title: string; status: string };\n\nexport function TaskBoard({ tasks }: { tasks: Task[] }) {\n  const [query, setQuery] = useState(\"\");\n  const [visible, setVisible] = useState(tasks);\n\n  useEffect(() => {\n    setVisible(tasks.filter((task) => task.title.includes(query)));\n  }, [tasks, query]);\n\n  return (\n    <div>\n      <input value={query} onChange={(event) => setQuery(event.target.value)} />\n      <ul>\n        {visible.map((task) => (\n          <li key={task.id}>{task.title}</li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n",
+      "referencedByDocumentIds": [
+        "doc-week-06-react-foundations-day-05-feedback",
+        "doc-week-06-react-foundations-day-05-learn",
+        "doc-week-06-react-foundations-day-05-main-integration",
+        "doc-week-06-react-foundations-day-05-mini-project",
+        "doc-week-06-react-foundations-day-06-mini-project"
+      ]
+    },
+    {
+      "id": "fixture-duplicate-events",
+      "filename": "duplicate-events.json",
+      "sourcePath": "fixtures/duplicate-events.json",
+      "extension": "json",
+      "language": "json",
+      "content": "{\n  \"used_in\": \"week 13 day 5\",\n  \"incident\": \"After reconnect, the UI applies the same node.started event twice and sequence 3 never arrives.\",\n  \"events\": [\n    {\n      \"id\": \"e1\",\n      \"runId\": \"r1\",\n      \"seq\": 1,\n      \"type\": \"run.started\",\n      \"timestamp\": \"2026-08-22T09:00:00.000Z\",\n      \"payload\": { \"workflowId\": \"w1\" }\n    },\n    {\n      \"id\": \"e2\",\n      \"runId\": \"r1\",\n      \"seq\": 2,\n      \"type\": \"node.started\",\n      \"timestamp\": \"2026-08-22T09:00:01.000Z\",\n      \"payload\": { \"nodeId\": \"n1\" }\n    },\n    {\n      \"id\": \"e2\",\n      \"runId\": \"r1\",\n      \"seq\": 2,\n      \"type\": \"node.started\",\n      \"timestamp\": \"2026-08-22T09:00:01.000Z\",\n      \"payload\": { \"nodeId\": \"n1\" }\n    },\n    {\n      \"id\": \"e4\",\n      \"runId\": \"r1\",\n      \"seq\": 4,\n      \"type\": \"node.completed\",\n      \"timestamp\": \"2026-08-22T09:00:03.000Z\",\n      \"payload\": { \"nodeId\": \"n1\", \"durationMs\": 2000 }\n    }\n  ],\n  \"notes\": [\n    \"e2 is duplicated during reconnect replay.\",\n    \"Sequence 3 is missing and must surface as a gap.\",\n    \"The parser accepts the canonical envelope; the reducer ignores the duplicate ID and does not regress sequence.\"\n  ]\n}\n",
+      "referencedByDocumentIds": [
+        "doc-week-13-streaming-virtualisation-day-05-feedback",
+        "doc-week-13-streaming-virtualisation-day-05-learn",
+        "doc-week-13-streaming-virtualisation-day-05-main-integration",
+        "doc-week-13-streaming-virtualisation-day-06-feedback",
+        "doc-week-13-streaming-virtualisation-day-06-mini-project"
+      ]
+    },
+    {
+      "id": "fixture-on-call-packet",
+      "filename": "on-call-packet.md",
+      "sourcePath": "fixtures/on-call-packet.md",
+      "extension": "md",
+      "language": "markdown",
+      "content": "# On-call packet\n\nUsed in week 14 day 5.\n\nYou are on call. A monitoring event arrived after a FlowOps deploy.\n\n## Event\n\n- Release: `flowops@0.13.4`\n- Environment: production\n- Level: error\n- Message: `Cannot read properties of undefined (reading 'status')`\n- Route: `/workflows/[workflowId]`\n- Extra: `workflowId=wf_demo`, `runId` missing\n- User: hashed id only (no email)\n- Breadcrumbs:\n  1. `editor.node.select` nodeId `n3`\n  2. `editor.config.save`\n  3. `navigation` to `/runs` (start-run from the workflow detail; there is no `/runs/new` route)\n  4. `http` POST `/runs` 201\n  5. error during render of `RunStatusBadge`\n\n## Source map\n\nThe minified frame maps to `src/features/runs/components/RunStatusBadge.tsx` line that does `run.status.toLowerCase()` when `run` is undefined.\n\n## Sensitive data check\n\nThe event must not contain the session cookie, CSRF token, or node configuration secrets. If your real Sentry payload would include them, that is part of the incident.\n\n## Your job\n\n1. Reproduce on the deployed app (or a local build with the same code path).\n2. Find it through monitoring using release + breadcrumbs.\n3. Fix the badge (and any caller that rendered it without a run).\n4. Add a regression test or a Storybook failure state.\n5. Write a postmortem: symptom, reproduction, wrong assumption, cause, fix, prevention.\n6. If you use AI for the repair, log it in `AI_LOG.md` with a separate review pass.\n",
+      "referencedByDocumentIds": [
+        "doc-week-14-observability-ai-final-release-day-04-feedback",
+        "doc-week-14-observability-ai-final-release-day-05-learn",
+        "doc-week-14-observability-ai-final-release-day-05-main-integration",
+        "doc-week-14-observability-ai-final-release-day-05-mini-project",
+        "doc-week-14-observability-ai-final-release-day-06-mini-project",
+        "doc-week-14-observability-ai-final-release-week"
+      ]
+    },
+    {
+      "id": "fixture-overflow-360",
+      "filename": "overflow-360.html",
+      "sourcePath": "fixtures/overflow-360.html",
+      "extension": "html",
+      "language": "html",
+      "content": "<!DOCTYPE html>\n<!-- Week 2 day 6 incident: horizontal overflow only near 360px.\n     Copy into a throwaway file, open it, shrink the window, find the cause, fix the cause. -->\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Overflow incident</title>\n  <style>\n    * { box-sizing: content-box; }\n    body { margin: 0; font-family: sans-serif; }\n    .hero {\n      width: 360px;\n      padding: 24px;\n      background: #123;\n      color: #fff;\n    }\n    .row { display: flex; gap: 16px; }\n    .card { min-width: 280px; padding: 16px; border: 1px solid #ccc; }\n    img { width: 400px; }\n  </style>\n</head>\n<body>\n  <div class=\"hero\">AdminKit preview banner with a fixed width</div>\n  <div class=\"row\">\n    <div class=\"card\">A card that cannot shrink</div>\n    <div class=\"card\">Another card that cannot shrink</div>\n  </div>\n  <img alt=\"Wide decorative banner\" src=\"https://placehold.co/800x80\">\n</body>\n</html>\n",
+      "referencedByDocumentIds": [
+        "doc-week-02-responsive-accessible-css-day-06-mini-project"
+      ]
+    },
+    {
+      "id": "fixture-persist-react-flow-internals",
+      "filename": "persist-react-flow-internals.md",
+      "sourcePath": "fixtures/persist-react-flow-internals.md",
+      "extension": "md",
+      "language": "markdown",
+      "content": "# Planted review: persist React Flow internals\n\nUsed in week 12 day 5.\n\n```ts\nlocalStorage.setItem(\"workflow\", JSON.stringify(reactFlowInstance.toObject()));\n```\n\nThe review must say:\n\n- `toObject()` is a view snapshot (positions, internals), not a stable domain document.\n- Persist typed nodes, edges, and configuration you own.\n- On load, validate with Zod. Reject malformed data.\n- Version field belongs on the domain document.\n",
+      "referencedByDocumentIds": [
+        "doc-week-12-workflow-editor-day-04-feedback",
+        "doc-week-12-workflow-editor-day-05-feedback",
+        "doc-week-12-workflow-editor-day-05-learn",
+        "doc-week-12-workflow-editor-day-06-mini-project"
+      ]
+    },
+    {
+      "id": "fixture-rtk-cache-in-usestate",
+      "filename": "rtk-cache-in-usestate.md",
+      "sourcePath": "fixtures/rtk-cache-in-usestate.md",
+      "extension": "md",
+      "language": "markdown",
+      "content": "# Planted review: copy RTK cache into useState\n\nUsed in week 8 day 6.\n\n```tsx\nconst { data } = useGetIssuesQuery(args);\nconst [issues, setIssues] = useState([]);\n\nuseEffect(() => {\n  if (data) setIssues(data.items);\n}, [data]);\n```\n\nThe review must say:\n\n- RTK Query already owns this cache.\n- Duplicating it creates a second source of truth that goes stale on invalidation.\n- Render `data` (and loading/error from the hook) instead.\n",
+      "referencedByDocumentIds": [
+        "doc-week-08-redux-rtk-query-day-06-mini-project"
+      ]
+    },
+    {
+      "id": "fixture-safari-100vh",
+      "filename": "safari-100vh.html",
+      "sourcePath": "fixtures/safari-100vh.html",
+      "extension": "html",
+      "language": "html",
+      "content": "<!DOCTYPE html>\n<!-- Week 10 day 5. Fine in Chrome desktop, wrong on mobile WebKit.\n     On Windows, open this with Playwright WebKit, not \"install Safari\".\n     The 2026 fix is svh/dvh/lvh, not a magic pixel value. -->\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>100vh incident</title>\n  <style>\n    .shell {\n      height: 100vh;\n      display: flex;\n      flex-direction: column;\n    }\n    .body { flex: 1; overflow: auto; }\n    .footer { height: 64px; background: #111; color: #fff; }\n    input[type=\"date\"] { width: 100%; }\n  </style>\n</head>\n<body>\n  <div class=\"shell\">\n    <main class=\"body\">\n      <p>A layout that uses 100vh for the app shell.</p>\n      <label>Due date <input type=\"date\"></label>\n    </main>\n    <footer class=\"footer\">This footer may sit under the iOS chrome.</footer>\n  </div>\n</body>\n</html>\n",
+      "referencedByDocumentIds": [
+        "doc-week-10-quality-storybook-release-day-05-feedback",
+        "doc-week-10-quality-storybook-release-day-05-learn",
+        "doc-week-10-quality-storybook-release-day-05-main-integration",
+        "doc-week-10-quality-storybook-release-day-06-mini-project"
+      ]
+    },
+    {
+      "id": "fixture-sort-without-copy",
+      "filename": "sort-without-copy.js",
+      "sourcePath": "fixtures/sort-without-copy.js",
+      "extension": "js",
+      "language": "javascript",
+      "content": "// Week 3 day 5 planted bug.\n// Original order of products is destroyed. Copy this into a scratch file and repair it.\n\nexport const products = [\n  { id: \"p1\", name: \"Lamp\", price: 40 },\n  { id: \"p2\", name: \"Chair\", price: 120 },\n  { id: \"p3\", name: \"Desk\", price: 90 },\n];\n\nexport function byPriceAscending(list) {\n  return list.sort((a, b) => a.price - b.price);\n}\n",
+      "referencedByDocumentIds": [
+        "doc-week-03-javascript-foundations-day-04-feedback",
+        "doc-week-03-javascript-foundations-day-05-feedback",
+        "doc-week-03-javascript-foundations-day-05-learn",
+        "doc-week-03-javascript-foundations-day-05-main-integration",
+        "doc-week-03-javascript-foundations-day-05-mini-project",
+        "doc-week-03-javascript-foundations-day-06-feedback",
+        "doc-week-03-javascript-foundations-day-06-mini-project"
+      ]
+    },
+    {
+      "id": "fixture-stale-closure-pr",
+      "filename": "stale-closure-pr.md",
+      "sourcePath": "fixtures/stale-closure-pr.md",
+      "extension": "md",
+      "language": "markdown",
+      "content": "# AI review lab: stale closure pull request\n\nUsed in week 14 day 5.\n\nSeed this change (or ask an AI tool to \"fix the timer\") and then review the diff yourself.\n\n```tsx\nimport { useEffect, useState } from \"react\";\n\nexport function Tick({ onTick }: { onTick: (n: number) => void }) {\n  const [count, setCount] = useState(0);\n\n  useEffect(() => {\n    const id = setInterval(() => {\n      setCount(count + 1);\n      onTick(count + 1);\n    }, 1000);\n    return () => clearInterval(id);\n  }, []);\n\n  return <p>{count}</p>;\n}\n```\n\nDefects a reviewer must catch:\n\n1. Stale `count` inside the interval (missing functional update).\n2. `onTick` is used but not in the dependency array: or, better, not called from an effect that way.\n3. No test that the interval is cleared.\n\nDo not accept a \"fix\" that only adds `count` to the dependency array and restarts the interval every tick.\n",
+      "referencedByDocumentIds": [
+        "doc-week-14-observability-ai-final-release-day-05-learn",
+        "doc-week-14-observability-ai-final-release-day-05-mini-project",
+        "doc-week-14-observability-ai-final-release-day-06-mini-project"
+      ]
+    },
+    {
+      "id": "fixture-stale-fetch-paint",
+      "filename": "stale-fetch-paint.md",
+      "sourcePath": "fixtures/stale-fetch-paint.md",
+      "extension": "md",
+      "language": "markdown",
+      "content": "# Incident: older fetch paints after newer search\n\nUsed in week 4 day 5.\n\n## Symptom\n\nThe user types `desk` then quickly changes the query to `lamp`. The UI shows desk results after lamp results.\n\n## Reproduction\n\n1. Throttle the network in DevTools to Slow 3G.\n2. Type a long query, then immediately replace it with a short one.\n3. Watch the network panel. Two `fetch` calls overlap.\n4. The slower, older response arrives last and calls the renderer.\n\n## Wrong assumption\n\n\"`await` means the UI always shows the latest request.\"\n\n## Cause\n\nThere is no abort, and no check that the response still matches the current query.\n\n## Fix direction\n\nAbort the previous controller when a new search starts. Ignore aborted errors. Optionally compare a request id before painting.\n\n## Prevention\n\nA test or a manual note: fast consecutive searches never show the older list last.\n",
+      "referencedByDocumentIds": [
+        "doc-week-04-browser-async-javascript-day-05-feedback",
+        "doc-week-04-browser-async-javascript-day-05-learn",
+        "doc-week-04-browser-async-javascript-day-06-mini-project"
+      ]
+    },
+    {
+      "id": "fixture-wrap-every-input",
+      "filename": "wrap-every-input.md",
+      "sourcePath": "fixtures/wrap-every-input.md",
+      "extension": "md",
+      "language": "markdown",
+      "content": "# PM request (may be wrong)\n\nUsed in week 7 day 5.\n\n> Wrap every Mantine `TextInput`, `Select`, `Textarea`, and `Button` in our own `MyInput`, `MySelect`, `MyTextarea`, and `MyButton`. We might switch libraries later.\n\nWrite a counter-proposal in `feedback.md` before you build. Then build the correct slice: use Mantine through React Hook Form. Wrap only when you add domain meaning (for example `IssueStatusBadge`).\n",
+      "referencedByDocumentIds": [
+        "doc-week-07-production-react-ui-day-05-main-integration",
+        "doc-week-07-production-react-ui-day-06-mini-project"
+      ]
+    }
+  ]
+}

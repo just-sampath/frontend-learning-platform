@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- Week 10 day 5. Fine in Chrome desktop, wrong on mobile WebKit.
+     On Windows, open this with Playwright WebKit, not "install Safari".
+     The 2026 fix is svh/dvh/lvh, not a magic pixel value. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>100vh incident</title>
+  <style>
+    .shell {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .body { flex: 1; overflow: auto; }
+    .footer { height: 64px; background: #111; color: #fff; }
+    input[type="date"] { width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <main class="body">
+      <p>A layout that uses 100vh for the app shell.</p>
+      <label>Due date <input type="date"></label>
+    </main>
+    <footer class="footer">This footer may sit under the iOS chrome.</footer>
+  </div>
+</body>
+</html>

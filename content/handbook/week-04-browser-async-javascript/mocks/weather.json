@@ -1,0 +1,84 @@
+{
+  "cities": [
+    {
+      "id": "london",
+      "name": "London",
+      "country": "United Kingdom",
+      "temperatureC": 11,
+      "windKph": 22,
+      "condition": "Light rain"
+    },
+    {
+      "id": "manchester",
+      "name": "Manchester",
+      "country": "United Kingdom",
+      "temperatureC": 9,
+      "windKph": 18,
+      "condition": "Cloudy"
+    },
+    {
+      "id": "edinburgh",
+      "name": "Edinburgh",
+      "country": "United Kingdom",
+      "temperatureC": 7,
+      "windKph": 28,
+      "condition": "Wind"
+    },
+    {
+      "id": "cardiff",
+      "name": "Cardiff",
+      "country": "United Kingdom",
+      "temperatureC": 10,
+      "windKph": 16,
+      "condition": "Overcast"
+    },
+    {
+      "id": "belfast",
+      "name": "Belfast",
+      "country": "United Kingdom",
+      "temperatureC": 8,
+      "windKph": 24,
+      "condition": "Showers"
+    },
+    {
+      "id": "dublin",
+      "name": "Dublin",
+      "country": "Ireland",
+      "temperatureC": 9,
+      "windKph": 20,
+      "condition": "Drizzle"
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "country": "France",
+      "temperatureC": 14,
+      "windKph": 12,
+      "condition": "Clear"
+    },
+    {
+      "id": "berlin",
+      "name": "Berlin",
+      "country": "Germany",
+      "temperatureC": 6,
+      "windKph": 14,
+      "condition": "Fog"
+    },
+    {
+      "id": "tokyo",
+      "name": "Tokyo",
+      "country": "Japan",
+      "temperatureC": 18,
+      "windKph": 10,
+      "condition": "Humid"
+    },
+    {
+      "id": "sydney",
+      "name": "Sydney",
+      "country": "Australia",
+      "temperatureC": 22,
+      "windKph": 15,
+      "condition": "Sunny"
+    }
+  ]
+}

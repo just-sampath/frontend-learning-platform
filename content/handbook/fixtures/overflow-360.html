@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- Week 2 day 6 incident: horizontal overflow only near 360px.
+     Copy into a throwaway file, open it, shrink the window, find the cause, fix the cause. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overflow incident</title>
+  <style>
+    * { box-sizing: content-box; }
+    body { margin: 0; font-family: sans-serif; }
+    .hero {
+      width: 360px;
+      padding: 24px;
+      background: #123;
+      color: #fff;
+    }
+    .row { display: flex; gap: 16px; }
+    .card { min-width: 280px; padding: 16px; border: 1px solid #ccc; }
+    img { width: 400px; }
+  </style>
+</head>
+<body>
+  <div class="hero">AdminKit preview banner with a fixed width</div>
+  <div class="row">
+    <div class="card">A card that cannot shrink</div>
+    <div class="card">Another card that cannot shrink</div>
+  </div>
+  <img alt="Wide decorative banner" src="https://placehold.co/800x80">
+</body>
+</html>

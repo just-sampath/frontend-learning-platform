@@ -1,0 +1,56 @@
+{
+  "name": "frontend-learning-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A completion-based React learning companion for the 14-week frontend transition handbook.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "content:build": "node --import tsx scripts/build-content.ts",
+    "content:build:sample": "node --import tsx scripts/build-content.ts --weeks 1-2",
+    "content:check": "node --import tsx scripts/build-content.ts --current --check",
+    "content:check:all": "node --import tsx scripts/build-content.ts --check",
+    "content:check:sample": "node --import tsx scripts/build-content.ts --weeks 1-2 --check",
+    "content:dry-run": "node --import tsx scripts/build-content.ts --weeks 1-2 --dry-run",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc -b --pretty false",
+    "validate:sample": "npm run content:check:sample && npm run typecheck && npm test && npm run build",
+    "validate": "npm run content:check && npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.62.1",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.6",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^6.1.0",
+    "jsdom": "^30.0.1",
+    "tsx": "^4.20.0",
+    "typescript": "^7.0.0",
+    "vite": "^8.2.2",
+    "vitest": "^4.1.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "volta": {
+    "node": "26.7.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

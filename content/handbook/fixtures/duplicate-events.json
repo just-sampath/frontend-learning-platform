@@ -1,0 +1,43 @@
+{
+  "used_in": "week 13 day 5",
+  "incident": "After reconnect, the UI applies the same node.started event twice and sequence 3 never arrives.",
+  "events": [
+    {
+      "id": "e1",
+      "runId": "r1",
+      "seq": 1,
+      "type": "run.started",
+      "timestamp": "2026-08-22T09:00:00.000Z",
+      "payload": { "workflowId": "w1" }
+    },
+    {
+      "id": "e2",
+      "runId": "r1",
+      "seq": 2,
+      "type": "node.started",
+      "timestamp": "2026-08-22T09:00:01.000Z",
+      "payload": { "nodeId": "n1" }
+    },
+    {
+      "id": "e2",
+      "runId": "r1",
+      "seq": 2,
+      "type": "node.started",
+      "timestamp": "2026-08-22T09:00:01.000Z",
+      "payload": { "nodeId": "n1" }
+    },
+    {
+      "id": "e4",
+      "runId": "r1",
+      "seq": 4,
+      "type": "node.completed",
+      "timestamp": "2026-08-22T09:00:03.000Z",
+      "payload": { "nodeId": "n1", "durationMs": 2000 }
+    }
+  ],
+  "notes": [
+    "e2 is duplicated during reconnect replay.",
+    "Sequence 3 is missing and must surface as a gap.",
+    "The parser accepts the canonical envelope; the reducer ignores the duplicate ID and does not regress sequence."
+  ]
+}
