@@ -149,7 +149,7 @@ test('complete learner flow stays usable across the responsive matrix', async ({
     await expectHealthyViewport(page, `${viewport.name} roadmap`);
     await capture(page, viewport.name, '04-roadmap');
 
-    await page.getByRole('link', { name: 'Open Week 1' }).click();
+    await page.getByRole('link', { name: 'Open Week 1', exact: true }).click();
     await expect(page.locator('.week-heading h1')).toBeVisible();
     await expectAtPageStart(page, `${viewport.name} week overview`);
     await expectHealthyViewport(page, `${viewport.name} week overview`);
