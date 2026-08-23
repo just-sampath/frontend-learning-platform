@@ -10,6 +10,32 @@ A tiny operations console has one route that can crash while rendering a status 
 
 Store it in `frontend-labs/week-14-crash-reporting/`. Next.js **16.3**, React **19.2**, TypeScript **7.0**. Sentry Next.js SDK if you can create a free project; otherwise capture the same event shape locally.
 
+## Picture the finished result
+
+The operations console has a normal status view and one clearly labelled trigger for the demo crash. When rendering fails, the route error boundary replaces the route content with a concise explanation and Retry while the application shell remains present. The monitoring evidence is a separate issue view containing the release, route, operation ID, breadcrumb, and mapped stack, with sensitive fields absent.
+
+```text
+Application
+┌ Operations console ─────────────┐
+│ Service status: Healthy         │
+│ [Trigger demo render crash]     │
+│                                 │
+│ Error: Status could not render. │
+│ [Retry]                         │
+└─────────────────────────────────┘
+               ↓
+Monitoring evidence
+┌ Render crash ───────────────────┐
+│ Release crash-demo@0.1          │
+│ Route /status                   │
+│ Operation op-1842              │
+│ Breadcrumb: status open         │
+│ Mapped stack trace              │
+└─────────────────────────────────┘
+```
+
+Use the information order in [Sentry's Issue Details documentation](https://docs.sentry.io/product/issues/issue-details/) as the reference. Do not include secrets merely to prove that scrubbing works; use planted fake values and verify their absence.
+
 ## Must work
 
 - A page that can throw during render (`status` read on `undefined`)

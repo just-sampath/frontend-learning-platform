@@ -10,6 +10,24 @@ Repair a supplied or self-created news dashboard containing ten named CSS defect
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+Build a small news dashboard that looks believable before you break it. A header sits above a lead story, a row of smaller story cards, and a compact sidebar. The ten defects should be visible in this interface: clipped text, unwanted page scroll, hidden focus, a layer covering a control, and other named failures. Keep a short repair log beside the code.
+
+```text
+Broken page                         Repaired page
+┌ News dashboard ─────────┐         ┌ News dashboard ─────────┐
+│ Lead story text overfl...│         │ Lead story wraps safely │
+│ [card][card]────→ scroll │         │ [card] [card]           │
+│ menu hidden under image │         │ menu above image         │
+│ focus cannot be seen    │         │ focus ring visible       │
+└─────────────────────────┘         └──────────────────────────┘
+
+Repair log: defect | evidence | cause | fix | verification
+```
+
+Use the failure examples and layout principles in [Responsive web design basics](https://web.dev/articles/responsive-web-design-basics) to help inspect overflow and sizing. The required defect list below is the source of truth.
+
 ## Must work
 
 - Include at least one specificity conflict, overflow, collapsed margin, flex min-width, stacking, focus, grid sizing, long-word, missing asset, and mobile-width defect

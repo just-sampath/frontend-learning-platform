@@ -10,6 +10,26 @@ A cashier glances at today's exchange rates against GBP. One of the fixtures is 
 
 Store in `frontend-labs/week-05-currency-board/`.
 
+## Picture the finished result
+
+The board begins with the base currency and update time, then lists each rate in a short table or repeated rows. A stale warning sits beside the update time. A network failure and a data-format failure use different headings and messages. Do not leave old rate numbers visible under either error, because that can make malformed data look current.
+
+```text
+┌ Currency rates ─────────────────────────┐
+│ Base: GBP        Updated 09:30          │
+│ Warning: This fixture is stale.         │
+│                                        │
+│ Currency        1 GBP buys             │
+│ EUR             1.17                   │
+│ USD             1.29                   │
+│ INR             112.40                 │
+│                                        │
+│ Error version: Data format not recognised.
+└────────────────────────────────────────┘
+```
+
+Use the [GOV.UK table guidance](https://design-system.service.gov.uk/components/table/) to study numeric alignment and clear column labels. Keep warnings as text, not colour alone.
+
 ## Must work
 
 - Load unknown JSON (local fixtures are enough; no API key)

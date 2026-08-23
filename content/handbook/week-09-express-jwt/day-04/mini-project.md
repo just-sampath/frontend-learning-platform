@@ -10,6 +10,25 @@ Build a tiny frontend and Express API on different local origins that can reprod
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+Use two visibly separate panes: Request setup and Browser result. Buttons trigger a simple GET and an authorized JSON request that causes a preflight. A mode switch can apply the broken or repaired server configuration. The result explains only what the browser knows, while the Network panel provides the detailed OPTIONS evidence.
+
+```text
+┌ CORS diagnostic pair ──────────────────────────┐
+│ API mode: (•) Broken  ( ) Repaired             │
+│ [Send simple GET] [Send authorised JSON POST]  │
+│                                                │
+│ Browser result                                 │
+│ Request blocked before JavaScript could read   │
+│ the response. Inspect OPTIONS in Network.       │
+│                                                │
+│ Expected frontend origin: http://localhost:5173│
+└────────────────────────────────────────────────┘
+```
+
+Use [MDN's CORS guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) to interpret the preflight exchange. Do not hide the learning behind a permissive wildcard configuration.
+
 ## Must work
 
 - Trigger one simple request and one preflighted authorised JSON request

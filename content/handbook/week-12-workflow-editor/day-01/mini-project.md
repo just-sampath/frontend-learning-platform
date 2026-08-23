@@ -10,6 +10,23 @@ A neighbourhood association records who must approve a spending request: treasur
 
 Store it in `frontend-labs/week-12-approval-chain/`.
 
+## Picture the finished result
+
+This is a validator, not a canvas. Place a JSON textarea or fixture selector on the left and a validation report on the right. A valid chain shows its ordered steps as text. An invalid chain lists every issue together, names the affected node IDs, and gives a recovery action. Never reduce the output to a red Invalid badge.
+
+```text
+┌ Approval chain input ───────┐  ┌ Validation report ─────────┐
+│ Fixture [Broken chain ▾]   │  │ 3 issues found              │
+│ { nodes: ..., edges: ... } │  │ • No start node             │
+│                            │  │   Add one start step.        │
+│ [Validate chain]           │  │ • n3 is disconnected        │
+└────────────────────────────┘  │   Connect n3 to the chain.   │
+                                │ • Cycle: n4 → n2 → n4        │
+                                └──────────────────────────────┘
+```
+
+Use the [GOV.UK error summary guidance](https://design-system.service.gov.uk/components/error-summary/) to study complete, actionable error lists. The graph rules and all-issues-at-once behaviour come from this assignment.
+
 ## Must work
 
 - Accept a JSON document with `nodes` and `edges` (typed in TypeScript, parsed with Zod or a guarded parse).

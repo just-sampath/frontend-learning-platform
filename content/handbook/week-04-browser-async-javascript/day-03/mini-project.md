@@ -14,6 +14,25 @@ Store the project in `frontend-labs/week-04-weather/`. Put the JSON next to your
 
 Days 4 and 5 reuse this folder.
 
+## Picture the finished result
+
+The page is a small weather lookup, not a forecast portal. A city field and Search button sit at the top. The result card shows city and country first, then temperature, condition, and wind. The same result area handles loading, unknown city, network failure, and Retry, so old weather does not sit beneath a new error.
+
+```text
+┌ Today's weather ─────────────────────────┐
+│ City [Bengaluru                    ] [Search]
+│ [ ] Simulate offline                    │
+│                                         │
+│ Bengaluru, India                        │
+│ 27°C   Partly cloudy                    │
+│ Wind 12 km/h                            │
+│                                         │
+│ Error version: Could not reach data. [Retry]
+└─────────────────────────────────────────┘
+```
+
+Study how an in-place wait is communicated in the [Material progress indicator guidance](https://m3.material.io/components/progress-indicators/overview). A plain text status is enough for this lab; the distinct states are the real requirement.
+
 ## Must work
 
 - A labelled city field and a Search **button** (`type="submit"` in a `form`, and `preventDefault`)

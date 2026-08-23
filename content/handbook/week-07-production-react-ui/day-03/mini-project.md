@@ -21,6 +21,27 @@ Store in `frontend-labs/week-07-workshop-registration/`.
 
 Use React Hook Form 7, Zod 4, and `@hookform/resolvers`. Native controls are enough. Mantine is optional.
 
+## Picture the finished result
+
+Use one narrow form that works comfortably on a phone. Keep every error directly beneath its field, and reserve enough space that the page remains readable when several errors appear. A server rejection for the reserved email should look like a field error, not a generic alert at the bottom. Successful submission replaces or follows the form with clear confirmation.
+
+```text
+┌ Workshop registration ──────────────┐
+│ Name [                          ]    │
+│ Enter your name.                    │
+│ Email [taken@example.com       ]    │
+│ This email is already registered.   │
+│ Experience [Beginner           ▾]   │
+│ Session [Saturday morning      ▾]   │
+│ Accessibility requirements          │
+│ [                              ]    │
+│ [ ] I agree to the terms             │
+│ [Register]  [Reset]                  │
+└──────────────────────────────────────┘
+```
+
+Study linked field errors in the [GOV.UK error summary guidance](https://design-system.service.gov.uk/components/error-summary/). A top summary is optional here, but each message must be associated with its control.
+
 ## Must work
 
 - One Zod schema. Form values inferred from it.

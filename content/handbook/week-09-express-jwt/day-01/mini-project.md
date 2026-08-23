@@ -10,6 +10,25 @@ Build a small Express service and browser client that displays method, path, sel
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+Build a small request workbench. A control row chooses GET health, GET inspect with an ID, or POST echo. Inputs for query or JSON appear only where useful. The response panel shows status first, then the safe request details returned by the server. Keep a separate server log in the terminal.
+
+```text
+┌ HTTP inspector ─────────────────────────────────┐
+│ Request [GET inspect/:id ▾]  ID [42] [Send]    │
+│ Query key [source] value [browser]              │
+├─────────────────────────────────────────────────┤
+│ Status 200                                      │
+│ Method GET        Path /inspect/42              │
+│ Params { id: "42" }                            │
+│ Query  { source: "browser" }                   │
+│ Selected headers ...                            │
+└─────────────────────────────────────────────────┘
+```
+
+Use the request and response examples in [Express basic routing](https://expressjs.com/en/starter/basic-routing/) as the technical reference. The browser screen is an inspector for your own routes, not an API client product.
+
 ## Must work
 
 - Separate app.ts from server.ts

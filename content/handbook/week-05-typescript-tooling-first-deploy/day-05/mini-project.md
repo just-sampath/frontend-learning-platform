@@ -52,6 +52,25 @@ export const sample: any = [
 ];
 ```
 
+## Picture the finished result
+
+Keep the rescue UI intentionally plain. A Load sample control selects valid or malformed data. The safe ticket list shows ID, summary, status, and the assignee policy. Above it, show the open count. When input is rejected, replace the list with a short boundary error and keep the app running.
+
+```text
+┌ Support queue type rescue ─────────────────────────┐
+│ Sample [Valid tickets ▾] [Load]                   │
+│ Open tickets: 2                                  │
+│                                                  │
+│ T-101  Login issue       Open     Maya           │
+│ T-102  Refund request    Done     Unassigned     │
+│ T-103  Export blocked    Open     Arun           │
+│                                                  │
+│ Invalid version: Ticket data was rejected safely.│
+└──────────────────────────────────────────────────┘
+```
+
+Use the key and value treatment in the [GOV.UK summary list](https://design-system.service.gov.uk/components/summary-list/) as a readability reference. The real result is strict TypeScript and a checked `unknown` boundary, not a styled dashboard.
+
 ## Must work
 
 - Strict `tsc` on the rescued module

@@ -18,6 +18,22 @@ States:
 
 Store in `frontend-labs/week-05-upload-queue/`.
 
+## Picture the finished result
+
+Show queued files as a vertical list. Every row keeps the filename on the left, its state in the middle, and only legal actions on the right. An uploading row adds a labelled progress value. A succeeded row shows its URL. A failed row shows the message and Retry. Cancelled files have no Start action unless your transition rules explicitly allow it.
+
+```text
+┌ File upload queue ──────────────────────────────────┐
+│ invoice.pdf   Queued                     [Start] [Cancel]
+│ photo.jpg     Uploading  45%  [████░░░░]          [Cancel]
+│ notes.txt     Failed: connection lost             [Retry]
+│ report.pdf    Succeeded  /files/report.pdf               │
+│ draft.docx    Cancelled                                  │
+└────────────────────────────────────────────────────┘
+```
+
+Study the relationship between process and status in the [Material progress indicator guidance](https://m3.material.io/components/progress-indicators/overview). The reducer must remain the single owner of legal state transitions.
+
 ## Must work
 
 - A discriminated union (a shared tag such as `state` or `status`)

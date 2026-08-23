@@ -29,6 +29,26 @@ npm run dev
 
 Open the untouched template once, stop the server, and commit `package.json` plus `package-lock.json`. The lockfile is part of the reproducible setup. Delete sample files only after that baseline works.
 
+## Picture the finished result
+
+IssueOps should feel like a small internal tool with a stable application shell. A side or top navigation stays visible while the route content changes. The issue list is the default screen, with filters above rows that show identifier, title, priority, status, and assignee. Selecting a row opens a separate details route. Creating an issue uses a full form, not a cramped card.
+
+Loading, empty, error, and not-found states should occupy the same content area so the shell does not jump around. The Settings route is intentionally small. It proves routing and preference handling without becoming a second product.
+
+```text
+┌ IssueOps ──────────────────────────────────────────────────┐
+│ Issues   New issue   Settings                              │
+├────────────────────────────────────────────────────────────┤
+│ Issues                              [Create issue]          │
+│ [Search        ] [Status ▾] [Priority ▾]                   │
+│ IO-104  Login loop            High   Open       Maya       │
+│ IO-103  Export is delayed     Med    Investigating  Arun   │
+│ IO-102  Wrong invoice total   High   Resolved   Priya      │
+└────────────────────────────────────────────────────────────┘
+```
+
+Study how filters, columns, and status information are arranged in [Sentry's issue views documentation](https://docs.sentry.io/product/issues/issue-views/). IssueOps needs its own simpler information model and must use the routes listed below.
+
 ## Inherited baseline
 
 - [ ] This is a new project

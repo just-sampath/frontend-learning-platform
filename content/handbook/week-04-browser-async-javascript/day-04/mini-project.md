@@ -10,6 +10,26 @@ Continue `frontend-labs/week-04-weather/`. The traveller now compares cities. Su
 
 Keep the same local [weather.json](../mocks/weather.json). No API key.
 
+## Picture the finished result
+
+As the traveller pauses after typing, matching city names appear directly under the field. Selecting a result adds it to a compare area. Each compare card uses the same labels so two cities are easy to scan. Loading or an error belongs beneath the search field, not over the existing comparison.
+
+```text
+┌ Compare city weather ───────────────────────────┐
+│ Search [ben                             ]       │
+│        Bengaluru, India                        │
+│        Benton, United States                   │
+│                                                │
+│ Bengaluru                 Berlin               │
+│ 27°C  Partly cloudy       14°C  Rain           │
+│ Wind 12 km/h              Wind 18 km/h         │
+│                                                │
+│ URL: ?cities=bengaluru,berlin                  │
+└────────────────────────────────────────────────┘
+```
+
+Use the [Mantine Autocomplete examples](https://mantine.dev/core/autocomplete/) to study the spatial relationship between an input and suggestions. Implement the behaviour yourself with the required browser APIs.
+
 ## Must work
 
 - A search field. After a pause (debounce), run an async lookup against the mock

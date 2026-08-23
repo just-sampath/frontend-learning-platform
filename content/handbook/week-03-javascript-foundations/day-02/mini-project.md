@@ -8,6 +8,24 @@ Time box: 60 to 75 minutes. Stop at pass criteria. Appearance can be plain.
 
 A workshop page must prove that two independent counters do not share their hidden count, and that a tax function created with one rate keeps that rate after the factory has returned.
 
+## Picture the finished result
+
+Split the page into two small demonstrations. The first has Counter A and Counter B, each with its own value and increment button. The second has two tax examples showing the rate, input price, and gross result. A click in one panel must never alter the other panel's hidden value.
+
+```text
+┌ Counter A ─────┐  ┌ Counter B ─────┐
+│ Count: 3       │  │ Count: 10      │
+│ [Add one]      │  │ [Add one]      │
+└────────────────┘  └────────────────┘
+
+┌ Tax factory proof ──────────────────┐
+│ Rate 20%  Price £10  Gross £12.00   │
+│ Rate 5%   Price £10  Gross £10.50   │
+└─────────────────────────────────────┘
+```
+
+Use the [Material card guidance](https://m3.material.io/components/cards) only to study how separate subjects can be grouped. The important evidence is independent closure state, not the card styling.
+
 ## Must work
 
 - `makeCounter(start)` returns an object (or two functions) that can increment and read a count. The count is not a global.

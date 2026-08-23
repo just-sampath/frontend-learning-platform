@@ -10,6 +10,25 @@ A security audit viewer must show 10 000 events. Some messages wrap to three lin
 
 Store it in `frontend-labs/week-13-audit-log/`.
 
+## Picture the finished result
+
+The viewer has a severity filter, mode switch, follow status, and Jump to latest above a fixed-height scrolling log. Each row shows timestamp, severity text, actor, and a message that may wrap. Switching between normal and virtualized modes should not change the content. When the analyst scrolls up, the header clearly says Follow paused.
+
+```text
+┌ Audit log   10,000 events                           ┐
+│ Severity [All ▾]  Mode ( ) Normal (•) Virtualized  │
+│ Follow: paused                     [Jump to latest] │
+├─────────────────────────────────────────────────────┤
+│ 10:42:01  INFO   maya   Signed in                  │
+│ 10:42:02  WARN   arun   Permission check took      │
+│                         longer than expected        │
+│ 10:42:03  ERROR  system Export failed              │
+│             only the visible window is mounted      │
+└─────────────────────────────────────────────────────┘
+```
+
+Study the live row behaviour in the [official TanStack virtualized rows example](https://tanstack.com/table/latest/docs/framework/react/examples/virtualized-rows). Keep follow mode under the reader's control.
+
 ## Must work
 
 - Generate 10 000 events: timestamp, severity, actor, variable-length message

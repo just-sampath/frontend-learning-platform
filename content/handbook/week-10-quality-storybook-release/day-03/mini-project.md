@@ -8,6 +8,25 @@ Time box: 60 to 75 minutes. Stop at pass criteria.
 
 A cheap-flight search box. The interesting product is failure, not the map of Europe.
 
+## Picture the finished result
+
+Keep the screen to a route search and a short flight list. The result region must make slow, empty, failed, recovered, and optimistic booking states easy to observe. When a seat hold fails, the row returns to its previous state and explains the rollback near the Book action.
+
+```text
+┌ Flight search ────────────────────────────────┐
+│ Route [DEL to BLR                    ] [Search]
+│ Loading flights...                            │
+│                                               │
+│ 06:20  DEL → BLR  2h 45m  ₹6,400  [Book]    │
+│ 09:10  DEL → BLR  2h 50m  ₹7,100  Seat held │
+│                                               │
+│ Could not hold that seat. It is available again.
+│ [Retry search]                                │
+└───────────────────────────────────────────────┘
+```
+
+Use the [Material progress indicator guidance](https://m3.material.io/components/progress-indicators/overview) to keep pending feedback close to the result. The tests must control every state through MSW.
+
 ## Must work
 
 - Search by route text

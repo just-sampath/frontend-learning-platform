@@ -12,6 +12,24 @@ Store in `frontend-labs/week-07-book-search/`.
 
 Hand-roll `fetch` (or a `searchBooks` helper that uses `fetch`). A public API (Open Library) or MSW is allowed. A local JSON file served by Vite plus a delay is allowed.
 
+## Picture the finished result
+
+Place the search at the top and split the result area into a book list and a compact match-count panel. They should look like one product even though both make their own request. While searching, each panel reports its own loading state. The exercise is complete when DevTools makes the duplicate request obvious.
+
+```text
+┌ Book search ─────────────────────────────────────┐
+│ Title [clean code                     ] [Search] │
+├──────────────────────────────┬──────────────────┤
+│ Results                      │ Match count      │
+│ Clean Code                   │ Loading...       │
+│ Robert C. Martin             │                  │
+│ Clean Architecture          │ Later: 2 matches │
+└──────────────────────────────┴──────────────────┘
+Network: GET /books?q=clean   GET /books?q=clean
+```
+
+Use the [Material progress guidance](https://m3.material.io/components/progress-indicators/overview) to keep loading feedback near each pending region. Do not fix the duplicate fetch in this lab; it is the observation you need for the next lesson.
+
 ## Must work
 
 - Search input. Debounce if you already know how (week 4); a Search button is acceptable.

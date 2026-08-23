@@ -10,6 +10,26 @@ Create a compact documentation home for a fictional API and record its build his
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+The documentation hub has a quiet product header, a contents list, and a main column of articles. On a laptop, contents can sit to the left of the main content. On a phone, contents move above it. A code sample and a status callout should look different from ordinary paragraphs without becoming decorative banners.
+
+```text
+┌ Northstar API                 Guides  Reference ┐
+├───────────────┬─────────────────────────────────┤
+│ Contents      │ Get started                     │
+│ Introduction  │ Connect to the API in minutes.  │
+│ Authentication│                                 │
+│ Errors        │ Status: All systems operational │
+│               │                                 │
+│               │ GET /v1/orders                  │
+│               │ ```                             │
+│               │ fetch(...)                      │
+└───────────────┴─────────────────────────────────┘
+```
+
+Study the centred wrapper and aligned columns in the [MDN grid wrapper recipe](https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook/Grid_wrapper). Use the structure as a reference while keeping your own tokens and content.
+
 ## Must work
 
 - Include top navigation, side contents, main article list, code sample, and status callout

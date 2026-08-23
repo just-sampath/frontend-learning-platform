@@ -10,6 +10,25 @@ Priya can navigate between queues and details without needless refetches, save a
 
 Not all state belongs in Redux. The milestone must prove deliberate ownership while handling cache keys, invalidation, concurrent mutations, and controlled mock failures.
 
+## Picture the finished result
+
+IssueOps should look almost unchanged from Week 7. That is intentional. Redux Toolkit and RTK Query replace scattered state and request handling; they are not a reason to add panels. The visible differences are better request feedback, reliable cached data, a draft that survives route changes, and mutations that show pending, success, or rollback honestly.
+
+Use small state cues near the affected content. A background refresh can leave old issue rows visible with a quiet updating message. Creating or editing an issue should disable only the relevant action while the request is pending. A failed optimistic change returns the row to its previous value and explains what happened.
+
+```text
+┌ IssueOps                                              Sync ┐
+│ Filters: client state       Issue rows: server cache       │
+│                                                            │
+│ IO-104  Login loop       Open          Updating...          │
+│ IO-103  Export delayed   Investigating                      │
+│                                                            │
+│ Create issue draft survives a visit to Settings            │
+└────────────────────────────────────────────────────────────┘
+```
+
+Use the working application in the [official Redux Essentials tutorial](https://redux.js.org/tutorials/essentials/part-7-rtk-query-basics) to study the difference between local UI state and cached server data. Do not copy its social-feed design into IssueOps.
+
 ## Inherited baseline
 
 - [ ] IO-01 through IO-06 are complete

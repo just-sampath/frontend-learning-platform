@@ -12,6 +12,24 @@ Write the story and the state map **before** you write components. If you coded 
 
 Store it in `frontend-labs/week-07-support-dashboard/`. Vite + React 19.2 + TypeScript is fine. Copy a week-6 lab setup if that is faster than a fresh scaffold.
 
+## Picture the finished result
+
+The page has a ticket list and a details panel. Urgent and Unassigned filters sit above the list. Selecting a ticket fills the panel with its title, priority, assignee, and description. Before a selection, the panel explains what to do. The written user story and state map live in the repository, not inside the product screen.
+
+```text
+┌ Support dashboard ─────────────────────────────────┐
+│ [ ] Urgent only   [ ] Unassigned only              │
+├────────────────────────┬───────────────────────────┤
+│ T-18  Login blocked    │ Select a ticket           │
+│ Urgent · Unassigned    │ to see its details.       │
+│                        │                           │
+│ T-17  Refund question  │ Selected version:         │
+│ Normal · Maya          │ Login blocked             │
+└────────────────────────┴───────────────────────────┘
+```
+
+Study the list and detail information order in [Sentry's issue documentation](https://docs.sentry.io/product/issues/). Keep the visual shell small; the user story, acceptance criteria, and state classification are required evidence.
+
 ## Must work
 
 - A written user story with a reason

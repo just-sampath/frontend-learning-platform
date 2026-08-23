@@ -10,6 +10,27 @@ Create a help page where customers can scan common questions and find the right 
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+The help page opens with a clear title and a short set of page links. Five questions follow as stacked disclosure rows. A visitor can read every question without opening anything and reveal one answer at a time. Beneath the FAQ, three contact cards explain which channel to use and when it is available.
+
+```text
+┌ Help centre ──────────────────────────┐
+│ Questions  Contact options            │
+│                                      │
+│ Frequently asked questions            │
+│ ▸ How do I reset my password?         │
+│ ▾ Where can I find an invoice?        │
+│   Open Billing, then choose Invoices. │
+│ ▸ Can I change my plan?               │
+│                                      │
+│ Email support │ Phone │ Community     │
+│ within 1 day  │ 9 to 5│ peer answers │
+└──────────────────────────────────────┘
+```
+
+Use the [GOV.UK accordion guidance](https://design-system.service.gov.uk/components/accordion/) to study clear question labels and revealed content. Your assignment uses native `details` and `summary`, so do not replace them with a JavaScript component.
+
 ## Must work
 
 - Include page navigation, five FAQ items using details and summary, and three contact-channel cards

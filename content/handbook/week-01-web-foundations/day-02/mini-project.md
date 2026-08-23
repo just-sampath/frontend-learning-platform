@@ -10,6 +10,29 @@ Create a readable café menu page for customers comparing drinks and food before
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+The café name and a one-line description sit at the top. Just below, links jump to Coffee, Tea, Food, and Allergens. Each menu section repeats the same pattern: item name, short description, and price. The allergen note and visit or contact link come after the menu, not between products.
+
+```text
+┌ Corner Cup ─────────────────────┐
+│ Coffee  Tea  Food  Allergens    │
+│                                 │
+│ Coffee                          │
+│ Flat white        £3.20         │
+│ Double espresso with milk       │
+│ Long black        £2.60         │
+│                                 │
+│ Tea                             │
+│ Masala chai       £3.00         │
+│                                 │
+│ Allergen information            │
+│ [Ask us about ingredients]      │
+└─────────────────────────────────┘
+```
+
+Study the type hierarchy in the [GOV.UK heading guidance](https://design-system.service.gov.uk/styles/headings/). Do not copy the visual identity. Use the reference to see how headings and body text create a page that can be scanned.
+
 ## Must work
 
 - Include header, navigation links to page sections, main content, and footer

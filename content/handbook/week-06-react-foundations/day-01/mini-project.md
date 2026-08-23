@@ -8,6 +8,25 @@ Time box: 60 to 75 minutes. Stop at pass criteria. Appearance can be plain.
 
 A neighbourhood canteen publishes today's menu on a tablet at the counter. Categories come from a typed in-memory array. Some categories have no dishes yet.
 
+## Picture the finished result
+
+This looks like a tablet menu with one section per category. Each section has a heading and repeated dish rows. A row keeps the dish name and price together, with dietary labels underneath or beside the name. An empty category still has its heading and a quiet message, so it does not disappear from today's menu.
+
+```text
+┌ Today's canteen menu ─────────────────────┐
+│ Breakfast                                │
+│ Masala omelette              ₹90         │
+│ Vegetarian                              │
+│ Idli and sambar              ₹70         │
+│ Vegan · Gluten-free                     │
+│                                          │
+│ Desserts                                 │
+│ No desserts are listed yet.              │
+└──────────────────────────────────────────┘
+```
+
+Study the repeated content structure in the [Material card guidance](https://m3.material.io/components/cards). You do not need cards or Material styling. Use the reference to see how a component keeps one subject's name, details, and metadata together.
+
 ## Must work
 
 - A page component, a category section, a dish row, a dietary badge, and an empty-category message: each as its own component

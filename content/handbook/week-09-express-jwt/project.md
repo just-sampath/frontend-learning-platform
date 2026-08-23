@@ -26,6 +26,33 @@ mkdir src
 
 Set `"type": "module"` and add these scripts to `package.json`: `dev` as `tsx watch src/server.ts`, `typecheck` as `tsc --noEmit`, `test` as `vitest run`, `build` as `tsc -p tsconfig.json`, and `start` as `node dist/server.js`. In `tsconfig.json`, use `module` and `moduleResolution` `NodeNext`, `rootDir` `src`, `outDir` `dist`, and `strict: true`. Commit the lockfile. Do not add a database, ORM, password-hashing package, refresh token, or production identity claim.
 
+## Picture the finished result
+
+IssueOps now opens at a compact login page. After a successful login, the same application shell and issue routes from earlier weeks appear. The signed-in user's name and role are visible in the shell. Controls that the role cannot use are either absent or clearly disabled according to the stated rules, while direct forbidden requests still receive proper server responses.
+
+Session expiry should not turn the screen blank. Keep the shell understandable, show a short explanation, and provide a route back to login. A request error belongs near the route or form that made the request.
+
+```text
+Login
+┌ IssueOps ─────────────────────┐
+│ Sign in                       │
+│ Email    [                 ]  │
+│ Password [                 ]  │
+│ [Sign in]                     │
+└───────────────────────────────┘
+               ↓
+Authenticated shell
+┌ IssueOps          Maya, manager ┐
+│ Issues  New  Settings           │
+│                                 │
+│ Issue list and filters          │
+│                                 │
+│ [Sign out]                      │
+└─────────────────────────────────┘
+```
+
+Study the field order, labels, and error placement in [web.dev's sign-in form guidance](https://web.dev/articles/sign-in-form-best-practices). The server structure should follow this project's API contract and the [Express middleware model](https://expressjs.com/en/guide/using-middleware/), not code copied from the reference.
+
 ## Inherited baseline
 
 - [ ] IO-01 through IO-12 are complete

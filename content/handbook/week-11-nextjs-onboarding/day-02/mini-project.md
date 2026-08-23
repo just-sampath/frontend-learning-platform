@@ -10,6 +10,24 @@ Northbridge's shift lead needs to see who is on the warehouse floor today. The n
 
 Store in `frontend-labs/week-11-team-availability/`.
 
+## Picture the finished result
+
+Show the board title and today's date above a server-rendered list of people. Role filters sit near the heading. Each person row or card shows name, role, availability text, and a favourite button. The initial screen already contains every name before JavaScript runs. Filtering and starring feel like small enhancements to that complete first paint.
+
+```text
+┌ Team availability                  Today ┐
+│ Role [All ▾]                              │
+│                                           │
+│ ☆ Asha Rao      Picker       Available    │
+│ ★ Imran Ali     Shift lead   Available    │
+│ ☆ Mei Chen      Engineer     Off floor    │
+│                                           │
+│ 8 people shown                            │
+└───────────────────────────────────────────┘
+```
+
+Use the scanning pattern in the [Mantine table examples](https://mantine.dev/core/table/) as a visual reference. The important boundary is architectural: names arrive in server-rendered HTML, while role filtering and favourites belong to the client.
+
 ## Must work
 
 - A server-only data helper (mark it with `import 'server-only'` if you have the package, or keep it in a file that the client never imports) returning eight to twelve people: `id`, `name`, `role`, `available`

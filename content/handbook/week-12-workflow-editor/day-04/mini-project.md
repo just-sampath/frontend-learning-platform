@@ -10,6 +10,25 @@ A workshop page has four fake node types in a list: HTTP request, Delay, Conditi
 
 Store it in `frontend-labs/week-12-config-workshop/`.
 
+## Picture the finished result
+
+The page is split between a four-row node list and a configuration drawer or side panel. Selecting a row loads that node's fields. Dirty state appears beside the selected node and near the Save action. Cancel restores the last saved values. Switching rows while dirty opens a focused decision with Save, Discard, and Stay.
+
+```text
+┌ Node configuration workshop ─────────────────────────┐
+│ HTTP request       Saved │ Configuration: Delay     │
+│ Delay          Unsaved   │ Duration in seconds      │
+│ Condition          Saved │ [30                  ]   │
+│ Email              Saved │                         │
+│                           │ Unsaved changes          │
+│                           │ [Cancel] [Save]          │
+└──────────────────────────────────────────────────────┘
+
+On switch: Save changes?  [Save] [Discard] [Stay]
+```
+
+Use the field and error examples in the [Mantine form documentation](https://mantine.dev/form/use-form/) as a visual reference. The form must still use the React Hook Form and Zod structure specified below.
+
 ## Must work
 
 - Four Zod schemas, one per type. A discriminated union keyed on `type`.

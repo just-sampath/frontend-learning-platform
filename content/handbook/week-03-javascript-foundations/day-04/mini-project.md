@@ -8,6 +8,27 @@ Time box: 60 to 75 minutes. Stop at pass criteria. Appearance can be plain.
 
 A small library lists books. Staff need unique author names, books grouped by genre, and a title-sorted view that does not destroy the shelf order they typed.
 
+## Picture the finished result
+
+Show the source shelf order first so it is easy to prove that sorting did not mutate it. Put unique authors and genre groups in separate sections. A small sort control can switch the visible sorted view between title and year, while the original-order section stays fixed.
+
+```text
+┌ Library catalogue ───────────────────────────────┐
+│ Original shelf order                            │
+│ 1. River Town   2. Night Bus   3. Small Worlds  │
+│                                                  │
+│ Unique authors: A. Sen, M. Rao, T. Ali           │
+│                                                  │
+│ Grouped by genre                                 │
+│ Fiction: River Town, Small Worlds                │
+│ Essays: Night Bus                                │
+│                                                  │
+│ Sorted view [Title ▾]                            │
+└──────────────────────────────────────────────────┘
+```
+
+Use the [GOV.UK table guidance](https://design-system.service.gov.uk/components/table/) to study scan-friendly rows if you render the books as a table. A plain list is fine when it makes the groupings clearer.
+
 ## Must work
 
 - A fixture array of at least eight books: `{ id, title, author, genre, year }`. Some authors repeat. At least three genres. At least one missing `year`.

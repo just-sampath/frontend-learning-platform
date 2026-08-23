@@ -10,6 +10,27 @@ Arun needs to find products by text and category and compare price and stock bef
 
 A static list is too slow to scan. The first milestone creates a clear data model and synchronous filtering while teaching separation between data, calculations, DOM rendering, and events.
 
+## Picture the finished result
+
+Product Explorer is a single catalogue page. A heading and result summary come first. A control strip lets the coordinator search, choose a category, and change the sort order. The products appear as repeated cards with the same information in the same places: name, category, price, stock state, and a small action or detail area.
+
+This is a local, synchronous application. The product array is already in the code, so there is no loading spinner or network error. Filtering and sorting should update the summary and card grid immediately. An empty result replaces the grid with one plain explanation and a way to clear the filters.
+
+```text
+┌ Product Explorer ──────────────────────────────────────────┐
+│ Find equipment for the office                              │
+│ [Search products        ] [Category ▾] [Sort: Name ▾]      │
+│ 8 products shown                                           │
+│                                                            │
+│ ┌ Laptop stand ───┐ ┌ Keyboard ──────┐ ┌ Desk lamp ─────┐ │
+│ │ Accessories     │ │ Peripherals    │ │ Lighting       │ │
+│ │ £42   In stock  │ │ £75   Low stock│ │ £28  In stock  │ │
+│ └─────────────────┘ └─────────────────┘ └────────────────┘ │
+└────────────────────────────────────────────────────────────┘
+```
+
+Use the product-listing example in [MDN's common grid layouts](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Common_grid_layouts) as a visual reference. Study the repeated card rhythm and wrapping grid. Your logic and data model still need to follow this project's requirements.
+
 ## Inherited baseline
 
 - [ ] This is a new project; AdminKit remains separate

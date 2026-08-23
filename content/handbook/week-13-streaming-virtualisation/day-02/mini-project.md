@@ -10,6 +10,26 @@ A football (soccer) board reconstructs a match from a stream of events. The same
 
 Store it in `frontend-labs/week-13-match-reducer/`.
 
+## Picture the finished result
+
+The match header shows teams, score, clock or sequence, and match status. The event history sits below in received order. A small Replay history action can rebuild the view from the stored events. Duplicate events and a goal after full time should appear in test evidence, but they must not corrupt the visible score.
+
+```text
+┌ Northbridge  2 : 1  Riverside      Full time ┐
+│ Event history                                  │
+│ 01  Match started                              │
+│ 02  Goal · Northbridge · Asha                  │
+│ 03  Yellow card · Riverside                    │
+│ 04  Goal · Riverside                           │
+│ 05  Goal · Northbridge                         │
+│ 06  Match completed                            │
+│                                                │
+│ [Replay history]                               │
+└────────────────────────────────────────────────┘
+```
+
+Use the key and value hierarchy in the [GOV.UK summary list](https://design-system.service.gov.uk/components/summary-list/) for the match header. Reducer replay tests, sequence handling, and duplicate policy are the important evidence.
+
 ## Must work
 
 - Events as a discriminated union: match started, goal, card, substitution, match completed (add one more type if you want)

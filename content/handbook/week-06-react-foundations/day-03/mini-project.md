@@ -8,6 +8,24 @@ Time box: 60 to 75 minutes. Stop at pass criteria. Appearance can be plain.
 
 A flatmate list of expenses. They want search, category, a minimum and maximum amount, sort direction, a matching total, and a reset. The source list is static. The filters are live.
 
+## Picture the finished result
+
+Filters form a compact control bar above the expense list. Every change updates the matching rows and total immediately. Keep the Reset action next to the controls. If nothing matches, the list area shows one empty message while the original source data remains untouched.
+
+```text
+┌ Expense filter ─────────────────────────────────────┐
+│ Search [rent      ]  Category [All ▾]              │
+│ Min [0]  Max [5000]  Sort [Newest ▾]  [Reset]      │
+│                                                    │
+│ 12 Aug  Rent contribution   Housing      ₹4,000    │
+│ 03 Aug  Internet             Utilities      ₹799    │
+│                                                    │
+│ Matching total: ₹4,799                              │
+└────────────────────────────────────────────────────┘
+```
+
+Study label and control placement in the [GOV.UK select guidance](https://design-system.service.gov.uk/components/select/). Keep this lab smaller and derive the rows and total during render rather than storing them.
+
 ## Must work
 
 - A typed array of expenses: `id`, description, category, amount, date

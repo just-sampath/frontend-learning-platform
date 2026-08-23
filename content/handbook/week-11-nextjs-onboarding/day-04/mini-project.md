@@ -10,6 +10,26 @@ A canteen site lists recipes. The layout is fast. Recommendations are slow on pu
 
 Store in `frontend-labs/week-11-recipe-portal/`.
 
+## Picture the finished result
+
+Keep the canteen header and navigation visible immediately. The recipe index area first shows skeleton rows with the same shape as the final recipe cards, then streams the real list. Recommendations occupy a separate section below or beside the list. If they fail, only that section changes to an error with Retry. An unknown recipe gets not-found content without losing the site identity.
+
+```text
+┌ Canteen recipes        Home  Recipes ┐
+├───────────────────────────────────────┤
+│ Recipes                               │
+│ ░░░░░░░░░░  ░░░░░░                   │
+│ ░░░░░░░░░░  ░░░░░░   loading shape  │
+│                                       │
+│ Later: Tomato rice · 25 min           │
+│        Lentil soup · 40 min           │
+│                                       │
+│ Recommendations could not load. [Retry]
+└───────────────────────────────────────┘
+```
+
+Study route-level loading and streaming in the [Next.js streaming guide](https://nextjs.org/docs/app/guides/streaming). Keep the stable shell outside the slow and failing boundaries.
+
 ## Must work
 
 - Fast layout and navigation (home, recipes)

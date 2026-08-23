@@ -10,6 +10,34 @@ Maya, a support manager, needs a fast overview before the morning stand-up.
 
 The raw information exists as disconnected numbers and rows. The interface must turn it into a meaningful, navigable document before responsiveness or interactivity is added.
 
+## Picture the finished result
+
+Open the page at a normal laptop width. A slim header sits at the top with the AdminKit name and a few navigation links. The main content starts with the page title and a short sentence for Maya. Four small KPI cards come next. Below them, the recent activity table takes most of the width and the queue health card sits beside it. The footer closes the document.
+
+Nothing moves in this milestone. The KPI cards, activity rows, and progress values are realistic sample content written in HTML. If CSS is disabled, the same reading order should still make sense.
+
+Use this as the screen map:
+
+```text
+┌ AdminKit                         Overview  Users  Settings ┐
+├────────────────────────────────────────────────────────────┤
+│ Daily support overview                                    │
+│ What Maya needs before the morning stand-up               │
+│                                                            │
+│ Open tickets │ First response │ Satisfaction │ Backlog     │
+│      42      │     18 min     │     94%      │   +6       │
+│                                                            │
+│ Recent activity                         Queue health        │
+│ Ticket   Customer   Category   Status   Billing      8/12  │
+│ #1842    Acme       Login      Open     Technical   11/15  │
+│ #1841    North Co   Billing    Waiting  General      4/10  │
+├────────────────────────────────────────────────────────────┤
+│ Support operations dashboard                              │
+└────────────────────────────────────────────────────────────┘
+```
+
+Study the overall page hierarchy in the [official Next.js dashboard example](https://nextjs.org/learn/dashboard-app). Look at the relationship between navigation, summary cards, and the main data area. Do not copy its code, colours, or sidebar. AdminKit has the smaller scope shown above.
+
 ## Inherited baseline
 
 - [ ] Nothing. This is a new project.

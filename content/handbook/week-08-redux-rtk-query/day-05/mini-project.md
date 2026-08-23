@@ -10,6 +10,23 @@ Build a post list where reaction mutations update immediately, reject selected r
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+Render a short feed of post cards. Reaction buttons and counts sit at the bottom of each post. Clicking a reaction changes the count immediately and marks that action as pending. A selected failure restores the exact previous count and places a concise error near the post, without turning the whole feed into an error page.
+
+```text
+┌ Reaction board ─────────────────────────────┐
+│ Priya · Release notes                      │
+│ The new search is live for the support team.
+│ [👍 12] [🎉 4] [❤️ 7]   Saving...          │
+│                                            │
+│ Failure: Could not save that reaction.     │
+│ The count has returned to its old value.   │
+└────────────────────────────────────────────┘
+```
+
+Use the post and reaction flow in the [official Redux Essentials application](https://redux.js.org/tutorials/essentials/part-4-using-data) as a behavioural reference. Implement the optimistic cache patch and rollback required below.
+
 ## Must work
 
 - Provide list and detail cache tags

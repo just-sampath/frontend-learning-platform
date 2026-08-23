@@ -36,6 +36,35 @@ npm install -D vitest@4.1 postcss postcss-preset-mantine postcss-simple-vars
 
 Add `"test": "vitest run"` and `"test:watch": "vitest"` scripts. Run the untouched app. Use `npx vitest run --passWithNoTests` once to verify the runner without weakening the real `test` script; by Friday, the onboarding transition tests must make `npm test` pass normally. Commit `package.json` and `package-lock.json`. This baseline supports Week 11 onboarding tests and the later workflow schemas. Do not install Redux, React Flow, a database client, or Storybook yet.
 
+## Picture the finished result
+
+FlowOps starts with a public landing page that explains the product in plain language. Entering the app begins a short onboarding flow with one decision per step and a visible progress indicator. Once inside, the workflow list becomes the home base. It shows saved workflows, status, last update, and a clear action to create one.
+
+The editor and run pages are placeholders in this milestone, but they must look intentional. A placeholder states what the route is for and where the user can go next. Loading, error, and not-found boundaries keep the surrounding shell visible.
+
+```text
+Landing
+┌ FlowOps ─────────────────────┐
+│ Automate routine team work   │
+│ [Get started]  How it works  │
+└──────────────────────────────┘
+               ↓
+Onboarding
+┌ Step 1 of 3 ────────────────┐
+│ Team and goal               │
+│ [field or choice]           │
+│ [Back]          [Continue]  │
+└─────────────────────────────┘
+               ↓
+Workflow list
+┌ Workflows              [New] ┐
+│ Expense approval  Published  │
+│ Daily report      Draft      │
+└──────────────────────────────┘
+```
+
+Study the route hierarchy and responsive shell shown in the [official Next.js dashboard course](https://nextjs.org/learn/dashboard-app). FlowOps is a workflow product, so use the reference to understand page relationships, not to copy its financial content or styles.
+
 ## Inherited baseline
 
 - [ ] This is a new flagship project

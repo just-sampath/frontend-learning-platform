@@ -10,6 +10,27 @@ A small operations console polls the selected service. After the operator switch
 
 Build the repair as a self-contained React and TypeScript lab. Reproduce the stale result manually, write a failing regression test, and prepare a bounded task. Then use one of Claude Code, Cursor, or Codex as the implementer. Review the resulting diff in a fresh context, accept or reject each material change, run the verification, and write a short incident record.
 
+## Picture the finished result
+
+The console has a service selector, a status panel, and a small polling or refresh indicator. To reproduce the bug, select Payments, start a delayed request, then switch to Search before Payments returns. Before the fix, Payments incorrectly paints into the Search panel. After the fix, the selected service and displayed response always agree. Monitoring evidence sits in a separate debug section or test record.
+
+```text
+┌ Service operations console ────────────────────────┐
+│ Service [Search ▾]              Refreshing...     │
+│                                                   │
+│ Search                                            │
+│ Status: Healthy                                   │
+│ Response belongs to: Search                       │
+│ Updated 10:42:08                                  │
+│                                                   │
+│ Monitoring: release ops@0.2 · operation op-91ad  │
+└───────────────────────────────────────────────────┘
+
+Regression: delayed Payments response cannot replace Search.
+```
+
+Use the context layout in [Sentry's Issue Details documentation](https://docs.sentry.io/product/issues/issue-details/) when recording release and operation evidence. The AI tool receives a bounded repair task; the learner still owns reproduction, the failing test, diff review, and incident note.
+
 ## Must work
 
 - Two services can be selected and each produces a deliberately delayed response.

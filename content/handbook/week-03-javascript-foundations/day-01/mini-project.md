@@ -8,6 +8,25 @@ Time box: 60 to 75 minutes. Stop at pass criteria. Appearance can be plain.
 
 A shop assistant types a net amount and a tax rate. The till must show tax and gross. The original ticket object must stay untouched so a reprint still shows what was typed.
 
+## Picture the finished result
+
+Use a tiny till screen with two inputs and one Calculate button. The result area shows net, tax, and gross as labelled values. Under it, add a proof panel that prints the input object before the function call, the returned object, and the original input after the call. The two original-input blocks should match exactly.
+
+```text
+┌ Till tax calculator ───────────────┐
+│ Net amount [20.00]  Tax rate [20] │
+│ [Calculate]                       │
+│                                   │
+│ Net £20.00   Tax £4.00   Gross £24.00
+│                                   │
+│ Before  { net: 20, taxRate: 0.2 } │
+│ Result  { net: 20, tax: 4, gross: 24 }
+│ After   { net: 20, taxRate: 0.2 } │
+└───────────────────────────────────┘
+```
+
+Study the key and value rhythm in the [GOV.UK summary list](https://design-system.service.gov.uk/components/summary-list/). Plain `pre` output is also acceptable. The visual proof of immutability matters more than styling.
+
 ## Must work
 
 - One function that accepts an input object such as `{ net: 20, taxRate: 0.2 }`

@@ -10,6 +10,24 @@ Build a Redux directory of people and teams with entity IDs, team membership, de
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+Show teams in a left column and the selected team's members in the main area. A search field filters people without duplicating them inside each team object. The header reports active people in the selected team. During the simulated import, a small status message changes from importing to complete or failed.
+
+```text
+┌ Team directory                         [Import people] ┐
+├──────────────┬────────────────────────────────────────┤
+│ Teams        │ Platform team · 4 active               │
+│ Platform  6  │ Search [                         ]     │
+│ Support   8  │                                        │
+│ Finance   4  │ P-12 Asha Rao      Active             │
+│              │ P-18 Neel Shah     Away               │
+│              │ Importing 12 records...                │
+└──────────────┴────────────────────────────────────────┘
+```
+
+Use the row and column guidance in the [GOV.UK table component](https://design-system.service.gov.uk/components/table/) for the visible directory. The normalized IDs and memoized selectors remain the important architecture.
+
 ## Must work
 
 - Store people and teams by stable ID or use createEntityAdapter

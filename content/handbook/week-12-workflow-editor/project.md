@@ -10,6 +10,27 @@ Devika selects a template, adds and configures automation steps, connects them, 
 
 A canvas library can render nodes, but product quality depends on a stable domain model, deliberate state ownership, validation, migrations, keyboard alternatives, and recoverable persistence.
 
+## Picture the finished result
+
+The editor has three clear regions. A palette lists the available step types. The centre canvas shows nodes and connections. A configuration panel or drawer edits the selected node. The page header holds the workflow name, save state, validation summary, and publish action.
+
+Dragging is only one path. A keyboard user can add and order the same steps through the list or table editor. Selecting a node connects the canvas and configuration panel: the selected name appears in both places. Validation lists every blocking issue and links or moves focus to the affected item.
+
+```text
+┌ Expense approval                 Saved       [Publish] ┐
+├──────────────┬──────────────────────────┬───────────────┤
+│ Step palette │ Canvas                   │ Configuration │
+│ Trigger      │ [Start]                  │ Email step    │
+│ Condition    │    │                     │ Recipient     │
+│ Email        │ [Approval] → [Email]     │ [          ]  │
+│ Delay        │                          │ [Save step]   │
+├──────────────┴──────────────────────────┴───────────────┤
+│ 2 validation issues   [Open list editor]                │
+└─────────────────────────────────────────────────────────┘
+```
+
+Use the [official React Flow examples](https://reactflow.dev/examples) to understand nodes, handles, selection, and canvas controls. Do not copy a complete template. The domain model, keyboard alternative, validation, and persistence below are the real assignment.
+
 ## Inherited baseline
 
 - [ ] FO-01 through FO-06 are complete

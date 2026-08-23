@@ -10,6 +10,28 @@ Create a one-page profile for a fictional junior designer that can be opened dir
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+Think of a compact profile sheet, not a social network. The person's image and name appear first, followed by the role and biography. Skills sit under their own heading as a short list. The contact link is the final useful action. Keep the content in one centred column so it is easy to read when the file opens.
+
+```text
+┌──────────────────────────────┐
+│          [portrait]          │
+│ Asha Rao                     │
+│ Junior product designer      │
+│                              │
+│ About                        │
+│ Two short paragraphs...      │
+│                              │
+│ Skills                       │
+│ • Research  • Figma  • HTML  │
+│                              │
+│ Contact Asha                 │
+└──────────────────────────────┘
+```
+
+Use the [MDN card layout recipe](https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook/Card) to see how a simple card keeps its sections distinct. Your page can be plainer. The semantic document and working relative image path matter more than polish.
+
 ## Must work
 
 - Include name, role, short biography, skills list, contact link, and one decorative or informative image

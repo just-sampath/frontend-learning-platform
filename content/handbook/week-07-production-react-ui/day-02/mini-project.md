@@ -20,6 +20,24 @@ Store in `frontend-labs/week-07-session-directory/`.
 
 Use in-memory session data (eight or more rows, at least two tracks and two days). No MSW required.
 
+## Picture the finished result
+
+The sessions route has filters above a page of session rows or cards. The current search, track, day, and page are visible in the URL. Selecting a session opens a detail route with title, speaker, time, track, room, and a link back to the filtered list. An unknown ID gets a purposeful not-found screen.
+
+```text
+┌ Conference sessions ───────────────────────────────┐
+│ Search [testing ] Track [All ▾] Day [Friday ▾]    │
+│                                                    │
+│ 10:00  Testing React forms   Frontend   Hall B    │
+│ 13:30  Reliable browser APIs Web        Room 4    │
+│                                                    │
+│ [Previous]  Page 1  [Next]                         │
+└────────────────────────────────────────────────────┘
+URL: /sessions?q=testing&day=friday&page=1
+```
+
+Use the route relationships in the [official Next.js dashboard example](https://nextjs.org/learn/dashboard-app) as a visual reference only. Implement this lab with React Router and its stated URL rules.
+
 ## Must work
 
 - `BrowserRouter` and a route table

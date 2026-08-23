@@ -10,6 +10,25 @@ Build a small React dashboard against an Express endpoint that deliberately retu
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+Build a grid of small failure scenarios with one Trigger button each. The resulting feedback appears at the correct scope: beneath a field, near an operation, across a route, or as a session-expired notice. The request ID is easy to copy. Retry appears only on failures where repeating the request is safe.
+
+```text
+┌ API recovery dashboard ───────────────────────────────┐
+│ [Validation] [Unauthenticated] [Forbidden] [Missing] │
+│ [Conflict]   [Server error]    [Timeout]   [Offline] │
+│                                                      │
+│ Current result: Server error                         │
+│ We could not load the queue.                         │
+│ Request ID req-91ad                    [Retry]        │
+│                                                      │
+│ Diagnostic note: response 500, route /queue          │
+└──────────────────────────────────────────────────────┘
+```
+
+Study evidence order in [Sentry's Issue Details documentation](https://docs.sentry.io/product/issues/issue-details/). Keep developer diagnostics separate from the user-facing recovery message.
+
 ## Must work
 
 - Use one typed error parser

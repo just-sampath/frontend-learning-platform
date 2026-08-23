@@ -8,6 +8,24 @@ Time box: 60 to 75 minutes. Stop at pass criteria. Appearance can be plain.
 
 A desk timer for one focus block. Start, pause, reset, a duration you can set before start, remaining time on screen, remaining time in `document.title`. Leaving the page must not leave a running interval behind.
 
+## Picture the finished result
+
+The timer is one calm panel. A duration field appears before the timer starts. The remaining time is the largest text on the page, with Start, Pause, and Reset directly below it. Add a small status line such as Ready, Focusing, or Paused. Do not add task lists, sounds, or statistics.
+
+```text
+┌ Focus timer ─────────────────────────┐
+│ Duration in minutes [25]             │
+│                                     │
+│              24:18                  │
+│              Focusing               │
+│                                     │
+│       [Pause]  [Reset]               │
+│ Browser tab title: 24:18 · Focus     │
+└─────────────────────────────────────┘
+```
+
+Use the [Material progress guidance](https://m3.material.io/components/progress-indicators/overview) only to study how active work is labelled. The countdown text is sufficient; the cleanup behaviour is what makes this lab pass.
+
 ## Must work
 
 - Configurable duration (seconds), remaining time, running or paused

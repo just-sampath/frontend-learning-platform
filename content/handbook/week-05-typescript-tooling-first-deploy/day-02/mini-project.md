@@ -10,6 +10,24 @@ An office manager scans a small staff directory, chooses a sort column, and hide
 
 Store in `frontend-labs/week-05-directory-table/`.
 
+## Picture the finished result
+
+Filters sit above one staff table. The department control narrows the rows. A column control lets the manager show or hide permitted columns, and selecting a column heading or sort control changes the order. Missing desk values use the written placeholder policy in the cell, never an empty crash.
+
+```text
+┌ Employee directory ─────────────────────────────────┐
+│ Department [All ▾]  Columns [Name, Role, Desk ▾]   │
+│ Sort by [Name ▾]                     [Export names] │
+│                                                     │
+│ Name          Department   Title          Desk      │
+│ Asha Rao      Support      Team lead      4B        │
+│ Imran Ali     Finance      Analyst        Not set   │
+│ Mei Chen      Support      Specialist     2A        │
+└─────────────────────────────────────────────────────┘
+```
+
+Use the [GOV.UK table guidance](https://design-system.service.gov.uk/components/table/) to study captions, column headings, and row scanning. Do not use a table for the filter controls themselves.
+
 ## Must work
 
 - At least six employees: `id`, `name`, `department`, `title`, optional `desk`

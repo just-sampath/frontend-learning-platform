@@ -10,6 +10,23 @@ Devika's critical create-publish-run-inspect journey must be reviewable, measura
 
 Complex code alone is not evidence of production skill. The final milestone must expose difficult states, protect privacy, link errors to releases, demonstrate measured performance, and show disciplined change and incident handling.
 
+## Picture the finished result
+
+The flagship is the complete FlowOps journey, not a new screen. A reviewer can start on the landing page, finish onboarding, create and validate a workflow, publish it, start a run, watch live progress, inspect a long log, and recover from a planned failure. Every route uses the same restrained shell and the same language for status.
+
+The release also has evidence outside the product. Storybook displays important components and failure states. Monitoring shows a named release, useful context, and scrubbed data. Architecture, incident, performance, AI review, and runbook documents explain decisions without pretending the build was flawless.
+
+```text
+FlowOps product journey                         Release evidence
+Landing → Onboarding → Workflows                Storybook states
+                    ↓                           Monitoring issue
+              Editor → Publish                  Performance notes
+                    ↓                           Incident record
+               Live run and logs                Runbook and README
+```
+
+Study the information order in [Sentry's Issue Details documentation](https://docs.sentry.io/product/issues/issue-details/): impact first, then evidence and context. Use that principle for FlowOps monitoring and incident material. The final acceptance list below defines the product, not the reference.
+
 ## Inherited baseline
 
 - [ ] FO-01 through FO-18 are complete and feature-frozen

@@ -10,6 +10,25 @@ A volunteer coordinator searches 2,000 contacts. Typing in the search box stutte
 
 Store it in `frontend-labs/week-14-contact-list/`. Vite 8, React 19.2, TypeScript 7.0. Mantine 9 is optional.
 
+## Picture the finished result
+
+Search sits above a two-pane contact directory. The left pane scrolls through matching names. Selecting one fills the detail pane with basic contact information. A no-results message replaces only the list. The deliberately slow and repaired versions should look and behave the same, which makes the measurement evidence easier to trust.
+
+```text
+┌ Contact directory ──────────────────────────────────┐
+│ Search contacts [asha                         ]    │
+├────────────────────────┬────────────────────────────┤
+│ 3 matches              │ Asha Rao                   │
+│ Asha Rao               │ Volunteer coordinator     │
+│ Asha Menon             │ asha.rao@example.test     │
+│ Asha Iyer              │ Pune                       │
+│                        │                            │
+│ scrollable large list  │ Selected contact details  │
+└────────────────────────┴────────────────────────────┘
+```
+
+Use the [Mantine virtualized table example](https://mantine.dev/core/table/) to see how a large data region can stay visually ordinary after optimization. Measure before choosing memoization or virtualization.
+
 ## Must work
 
 - A search field with a visible label

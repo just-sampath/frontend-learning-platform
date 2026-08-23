@@ -10,6 +10,24 @@ Continue `frontend-labs/week-04-weather/`. The traveller stars cities they alway
 
 Selected-for-compare stays in the URL (day 4). Favourites are personal and belong in `localStorage`.
 
+## Picture the finished result
+
+Keep the compare screen from Day 4. Add a star control beside each city name and a small Favourites section near the search area. A filled or empty star cannot be the only signal; use text or an accessible label such as Add Bengaluru to favourites. Clearing compare selections and clearing favourites must have labels that say exactly what they remove.
+
+```text
+┌ Compare city weather ───────────────────────────┐
+│ Search [                         ]              │
+│ Favourites: ★ Bengaluru   ★ Kochi [Clear favourites]
+│                                                │
+│ Bengaluru  ★ Saved        Berlin  ☆ Add        │
+│ 27°C                      14°C                  │
+│                                                │
+│ [Clear compared cities]                        │
+└────────────────────────────────────────────────┘
+```
+
+Study persistent choice placement in the [GOV.UK checkbox guidance](https://design-system.service.gov.uk/components/checkboxes/). Your favourite control can be a button, but it must expose both the city and the action to assistive technology.
+
 ## Must work
 
 - A favourite control per city (on suggestions, compare rows, or both)

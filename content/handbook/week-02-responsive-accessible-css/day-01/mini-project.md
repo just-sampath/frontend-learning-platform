@@ -10,6 +10,24 @@ Build an event schedule that helps visitors scan sessions on phone and desktop.
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+On a phone, show one session after another as readable blocks. Time and title should be the first things a visitor notices, with speaker, track, and room close by. At a wider width, sessions can form a grid or a carefully designed table. Long titles must expand the row or card instead of overlapping the next item.
+
+```text
+Phone                         Wider screen
+┌ 09:00 ──────────────┐       ┌ Time  Session       Track  Room ┐
+│ Opening keynote     │       │ 09:00 Opening...    Main   Hall │
+│ Leena Shah          │       │ 10:00 CSS systems   Web    B12  │
+│ Main track · Hall A │       │ 10:00 Testing UI    QA     C04  │
+└─────────────────────┘       └───────────────────────────────┘
+┌ 10:00 ──────────────┐
+│ A very long title...│
+└─────────────────────┘
+```
+
+Study the distinction between layout grids and data tables in the [GOV.UK table guidance](https://design-system.service.gov.uk/components/table/). Choose the structure that makes session relationships clearest, then plan its narrow-screen behaviour.
+
 ## Must work
 
 - Show date, time, title, speaker, track, and room for at least eight sessions

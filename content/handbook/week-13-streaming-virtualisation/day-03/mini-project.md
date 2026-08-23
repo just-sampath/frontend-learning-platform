@@ -10,6 +10,24 @@ A CI log streams compile lines. The laptop sleeps. The page must resume without 
 
 Store it in `frontend-labs/week-13-build-log/`.
 
+## Picture the finished result
+
+Use a dark or light log panel with numbered lines, but keep controls and statuses readable. The header shows connection state, last accepted sequence, and reconnect attempt. Drop connection and Cancel are explicit controls. A missing sequence inserts a warning at the correct point rather than silently continuing as if the log were complete.
+
+```text
+┌ Build #481   Reconnecting · attempt 2   Last seq 7 ┐
+│ [Drop connection] [Cancel]                         │
+├─────────────────────────────────────────────────────┤
+│ 001  preparing workspace                            │
+│ 002  compiling src/app.ts                           │
+│ !!!  missing sequence 003                           │
+│ 004  compiling src/routes.ts                        │
+│ 005  running tests                                  │
+└─────────────────────────────────────────────────────┘
+```
+
+Use the reconnect and event ID behaviour in [MDN's server-sent events guide](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) as the technical reference. Your bounded backoff and gap policy must remain visible and testable.
+
 ## Must work
 
 - SSE (or a fetch-read of `text/event-stream`) of numbered build lines

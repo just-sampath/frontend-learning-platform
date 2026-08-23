@@ -18,6 +18,22 @@ Statuses:
 
 Store in `frontend-labs/week-05-shipment-status/`.
 
+## Picture the finished result
+
+Put the JSON input or fixture selector on the left and the interpreted shipment on the right. The status panel shows the shipment ID, one clear status label, and only the detail that belongs to that status. Invalid data replaces the status panel with a readable error. It must never display a confident delivery state from unverified fields.
+
+```text
+┌ Shipment input ──────────┐  ┌ Shipment SH-204 ───────┐
+│ Fixture [In transit ▾]  │  │ Status: In transit     │
+│ {                       │  │ Current location       │
+│   "status": "..."      │  │ Pune sorting centre   │
+│ }                       │  └────────────────────────┘
+│ [Check shipment]        │
+└─────────────────────────┘  Invalid: Cannot read this shipment.
+```
+
+Use the [GOV.UK tag guidance](https://design-system.service.gov.uk/components/tag/) to study short, non-interactive status labels. The TypeScript narrowing and honest invalid state are more important than colour.
+
 ## Must work
 
 - External input begins as `unknown` (paste, `JSON.parse`, or a fixture loaded as unknown)

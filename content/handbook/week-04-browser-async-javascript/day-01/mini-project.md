@@ -12,6 +12,25 @@ Store it in `frontend-labs/week-04-movie-watchlist/`. A single `index.html` with
 
 Day 2 will add a single delegated click handler on this same folder. Today is create and update rows.
 
+## Picture the finished result
+
+Start with one labelled title field and Add button. Added films appear as simple rows beneath it. Each row shows the title and a small edit or update path if you choose to expose one. When the list has no items, the empty message occupies the same region. A title such as `Cats < Dogs` must appear as text exactly as typed.
+
+```text
+┌ Film club watchlist ─────────────────────┐
+│ Movie title [                         ]  │
+│ [Add movie]                             │
+│                                         │
+│ 1  The Lunchbox                         │
+│ 2  Cats < Dogs                          │
+│ 3  Arrival                              │
+│                                         │
+│ Empty version: No films added yet.      │
+└─────────────────────────────────────────┘
+```
+
+Study the repeated item structure in the [GOV.UK task list](https://design-system.service.gov.uk/components/task-list/). Your rows are not tasks, so keep them simpler and focus on safe DOM creation and stable IDs.
+
 ## Must work
 
 - A labelled title field and an Add **button**

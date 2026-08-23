@@ -8,6 +8,24 @@ Time box: 60 to 75 minutes. Stop at pass criteria. Appearance can be plain.
 
 A pricing workshop wants two ways to make a "price tag" that can log `this` and return its amount. Your job is to show the difference, not to pick a winner in the abstract.
 
+## Picture the finished result
+
+Make this an evidence board with a Run examples button. One section is labelled Constructor and one Factory. Each row names the call that ran, the amount returned, and what `this` was. Keep the raw console logs too, but the page should let you compare the calls without reading an unlabelled stream.
+
+```text
+┌ Constructor versus factory             [Run examples] ┐
+│ Constructor                                           │
+│ instance method       amount 25   this: PriceTag      │
+│ detached function     error or undefined, documented │
+│ bound function        amount 25   this: PriceTag      │
+│                                                       │
+│ Factory                                               │
+│ describe()           amount 25   closure keeps value │
+└───────────────────────────────────────────────────────┘
+```
+
+Study the disclosure pattern in the [GOV.UK details component](https://design-system.service.gov.uk/components/details/) if you want to hide raw logs beneath each summary. Do not hide the comparison that proves the lesson.
+
 ## Must work
 
 - A constructor (function or `class`) `PriceTag` used with `new`. It has a method that logs `this` and returns `amount`.

@@ -126,8 +126,8 @@
     "title": "IssueOps: Milestone 4: production-quality release and handoff",
     "intendedWeekday": null,
     "sourcePath": "week-10-quality-storybook-release/project.md",
-    "markdown": "# IssueOps: Milestone 4: production-quality release and handoff\n\n## Product and user\n\nIssueOps reaches a portfolio-ready release with evidence of quality and a reproducible handoff.\n\nPriya's critical triage, creation, and status workflows must remain reliable across errors, keyboard input, responsive layouts, and a deployed environment.\n\n## Problem this milestone solves\n\nA feature-complete demo is not production quality unless risks are protected, difficult states are reviewable, releases are repeatable, and failures are diagnosable.\n\n## Inherited baseline\n\n- [ ] IO-01 through IO-18 are complete\n- [ ] Express remains in-memory and intentionally shallow\n- [ ] MSW mirrors the API contract\n- [ ] Current test coverage is focused but incomplete\n\n## Quality-tool installation sequence\n\nInstall tools only on the day that uses them, always from `issueops/`:\n\n- Monday: `npm install -D vitest@4.1 @vitest/coverage-v8@4.1`\n- Tuesday: `npm install -D jsdom @testing-library/react@16 @testing-library/jest-dom@6 @testing-library/user-event@14`\n- Thursday: `npm install -D @playwright/test@1`, then `npx playwright install chromium`\n- Friday: `npm install -D @axe-core/playwright@4`, then install the required Firefox and WebKit engines\n- Saturday: initialise Storybook from the exact command in day 6\n\nMSW 2 is already installed. Keep one Vitest configuration and one Playwright configuration. Do not add Jest, Cypress, or a second component-test runner.\n\n## Scope owned by this week\n\n- [ ] IO-19 Write a risk-based test plan and add unit/component integration coverage for critical list, form, auth, mutation, and error behaviours.\n- [ ] IO-20 Add Playwright E2E for login, filtered queue deep link, create issue, optimistic status success, and protected-operation denial.\n- [ ] IO-21 Add Storybook for product-specific components and loading, empty, error, long-content, permission, and interaction states.\n- [ ] IO-22 Complete automated plus manual accessibility audit and repair critical keyboard, focus, name, contrast, zoom, and dialog issues.\n- [ ] IO-23 Measure one real performance scenario, implement only evidence-backed repair, and record before/after results.\n- [ ] IO-24 Add CI gates, deploy frontend and API to chosen compatible hosts, run post-release smoke tests, and finish README, ADR, test plan, and runbook.\n\n## Screens\n\n- All existing screens\n- Published or locally reviewable Storybook\n- CI results\n- Deployed frontend and API\n- Documentation set\n\n## Domain objects\n\n- Test risk matrix\n- Story state catalogue\n- Accessibility defect log\n- Performance scenario and baseline\n- Release environment and smoke checklist\n- ADR for Redux/RTK Query and hosting\n\n## Required states and boundaries\n\n- [ ] Every prior named UI state represented by test or story according to risk\n- [ ] E2E auth and core issue journey\n- [ ] Keyboard and 200% zoom\n- [ ] Slow and failed API\n- [ ] Production CORS and direct route\n- [ ] Rollback or redeploy procedure\n\n## File ownership\n\n- `issueops/TEST_PLAN.md`: risks and test levels\n- `issueops/e2e/`: Playwright journeys\n- `issueops/src/**/*.stories.tsx`: product-specific stories\n- `issueops/ACCESSIBILITY_AUDIT.md`: manual and automated findings\n- `issueops/PERFORMANCE.md`: scenario and evidence\n- `issueops/.github/workflows/quality.yml`: checks\n- `issueops/ADR/`: state and hosting decisions\n- `issueops/RUNBOOK.md`: release, smoke, rollback, common failures\n- `issueops-api/README.md`: environment and limitations\n\nBefore editing a file, say its responsibility aloud. Split a file when it owns unrelated reasons to change.\n\n## Quality bar\n\n- [ ] Tests assert behaviour\n- [ ] No flaky arbitrary sleeps\n- [ ] Storybook covers product states not Mantine primitives\n- [ ] A11y automation limitations documented\n- [ ] Performance measured\n- [ ] CI reproducible locally\n- [ ] Secrets only on server host\n- [ ] Release smoke tested\n\n## Acceptance\n\n- [ ] All IO-19 through IO-24 pass\n- [ ] CI passes from a clean checkout\n- [ ] Critical E2E tests pass against release-like environment\n- [ ] Storybook contains required product states\n- [ ] No critical keyboard or automated a11y issue remains\n- [ ] Performance document contains comparable numbers\n- [ ] Deployed smoke checklist passes\n- [ ] Another developer can run and release from docs\n\n## Out of scope\n\n- New issue features\n- Database\n- Full Sentry monitoring\n- Micro-frontends\n- 100% coverage\n- All-browser exhaustive matrix\n\n## Demonstration\n\n1. Run the local quality command\n2. Show risk-to-test mapping\n3. Open Storybook failure states\n4. Complete keyboard journey\n5. Show performance trace evidence\n6. Open deployed core flow\n7. Explain one ADR and rollback\n\n## Handoff\n\nIssueOps is complete after Week 10. Weeks 11 through 14 build a separate Next.js flagship, FlowOps, and reuse the same engineering discipline without changing IssueOps scope.\n",
-    "wordCount": 635,
+    "markdown": "# IssueOps: Milestone 4: production-quality release and handoff\n\n## Product and user\n\nIssueOps reaches a portfolio-ready release with evidence of quality and a reproducible handoff.\n\nPriya's critical triage, creation, and status workflows must remain reliable across errors, keyboard input, responsive layouts, and a deployed environment.\n\n## Problem this milestone solves\n\nA feature-complete demo is not production quality unless risks are protected, difficult states are reviewable, releases are repeatable, and failures are diagnosable.\n\n## Picture the finished result\n\nThe IssueOps application itself should remain familiar. This milestone adds a review surface around it. Storybook acts like a component showroom: the left side lists components and the main canvas shows one component in a chosen state. CI, deployment, and handoff documents provide evidence that another developer can reproduce the release.\n\nFor the product, polish means predictable states and accessible interactions, not decorative animation. A reviewer should be able to open the deployed app, complete its main journey, open Storybook, inspect difficult states such as empty, error, and long content, then follow the README without asking for hidden setup steps.\n\n```text\nDeployed IssueOps              Storybook\n┌ Routes and workflows ────┐   ┌ Components │ Canvas ───────────┐\n│ Login                    │   │ IssueRow    │ High priority     │\n│ Issue list and details   │   │ StatusTag   │ Long title        │\n│ Create and edit          │   │ EmptyState  │ Error state       │\n│ Settings                 │   │ Dialog      │ Keyboard example  │\n└──────────────────────────┘   └────────────────────────────────┘\n```\n\nUse the [official Storybook home page](https://storybook.js.org/) to understand the catalogue and canvas layout. Build stories for IssueOps components and states only. A large generic design system is out of scope.\n\n## Inherited baseline\n\n- [ ] IO-01 through IO-18 are complete\n- [ ] Express remains in-memory and intentionally shallow\n- [ ] MSW mirrors the API contract\n- [ ] Current test coverage is focused but incomplete\n\n## Quality-tool installation sequence\n\nInstall tools only on the day that uses them, always from `issueops/`:\n\n- Monday: `npm install -D vitest@4.1 @vitest/coverage-v8@4.1`\n- Tuesday: `npm install -D jsdom @testing-library/react@16 @testing-library/jest-dom@6 @testing-library/user-event@14`\n- Thursday: `npm install -D @playwright/test@1`, then `npx playwright install chromium`\n- Friday: `npm install -D @axe-core/playwright@4`, then install the required Firefox and WebKit engines\n- Saturday: initialise Storybook from the exact command in day 6\n\nMSW 2 is already installed. Keep one Vitest configuration and one Playwright configuration. Do not add Jest, Cypress, or a second component-test runner.\n\n## Scope owned by this week\n\n- [ ] IO-19 Write a risk-based test plan and add unit/component integration coverage for critical list, form, auth, mutation, and error behaviours.\n- [ ] IO-20 Add Playwright E2E for login, filtered queue deep link, create issue, optimistic status success, and protected-operation denial.\n- [ ] IO-21 Add Storybook for product-specific components and loading, empty, error, long-content, permission, and interaction states.\n- [ ] IO-22 Complete automated plus manual accessibility audit and repair critical keyboard, focus, name, contrast, zoom, and dialog issues.\n- [ ] IO-23 Measure one real performance scenario, implement only evidence-backed repair, and record before/after results.\n- [ ] IO-24 Add CI gates, deploy frontend and API to chosen compatible hosts, run post-release smoke tests, and finish README, ADR, test plan, and runbook.\n\n## Screens\n\n- All existing screens\n- Published or locally reviewable Storybook\n- CI results\n- Deployed frontend and API\n- Documentation set\n\n## Domain objects\n\n- Test risk matrix\n- Story state catalogue\n- Accessibility defect log\n- Performance scenario and baseline\n- Release environment and smoke checklist\n- ADR for Redux/RTK Query and hosting\n\n## Required states and boundaries\n\n- [ ] Every prior named UI state represented by test or story according to risk\n- [ ] E2E auth and core issue journey\n- [ ] Keyboard and 200% zoom\n- [ ] Slow and failed API\n- [ ] Production CORS and direct route\n- [ ] Rollback or redeploy procedure\n\n## File ownership\n\n- `issueops/TEST_PLAN.md`: risks and test levels\n- `issueops/e2e/`: Playwright journeys\n- `issueops/src/**/*.stories.tsx`: product-specific stories\n- `issueops/ACCESSIBILITY_AUDIT.md`: manual and automated findings\n- `issueops/PERFORMANCE.md`: scenario and evidence\n- `issueops/.github/workflows/quality.yml`: checks\n- `issueops/ADR/`: state and hosting decisions\n- `issueops/RUNBOOK.md`: release, smoke, rollback, common failures\n- `issueops-api/README.md`: environment and limitations\n\nBefore editing a file, say its responsibility aloud. Split a file when it owns unrelated reasons to change.\n\n## Quality bar\n\n- [ ] Tests assert behaviour\n- [ ] No flaky arbitrary sleeps\n- [ ] Storybook covers product states not Mantine primitives\n- [ ] A11y automation limitations documented\n- [ ] Performance measured\n- [ ] CI reproducible locally\n- [ ] Secrets only on server host\n- [ ] Release smoke tested\n\n## Acceptance\n\n- [ ] All IO-19 through IO-24 pass\n- [ ] CI passes from a clean checkout\n- [ ] Critical E2E tests pass against release-like environment\n- [ ] Storybook contains required product states\n- [ ] No critical keyboard or automated a11y issue remains\n- [ ] Performance document contains comparable numbers\n- [ ] Deployed smoke checklist passes\n- [ ] Another developer can run and release from docs\n\n## Out of scope\n\n- New issue features\n- Database\n- Full Sentry monitoring\n- Micro-frontends\n- 100% coverage\n- All-browser exhaustive matrix\n\n## Demonstration\n\n1. Run the local quality command\n2. Show risk-to-test mapping\n3. Open Storybook failure states\n4. Complete keyboard journey\n5. Show performance trace evidence\n6. Open deployed core flow\n7. Explain one ADR and rollback\n\n## Handoff\n\nIssueOps is complete after Week 10. Weeks 11 through 14 build a separate Next.js flagship, FlowOps, and reuse the same engineering discipline without changing IssueOps scope.\n",
+    "wordCount": 769,
     "blocks": [
       {
         "id": "doc-week-10-quality-storybook-release-project--product-and-user",
@@ -141,6 +141,13 @@
         "heading": "Problem this milestone solves",
         "level": 2,
         "markdown": "## Problem this milestone solves\n\nA feature-complete demo is not production quality unless risks are protected, difficult states are reviewable, releases are repeatable, and failures are diagnosable.\n",
+        "checklistIds": []
+      },
+      {
+        "id": "doc-week-10-quality-storybook-release-project--picture-the-finished-result",
+        "heading": "Picture the finished result",
+        "level": 2,
+        "markdown": "## Picture the finished result\n\nThe IssueOps application itself should remain familiar. This milestone adds a review surface around it. Storybook acts like a component showroom: the left side lists components and the main canvas shows one component in a chosen state. CI, deployment, and handoff documents provide evidence that another developer can reproduce the release.\n\nFor the product, polish means predictable states and accessible interactions, not decorative animation. A reviewer should be able to open the deployed app, complete its main journey, open Storybook, inspect difficult states such as empty, error, and long content, then follow the README without asking for hidden setup steps.\n\n```text\nDeployed IssueOps              Storybook\n┌ Routes and workflows ────┐   ┌ Components │ Canvas ───────────┐\n│ Login                    │   │ IssueRow    │ High priority     │\n│ Issue list and details   │   │ StatusTag   │ Long title        │\n│ Create and edit          │   │ EmptyState  │ Error state       │\n│ Settings                 │   │ Dialog      │ Keyboard example  │\n└──────────────────────────┘   └────────────────────────────────┘\n```\n\nUse the [official Storybook home page](https://storybook.js.org/) to understand the catalogue and canvas layout. Build stories for IssueOps components and states only. A large generic design system is out of scope.\n",
         "checklistIds": []
       },
       {
@@ -459,7 +466,16 @@
         "blockId": "doc-week-10-quality-storybook-release-project--acceptance"
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "label": "official Storybook home page",
+        "href": "https://storybook.js.org/",
+        "kind": "external",
+        "resolvedSourcePath": null,
+        "targetExists": true,
+        "includedInBuild": true
+      }
+    ],
     "questionIds": []
   },
   "projectScope": [
@@ -669,8 +685,8 @@
           "title": "Mini-project: Shopping basket rules",
           "intendedWeekday": "Monday",
           "sourcePath": "week-10-quality-storybook-release/day-01/mini-project.md",
-          "markdown": "# Mini-project: Shopping basket rules\n\nintended weekday: Monday\n\nTime box: 60 to 75 minutes. Stop at pass criteria. Appearance can be plain.\n\n## Scenario\n\nA neighbourhood shop needs basket maths it can trust. The UI can be a `pre` block of JSON. The rules cannot be hidden inside a click handler.\n\n## Must work\n\n- Add an item (id, name, unit price in pence, quantity)\n- Change quantity\n- Remove an item\n- Apply one coupon: `SAVE10` takes 10% off the subtotal, unknown codes rejected\n- Reject quantity `0`, negative, and non-integers\n- Calculate subtotal and total\n- Empty basket total is `0`\n\nStore in `frontend-labs/week-10-basket-rules/`. Vitest **4.1.x**. TypeScript **7.0**.\n\n## Pass criteria\n\n- [ ] Rules live in pure functions. Tests import those functions, not a React tree.\n- [ ] Tests are named after behaviour.\n- [ ] Empty basket and invalid quantity are covered.\n- [ ] Unknown coupon is covered.\n- [ ] Tests do not read private fields or mock the functions under test.\n- [ ] You introduce one defect (for example allowing quantity `0`) and a test fails, then you revert.\n\n## Constraints\n\n- No network.\n- No component library.\n- No snapshot of a whole object you do not understand.\n\n## Out of scope\n\n- Payments\n- Persistence\n- A designed shopfront\n\n## Next\n\nOpen [main-integration.md](main-integration.md).\n",
-          "wordCount": 205,
+          "markdown": "# Mini-project: Shopping basket rules\n\nintended weekday: Monday\n\nTime box: 60 to 75 minutes. Stop at pass criteria. Appearance can be plain.\n\n## Scenario\n\nA neighbourhood shop needs basket maths it can trust. The UI can be a `pre` block of JSON. The rules cannot be hidden inside a click handler.\n\n## Picture the finished result\n\nThe product can be a plain evidence page. A small command area adds an item, changes quantity, removes it, and applies a coupon. Under it, print the calculated basket as readable JSON or labelled rows. Beside each attempted rule, show accepted or rejected. The test output is part of the finished result.\n\n```text\n┌ Shopping basket rules ────────────────────────┐\n│ Item [Tea] Price pence [240] Qty [2] [Add]   │\n│ Coupon [SAVE10] [Apply]                       │\n│                                               │\n│ Subtotal 480                                  │\n│ Discount 48                                   │\n│ Total 432                                     │\n│                                               │\n│ Rejected: quantity must be a positive integer │\n└───────────────────────────────────────────────┘\nTests: 12 passed\n```\n\nUse the key and value order in the [GOV.UK summary list](https://design-system.service.gov.uk/components/summary-list/) if you render labelled totals. The pure rules and their tests are the primary deliverable.\n\n## Must work\n\n- Add an item (id, name, unit price in pence, quantity)\n- Change quantity\n- Remove an item\n- Apply one coupon: `SAVE10` takes 10% off the subtotal, unknown codes rejected\n- Reject quantity `0`, negative, and non-integers\n- Calculate subtotal and total\n- Empty basket total is `0`\n\nStore in `frontend-labs/week-10-basket-rules/`. Vitest **4.1.x**. TypeScript **7.0**.\n\n## Pass criteria\n\n- [ ] Rules live in pure functions. Tests import those functions, not a React tree.\n- [ ] Tests are named after behaviour.\n- [ ] Empty basket and invalid quantity are covered.\n- [ ] Unknown coupon is covered.\n- [ ] Tests do not read private fields or mock the functions under test.\n- [ ] You introduce one defect (for example allowing quantity `0`) and a test fails, then you revert.\n\n## Constraints\n\n- No network.\n- No component library.\n- No snapshot of a whole object you do not understand.\n\n## Out of scope\n\n- Payments\n- Persistence\n- A designed shopfront\n\n## Next\n\nOpen [main-integration.md](main-integration.md).\n",
+          "wordCount": 287,
           "blocks": [
             {
               "id": "doc-week-10-quality-storybook-release-day-01-mini-project--intro",
@@ -684,6 +700,13 @@
               "heading": "Scenario",
               "level": 2,
               "markdown": "## Scenario\n\nA neighbourhood shop needs basket maths it can trust. The UI can be a `pre` block of JSON. The rules cannot be hidden inside a click handler.\n",
+              "checklistIds": []
+            },
+            {
+              "id": "doc-week-10-quality-storybook-release-day-01-mini-project--picture-the-finished-result",
+              "heading": "Picture the finished result",
+              "level": 2,
+              "markdown": "## Picture the finished result\n\nThe product can be a plain evidence page. A small command area adds an item, changes quantity, removes it, and applies a coupon. Under it, print the calculated basket as readable JSON or labelled rows. Beside each attempted rule, show accepted or rejected. The test output is part of the finished result.\n\n```text\n┌ Shopping basket rules ────────────────────────┐\n│ Item [Tea] Price pence [240] Qty [2] [Add]   │\n│ Coupon [SAVE10] [Apply]                       │\n│                                               │\n│ Subtotal 480                                  │\n│ Discount 48                                   │\n│ Total 432                                     │\n│                                               │\n│ Rejected: quantity must be a positive integer │\n└───────────────────────────────────────────────┘\nTests: 12 passed\n```\n\nUse the key and value order in the [GOV.UK summary list](https://design-system.service.gov.uk/components/summary-list/) if you render labelled totals. The pure rules and their tests are the primary deliverable.\n",
               "checklistIds": []
             },
             {
@@ -768,6 +791,14 @@
             }
           ],
           "links": [
+            {
+              "label": "GOV.UK summary list",
+              "href": "https://design-system.service.gov.uk/components/summary-list/",
+              "kind": "external",
+              "resolvedSourcePath": null,
+              "targetExists": true,
+              "includedInBuild": true
+            },
             {
               "label": "main-integration.md",
               "href": "main-integration.md",
@@ -1060,8 +1091,8 @@
           "title": "Mini-project: Accessible account form",
           "intendedWeekday": "Tuesday",
           "sourcePath": "week-10-quality-storybook-release/day-02/mini-project.md",
-          "markdown": "# Mini-project: Accessible account form\n\nintended weekday: Tuesday\n\nTime box: 60 to 75 minutes. Stop at pass criteria. Appearance can be plain.\n\n## Scenario\n\nA staff intranet needs a small account form. People will tab through it. A manager will later change the email and hit a \"already taken\" conflict from the server.\n\n## Must work\n\n- Name, email, password, Save\n- Visible labels on every field\n- Client validation: empty name, malformed email, password shorter than 8 characters\n- Simulated server conflict on email (409-shaped): show the server string next to email\n- Success text after a clean submit\n- Keyboard submit (Enter in a field)\n\nStore in `frontend-labs/week-10-account-form/`. React **19.2**, Vite **8**, Vitest, Testing Library, `user-event`. Mantine is optional; native fields are enough.\n\n## Pass criteria\n\n- [ ] Tests find fields by label or role, not by CSS class or `testId` unless a control has no role (document why).\n- [ ] Invalid client submit shows errors next to the fields.\n- [ ] Correct values reach the submit callback.\n- [ ] Server conflict renders on the email field.\n- [ ] Tests do not read component state or a mock store.\n- [ ] Keyboard submission is covered (`userEvent.keyboard('{Enter}')` or tab-and-enter).\n\n## Constraints\n\n- No real backend.\n- No screenshot assertions.\n- Do not wrap every input in a custom component \"for test ids\".\n\n## Out of scope\n\n- Password strength meter\n- OAuth\n- Mantine theme work\n\n## Next\n\nOpen [main-integration.md](main-integration.md).\n",
-          "wordCount": 233,
+          "markdown": "# Mini-project: Accessible account form\n\nintended weekday: Tuesday\n\nTime box: 60 to 75 minutes. Stop at pass criteria. Appearance can be plain.\n\n## Scenario\n\nA staff intranet needs a small account form. People will tab through it. A manager will later change the email and hit a \"already taken\" conflict from the server.\n\n## Picture the finished result\n\nUse a narrow account form with a visible title and one Save action. Client errors sit below their fields after submit. The simulated email conflict appears in the same place as a normal email error. A successful save shows confirmation near the form and does not leave stale errors behind.\n\n```text\n┌ Account details ──────────────────────┐\n│ Name                                 │\n│ [                                  ] │\n│ Enter your name.                     │\n│ Email                                │\n│ [manager@example.com               ] │\n│ That email is already in use.        │\n│ Password                             │\n│ [                                  ] │\n│ Use at least 8 characters.           │\n│ [Save account]                       │\n└──────────────────────────────────────┘\n```\n\nStudy error placement in the [GOV.UK error message guidance](https://design-system.service.gov.uk/components/error-message/). Tests should prove what a keyboard user experiences, including Enter submission and server conflict.\n\n## Must work\n\n- Name, email, password, Save\n- Visible labels on every field\n- Client validation: empty name, malformed email, password shorter than 8 characters\n- Simulated server conflict on email (409-shaped): show the server string next to email\n- Success text after a clean submit\n- Keyboard submit (Enter in a field)\n\nStore in `frontend-labs/week-10-account-form/`. React **19.2**, Vite **8**, Vitest, Testing Library, `user-event`. Mantine is optional; native fields are enough.\n\n## Pass criteria\n\n- [ ] Tests find fields by label or role, not by CSS class or `testId` unless a control has no role (document why).\n- [ ] Invalid client submit shows errors next to the fields.\n- [ ] Correct values reach the submit callback.\n- [ ] Server conflict renders on the email field.\n- [ ] Tests do not read component state or a mock store.\n- [ ] Keyboard submission is covered (`userEvent.keyboard('{Enter}')` or tab-and-enter).\n\n## Constraints\n\n- No real backend.\n- No screenshot assertions.\n- Do not wrap every input in a custom component \"for test ids\".\n\n## Out of scope\n\n- Password strength meter\n- OAuth\n- Mantine theme work\n\n## Next\n\nOpen [main-integration.md](main-integration.md).\n",
+          "wordCount": 310,
           "blocks": [
             {
               "id": "doc-week-10-quality-storybook-release-day-02-mini-project--intro",
@@ -1075,6 +1106,13 @@
               "heading": "Scenario",
               "level": 2,
               "markdown": "## Scenario\n\nA staff intranet needs a small account form. People will tab through it. A manager will later change the email and hit a \"already taken\" conflict from the server.\n",
+              "checklistIds": []
+            },
+            {
+              "id": "doc-week-10-quality-storybook-release-day-02-mini-project--picture-the-finished-result",
+              "heading": "Picture the finished result",
+              "level": 2,
+              "markdown": "## Picture the finished result\n\nUse a narrow account form with a visible title and one Save action. Client errors sit below their fields after submit. The simulated email conflict appears in the same place as a normal email error. A successful save shows confirmation near the form and does not leave stale errors behind.\n\n```text\n┌ Account details ──────────────────────┐\n│ Name                                 │\n│ [                                  ] │\n│ Enter your name.                     │\n│ Email                                │\n│ [manager@example.com               ] │\n│ That email is already in use.        │\n│ Password                             │\n│ [                                  ] │\n│ Use at least 8 characters.           │\n│ [Save account]                       │\n└──────────────────────────────────────┘\n```\n\nStudy error placement in the [GOV.UK error message guidance](https://design-system.service.gov.uk/components/error-message/). Tests should prove what a keyboard user experiences, including Enter submission and server conflict.\n",
               "checklistIds": []
             },
             {
@@ -1159,6 +1197,14 @@
             }
           ],
           "links": [
+            {
+              "label": "GOV.UK error message guidance",
+              "href": "https://design-system.service.gov.uk/components/error-message/",
+              "kind": "external",
+              "resolvedSourcePath": null,
+              "targetExists": true,
+              "includedInBuild": true
+            },
             {
               "label": "main-integration.md",
               "href": "main-integration.md",
@@ -1449,8 +1495,8 @@
           "title": "Mini-project: Flight search failures",
           "intendedWeekday": "Wednesday",
           "sourcePath": "week-10-quality-storybook-release/day-03/mini-project.md",
-          "markdown": "# Mini-project: Flight search failures\n\nintended weekday: Wednesday\n\nTime box: 60 to 75 minutes. Stop at pass criteria.\n\n## Scenario\n\nA cheap-flight search box. The interesting product is failure, not the map of Europe.\n\n## Must work\n\n- Search by route text\n- Slow response: a loading state that is visible in the test (delay the MSW handler)\n- Empty list: zero flights, message distinct from error\n- Server failure: 500, error message, Retry\n- Retry that then succeeds\n- Book mutation: optimistic \"seat held\", then 500, seat held rolls back\n\nStore in `frontend-labs/week-10-flight-search/`. React **19.2**, Vite **8**, MSW **2.x**, Vitest, Testing Library. A tiny `fetch` client is enough; you may use RTK Query if you already know it. Do not add TanStack Query.\n\n## Pass criteria\n\n- [ ] Tests use the normal API client, not a mocked hook.\n- [ ] Loading, empty, and error are three different assertions.\n- [ ] Retry reaches success after a per-test `server.use` override.\n- [ ] Failed booking rolls back the optimistic text.\n- [ ] `afterEach` calls `server.resetHandlers()`. A test without overrides still sees the default 200.\n- [ ] Queries go by role or label.\n\n## Constraints\n\n- No real airline API.\n- No map widget.\n- Do not share a mutable `let flights = ...` across tests without copying.\n\n## Out of scope\n\n- Payments\n- Seat maps\n- Auth\n\n## Next\n\nOpen [main-integration.md](main-integration.md).\n",
-          "wordCount": 215,
+          "markdown": "# Mini-project: Flight search failures\n\nintended weekday: Wednesday\n\nTime box: 60 to 75 minutes. Stop at pass criteria.\n\n## Scenario\n\nA cheap-flight search box. The interesting product is failure, not the map of Europe.\n\n## Picture the finished result\n\nKeep the screen to a route search and a short flight list. The result region must make slow, empty, failed, recovered, and optimistic booking states easy to observe. When a seat hold fails, the row returns to its previous state and explains the rollback near the Book action.\n\n```text\n┌ Flight search ────────────────────────────────┐\n│ Route [DEL to BLR                    ] [Search]\n│ Loading flights...                            │\n│                                               │\n│ 06:20  DEL → BLR  2h 45m  ₹6,400  [Book]    │\n│ 09:10  DEL → BLR  2h 50m  ₹7,100  Seat held │\n│                                               │\n│ Could not hold that seat. It is available again.\n│ [Retry search]                                │\n└───────────────────────────────────────────────┘\n```\n\nUse the [Material progress indicator guidance](https://m3.material.io/components/progress-indicators/overview) to keep pending feedback close to the result. The tests must control every state through MSW.\n\n## Must work\n\n- Search by route text\n- Slow response: a loading state that is visible in the test (delay the MSW handler)\n- Empty list: zero flights, message distinct from error\n- Server failure: 500, error message, Retry\n- Retry that then succeeds\n- Book mutation: optimistic \"seat held\", then 500, seat held rolls back\n\nStore in `frontend-labs/week-10-flight-search/`. React **19.2**, Vite **8**, MSW **2.x**, Vitest, Testing Library. A tiny `fetch` client is enough; you may use RTK Query if you already know it. Do not add TanStack Query.\n\n## Pass criteria\n\n- [ ] Tests use the normal API client, not a mocked hook.\n- [ ] Loading, empty, and error are three different assertions.\n- [ ] Retry reaches success after a per-test `server.use` override.\n- [ ] Failed booking rolls back the optimistic text.\n- [ ] `afterEach` calls `server.resetHandlers()`. A test without overrides still sees the default 200.\n- [ ] Queries go by role or label.\n\n## Constraints\n\n- No real airline API.\n- No map widget.\n- Do not share a mutable `let flights = ...` across tests without copying.\n\n## Out of scope\n\n- Payments\n- Seat maps\n- Auth\n\n## Next\n\nOpen [main-integration.md](main-integration.md).\n",
+          "wordCount": 289,
           "blocks": [
             {
               "id": "doc-week-10-quality-storybook-release-day-03-mini-project--intro",
@@ -1464,6 +1510,13 @@
               "heading": "Scenario",
               "level": 2,
               "markdown": "## Scenario\n\nA cheap-flight search box. The interesting product is failure, not the map of Europe.\n",
+              "checklistIds": []
+            },
+            {
+              "id": "doc-week-10-quality-storybook-release-day-03-mini-project--picture-the-finished-result",
+              "heading": "Picture the finished result",
+              "level": 2,
+              "markdown": "## Picture the finished result\n\nKeep the screen to a route search and a short flight list. The result region must make slow, empty, failed, recovered, and optimistic booking states easy to observe. When a seat hold fails, the row returns to its previous state and explains the rollback near the Book action.\n\n```text\n┌ Flight search ────────────────────────────────┐\n│ Route [DEL to BLR                    ] [Search]\n│ Loading flights...                            │\n│                                               │\n│ 06:20  DEL → BLR  2h 45m  ₹6,400  [Book]    │\n│ 09:10  DEL → BLR  2h 50m  ₹7,100  Seat held │\n│                                               │\n│ Could not hold that seat. It is available again.\n│ [Retry search]                                │\n└───────────────────────────────────────────────┘\n```\n\nUse the [Material progress indicator guidance](https://m3.material.io/components/progress-indicators/overview) to keep pending feedback close to the result. The tests must control every state through MSW.\n",
               "checklistIds": []
             },
             {
@@ -1548,6 +1601,14 @@
             }
           ],
           "links": [
+            {
+              "label": "Material progress indicator guidance",
+              "href": "https://m3.material.io/components/progress-indicators/overview",
+              "kind": "external",
+              "resolvedSourcePath": null,
+              "targetExists": true,
+              "includedInBuild": true
+            },
             {
               "label": "main-integration.md",
               "href": "main-integration.md",
@@ -1852,8 +1913,8 @@
           "title": "Mini-project: Bookstore checkout journey",
           "intendedWeekday": "Thursday",
           "sourcePath": "week-10-quality-storybook-release/day-04/mini-project.md",
-          "markdown": "# Mini-project: Bookstore checkout journey\n\nintended weekday: Thursday\n\nTime box: 60 to 75 minutes. Stop at pass criteria.\n\n## Scenario\n\nA tiny bookstore page: search, details, basket, checkout. One card-decline failure. You are proving the journey, not cataloguing every novel.\n\n## Must work\n\n- Search for a book from a short in-memory list\n- Open details\n- Add to basket\n- Complete a checkout form (name, email, a fake card field)\n- Success confirmation\n- One failure: declined card shows an error and does not confirm success\n\nStore in `frontend-labs/week-10-bookstore-checkout/`. Playwright latest. The app may be static HTML or a small Vite page.\n\n## Pass criteria\n\n- [ ] Locators use role, label, or stable user-facing text.\n- [ ] No `waitForTimeout` / `page.waitForTimeout`.\n- [ ] Data begins from a predictable state (reload or test-only reset).\n- [ ] One failure path is covered.\n- [ ] Trace or screenshot is configured on failure (`trace: 'retain-on-failure'` is enough).\n\n## Constraints\n\n- No real payments.\n- No IssueOps code copy.\n- Do not require WebKit for this mini if install time is tight; Chromium is enough today. WebKit becomes required on day 5.\n\n## Out of scope\n\n- Accounts\n- Inventory\n- CSS polish\n\n## Next\n\nOpen [main-integration.md](main-integration.md).\n",
-          "wordCount": 192,
+          "markdown": "# Mini-project: Bookstore checkout journey\n\nintended weekday: Thursday\n\nTime box: 60 to 75 minutes. Stop at pass criteria.\n\n## Scenario\n\nA tiny bookstore page: search, details, basket, checkout. One card-decline failure. You are proving the journey, not cataloguing every novel.\n\n## Picture the finished result\n\nTreat this as a four-screen journey inside one small bookstore: search, details, basket, and checkout. Reuse the same header and basket count. The checkout form is intentionally fake, but success and card decline must be mutually exclusive. Playwright should walk the screen in the same order as a shopper.\n\n```text\nSearch             → Details\n┌ Find a book ──┐    ┌ The Guide ─────┐\n│ [query]       │    │ Author         │\n│ result row    │    │ [Add to basket]│\n└───────────────┘    └────────────────┘\n          ↓\nBasket             → Checkout\n┌ 1 item ───────┐    ┌ Your details ──┐\n│ The Guide ₹499│    │ Name [       ] │\n│ [Checkout]    │    │ Card [       ] │\n└───────────────┘    │ [Pay]          │\n                     └────────────────┘\n```\n\nUse the current-state language in the [GOV.UK task list](https://design-system.service.gov.uk/components/task-list/) as a reference for journey progress. Do not add a real payment provider or a large catalogue.\n\n## Must work\n\n- Search for a book from a short in-memory list\n- Open details\n- Add to basket\n- Complete a checkout form (name, email, a fake card field)\n- Success confirmation\n- One failure: declined card shows an error and does not confirm success\n\nStore in `frontend-labs/week-10-bookstore-checkout/`. Playwright latest. The app may be static HTML or a small Vite page.\n\n## Pass criteria\n\n- [ ] Locators use role, label, or stable user-facing text.\n- [ ] No `waitForTimeout` / `page.waitForTimeout`.\n- [ ] Data begins from a predictable state (reload or test-only reset).\n- [ ] One failure path is covered.\n- [ ] Trace or screenshot is configured on failure (`trace: 'retain-on-failure'` is enough).\n\n## Constraints\n\n- No real payments.\n- No IssueOps code copy.\n- Do not require WebKit for this mini if install time is tight; Chromium is enough today. WebKit becomes required on day 5.\n\n## Out of scope\n\n- Accounts\n- Inventory\n- CSS polish\n\n## Next\n\nOpen [main-integration.md](main-integration.md).\n",
+          "wordCount": 271,
           "blocks": [
             {
               "id": "doc-week-10-quality-storybook-release-day-04-mini-project--intro",
@@ -1867,6 +1928,13 @@
               "heading": "Scenario",
               "level": 2,
               "markdown": "## Scenario\n\nA tiny bookstore page: search, details, basket, checkout. One card-decline failure. You are proving the journey, not cataloguing every novel.\n",
+              "checklistIds": []
+            },
+            {
+              "id": "doc-week-10-quality-storybook-release-day-04-mini-project--picture-the-finished-result",
+              "heading": "Picture the finished result",
+              "level": 2,
+              "markdown": "## Picture the finished result\n\nTreat this as a four-screen journey inside one small bookstore: search, details, basket, and checkout. Reuse the same header and basket count. The checkout form is intentionally fake, but success and card decline must be mutually exclusive. Playwright should walk the screen in the same order as a shopper.\n\n```text\nSearch             → Details\n┌ Find a book ──┐    ┌ The Guide ─────┐\n│ [query]       │    │ Author         │\n│ result row    │    │ [Add to basket]│\n└───────────────┘    └────────────────┘\n          ↓\nBasket             → Checkout\n┌ 1 item ───────┐    ┌ Your details ──┐\n│ The Guide ₹499│    │ Name [       ] │\n│ [Checkout]    │    │ Card [       ] │\n└───────────────┘    │ [Pay]          │\n                     └────────────────┘\n```\n\nUse the current-state language in the [GOV.UK task list](https://design-system.service.gov.uk/components/task-list/) as a reference for journey progress. Do not add a real payment provider or a large catalogue.\n",
               "checklistIds": []
             },
             {
@@ -1944,6 +2012,14 @@
             }
           ],
           "links": [
+            {
+              "label": "GOV.UK task list",
+              "href": "https://design-system.service.gov.uk/components/task-list/",
+              "kind": "external",
+              "resolvedSourcePath": null,
+              "targetExists": true,
+              "includedInBuild": true
+            },
             {
               "label": "main-integration.md",
               "href": "main-integration.md",
@@ -2254,8 +2330,8 @@
           "title": "Mini-project: Accessibility clinic",
           "intendedWeekday": "Friday",
           "sourcePath": "week-10-quality-storybook-release/day-05/mini-project.md",
-          "markdown": "# Mini-project: Accessibility clinic\n\nintended weekday: Friday\n\nTime box: 60 to 75 minutes. Stop at pass criteria.\n\n## Scenario\n\nA volunteer admin page shipped with known defects. Repair it. Record what a scanner still cannot see.\n\nBuild a page that starts with all of these defects, then repair them in the same folder (keep a `broken.html` copy):\n\n- Buttons that are `div`s with click handlers\n- Inputs without labels\n- Heading order that skips (`h1` then `h4`)\n- `outline: none` with no `:focus-visible` replacement\n- An error that is colour-only\n- Contrast below WCAG 2.2 for body text on its background\n- A dialog that does not trap focus and does not restore it\n\nStore in `frontend-labs/week-10-a11y-clinic/`.\n\n## Pass criteria\n\n- [ ] Every control works with Tab, Shift+Tab, Enter, Space.\n- [ ] Form errors are associated with fields (text plus structure, not colour alone).\n- [ ] Dialog focus is contained while open and restored on close (a few lines of script are allowed for the trap).\n- [ ] Headings and landmarks are logical.\n- [ ] An automated scan (axe browser extension, `@axe-core/playwright`, or equivalent) has no critical violations on the repaired page.\n- [ ] A short NOTES file lists findings the scanner did not catch (focus restore, heading story, understandable error copy).\n\n## Constraints\n\n- No IssueOps copy-paste.\n- No `tabindex` greater than 0.\n- Do not \"fix\" contrast by turning the page into large black text on white only if the broken version used a brand colour: change the tokens so both text and brand remain.\n\n## Out of scope\n\n- A design system\n- Screen-reader vendor training\n\n## Next\n\nOpen [main-integration.md](main-integration.md).\n",
-          "wordCount": 260,
+          "markdown": "# Mini-project: Accessibility clinic\n\nintended weekday: Friday\n\nTime box: 60 to 75 minutes. Stop at pass criteria.\n\n## Scenario\n\nA volunteer admin page shipped with known defects. Repair it. Record what a scanner still cannot see.\n\nBuild a page that starts with all of these defects, then repair them in the same folder (keep a `broken.html` copy):\n\n- Buttons that are `div`s with click handlers\n- Inputs without labels\n- Heading order that skips (`h1` then `h4`)\n- `outline: none` with no `:focus-visible` replacement\n- An error that is colour-only\n- Contrast below WCAG 2.2 for body text on its background\n- A dialog that does not trap focus and does not restore it\n\nStore in `frontend-labs/week-10-a11y-clinic/`.\n\n## Picture the finished result\n\nUse the same small volunteer admin page for the broken and repaired versions. It can contain a member search form, a results list, and an Edit member dialog. The broken copy makes every listed defect reproducible. The repaired copy keeps the product recognisable while fixing semantics, labels, focus, error communication, contrast, and dialog behaviour.\n\n```text\n┌ Volunteer admin ────────────────────────────┐\n│ Search members                             │\n│ Name [                                  ]  │\n│ Error: Enter at least 2 characters.         │\n│ [Search]                                    │\n│                                             │\n│ Asha Rao                         [Edit]      │\n└─────────────────────────────────────────────┘\n\nEdit dialog: labelled fields · Cancel · Save · focus restored\n```\n\nStudy keyboard and focus behaviour in the [W3C modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). The repaired page should still look like the broken product, not a replacement made from unrelated components.\n\n## Pass criteria\n\n- [ ] Every control works with Tab, Shift+Tab, Enter, Space.\n- [ ] Form errors are associated with fields (text plus structure, not colour alone).\n- [ ] Dialog focus is contained while open and restored on close (a few lines of script are allowed for the trap).\n- [ ] Headings and landmarks are logical.\n- [ ] An automated scan (axe browser extension, `@axe-core/playwright`, or equivalent) has no critical violations on the repaired page.\n- [ ] A short NOTES file lists findings the scanner did not catch (focus restore, heading story, understandable error copy).\n\n## Constraints\n\n- No IssueOps copy-paste.\n- No `tabindex` greater than 0.\n- Do not \"fix\" contrast by turning the page into large black text on white only if the broken version used a brand colour: change the tokens so both text and brand remain.\n\n## Out of scope\n\n- A design system\n- Screen-reader vendor training\n\n## Next\n\nOpen [main-integration.md](main-integration.md).\n",
+          "wordCount": 346,
           "blocks": [
             {
               "id": "doc-week-10-quality-storybook-release-day-05-mini-project--intro",
@@ -2269,6 +2345,13 @@
               "heading": "Scenario",
               "level": 2,
               "markdown": "## Scenario\n\nA volunteer admin page shipped with known defects. Repair it. Record what a scanner still cannot see.\n\nBuild a page that starts with all of these defects, then repair them in the same folder (keep a `broken.html` copy):\n\n- Buttons that are `div`s with click handlers\n- Inputs without labels\n- Heading order that skips (`h1` then `h4`)\n- `outline: none` with no `:focus-visible` replacement\n- An error that is colour-only\n- Contrast below WCAG 2.2 for body text on its background\n- A dialog that does not trap focus and does not restore it\n\nStore in `frontend-labs/week-10-a11y-clinic/`.\n",
+              "checklistIds": []
+            },
+            {
+              "id": "doc-week-10-quality-storybook-release-day-05-mini-project--picture-the-finished-result",
+              "heading": "Picture the finished result",
+              "level": 2,
+              "markdown": "## Picture the finished result\n\nUse the same small volunteer admin page for the broken and repaired versions. It can contain a member search form, a results list, and an Edit member dialog. The broken copy makes every listed defect reproducible. The repaired copy keeps the product recognisable while fixing semantics, labels, focus, error communication, contrast, and dialog behaviour.\n\n```text\n┌ Volunteer admin ────────────────────────────┐\n│ Search members                             │\n│ Name [                                  ]  │\n│ Error: Enter at least 2 characters.         │\n│ [Search]                                    │\n│                                             │\n│ Asha Rao                         [Edit]      │\n└─────────────────────────────────────────────┘\n\nEdit dialog: labelled fields · Cancel · Save · focus restored\n```\n\nStudy keyboard and focus behaviour in the [W3C modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). The repaired page should still look like the broken product, not a replacement made from unrelated components.\n",
               "checklistIds": []
             },
             {
@@ -2346,6 +2429,14 @@
             }
           ],
           "links": [
+            {
+              "label": "W3C modal dialog pattern",
+              "href": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+              "kind": "external",
+              "resolvedSourcePath": null,
+              "targetExists": true,
+              "includedInBuild": true
+            },
             {
               "label": "main-integration.md",
               "href": "main-integration.md",

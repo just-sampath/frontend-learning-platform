@@ -10,6 +10,24 @@ A neighbourhood courier desk needs a component catalogue for delivery UI. Dispat
 
 Store it in `frontend-labs/week-14-delivery-status/`. Vite 8, React 19.2, TypeScript 7.0, Mantine 9, Storybook 10.4.
 
+## Picture the finished result
+
+Storybook is the product screen for this lab. The sidebar lists the five delivery components. The canvas shows one component at a time in named states, including long text, empty, delayed, and failed. Each story should look like a realistic piece of a courier desk, not an isolated coloured rectangle with placeholder text.
+
+```text
+┌ Storybook ───────────────────────────────────────────┐
+│ Delivery UI     │ Canvas: DeliveryCard / Failed     │
+│ StatusBadge     │ ┌ Recipient: Asha Rao ─────────┐ │
+│ DeliveryCard    │ │ 14 Market Road              │ │
+│ EmptyState      │ │ Status: Failed              │ │
+│ FailedAlert     │ │ Could not reach the depot.  │ │
+│ TimelineItem    │ │ [Retry lookup]              │ │
+│                 │ └──────────────────────────────┘ │
+└────────────────────────────────────────────────────┘
+```
+
+Use the [official Storybook interface](https://storybook.js.org/) to understand catalogue, story name, and canvas. Build only the delivery components and states listed below.
+
 ## Must work
 
 Build product components and stories for:

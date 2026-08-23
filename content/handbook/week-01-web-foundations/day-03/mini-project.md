@@ -10,6 +10,31 @@ Create a registration page for a weekend workshop where a participant selects a 
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+This is one narrow registration form. Begin with the workshop title and a sentence explaining what happens after submission. Group contact details together, then group session choices. Put help text directly under the field it explains. The agreement and the primary submit action belong at the bottom.
+
+```text
+┌ Register for the weekend workshop ┐
+│ Contact details                    │
+│ Full name                          │
+│ [                               ]  │
+│ Email                              │
+│ [                               ]  │
+│ We will send your booking here.    │
+│                                    │
+│ Choose a session                   │
+│ ( ) Saturday  ( ) Sunday           │
+│ Experience [Beginner          ▾]   │
+│ Dietary notes [                ]   │
+│ [ ] I agree to the terms           │
+│                                    │
+│ [Register]  [Reset]                │
+└────────────────────────────────────┘
+```
+
+Use the [GOV.UK text input example](https://design-system.service.gov.uk/components/text-input/) to study label, hint, input, and error order. Keep native HTML controls and follow the exact fields required here.
+
 ## Must work
 
 - Collect full name, email, phone, session, experience level, dietary notes, and agreement

@@ -10,6 +10,24 @@ Build login plus viewer and admin inventory routes using short-lived JWTs and se
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+Start at a compact demo login with buttons or credentials for Viewer and Admin. After login, show an inventory table and the signed-in role. A viewer can read items but cannot create or delete them. An admin sees those actions. Expired, unauthenticated, and forbidden responses must have different messages.
+
+```text
+┌ Inventory                       Role: viewer [Sign out] ┐
+│ SKU      Item               Stock                     │
+│ A-14     Shipping labels      240                     │
+│ B-07     Packing tape          38                     │
+│                                                       │
+│ Viewer: create and delete are not available.          │
+└───────────────────────────────────────────────────────┘
+
+Admin version: [Add item] and row [Delete] actions
+```
+
+Use the form order in [web.dev's sign-in guidance](https://web.dev/articles/sign-in-form-best-practices) for the demo login. The security behaviour comes from the JWT and middleware requirements, not the visual reference.
+
 ## Must work
 
 - Login two seeded demo users

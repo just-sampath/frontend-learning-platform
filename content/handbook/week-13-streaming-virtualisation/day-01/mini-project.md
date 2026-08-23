@@ -10,6 +10,24 @@ A depot board shows one parcel moving from acceptance to the doorstep. Staff lea
 
 Store it in `frontend-labs/week-13-parcel-tracker/`.
 
+## Picture the finished result
+
+Make one parcel card with a vertical journey. The current stage is clearly labelled, completed stages remain visible, and future stages are muted without becoming unreadable. A connection line at the top changes among Connecting, Live, Complete, and Failed. After delivery or failure, no active animation or timer suggests that the stream is still running.
+
+```text
+┌ Parcel PX-204              Connection: live ┐
+│ ● Accepted                   10:30          │
+│ ● At warehouse              11:05          │
+│ ● In transit                13:42  current │
+│ ○ Out for delivery                         │
+│ ○ Delivered                                │
+│                                            │
+│ Last event: Departed Pune depot            │
+└────────────────────────────────────────────┘
+```
+
+Use [MDN's server-sent events guide](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) for the connection lifecycle. The screen should expose event order and terminal state without becoming a map.
+
 ## Must work
 
 - Express 5 (or Node `http`) endpoint that streams `text/event-stream`

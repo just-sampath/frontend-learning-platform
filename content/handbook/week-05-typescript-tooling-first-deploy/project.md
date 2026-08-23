@@ -10,6 +10,24 @@ Arun gets the same catalogue experience; the engineering goal is safer change, v
 
 Compile-time types cannot validate JSON or storage, migration can hide implicit any and unsafe assertions, and deployment can differ from the dev server.
 
+## Picture the finished result
+
+The visible product should still look like the Week 4 catalogue. This milestone is about trust behind that screen: typed product data, validated external input, clear failure states, tests, and a public build. Do not redesign the page simply because the toolchain changed.
+
+A reviewer should be able to open the deployed URL, search or filter the catalogue, trigger a documented error fixture, recover with Retry, and refresh a shareable URL without losing its filters. Development diagnostics may be plain text and should not become a second dashboard.
+
+```text
+Public screen                              Evidence beside the app
+┌ Product Explorer ───────────────────┐    README
+│ Search and filters                  │    ├ local setup
+│ Status or result count              │    ├ test commands
+│ Typed product card grid             │    ├ deployment URL
+│ Empty and error recovery            │    └ design decisions
+└─────────────────────────────────────┘
+```
+
+Revisit the [MDN card layout recipe](https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook/Card). Study the consistency of a repeated card when content lengths differ. Keep the existing Product Explorer layout and improve its reliability rather than adding new screens.
+
 ## Inherited baseline
 
 - [ ] PE-01 through PE-12 are complete and behaviourally frozen

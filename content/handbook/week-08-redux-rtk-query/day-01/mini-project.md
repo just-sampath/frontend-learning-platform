@@ -10,6 +10,26 @@ Build a React preference centre using local state for a form, Context for a stab
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+The page has tabs for Email, Push, and Privacy. The active tab appears in the URL. The current workspace is shown once in the header. Inside a tab, checkboxes and save feedback behave like an ordinary local form. A small development-only render counter may sit at the bottom so provider changes can be observed without cluttering the main task.
+
+```text
+┌ Notification preferences        Workspace: Northbridge ┐
+│ Email   Push   Privacy                                  │
+├─────────────────────────────────────────────────────────┤
+│ Email notifications                                     │
+│ [ ] Daily summary                                       │
+│ [ ] Failed workflow alerts                              │
+│ [Save changes]     Unsaved changes                      │
+│                                                         │
+│ Development note: provider renders 1                    │
+└─────────────────────────────────────────────────────────┘
+URL: ?tab=email
+```
+
+Use the [GOV.UK checkbox guidance](https://design-system.service.gov.uk/components/checkboxes/) to keep the form legible. The state table in the repository should explain why Context, URL state, and local form state have different owners.
+
 ## Must work
 
 - Classify every state value in a written table

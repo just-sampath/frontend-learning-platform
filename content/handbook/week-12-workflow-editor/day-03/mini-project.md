@@ -10,6 +10,25 @@ A volunteer groups inbound mail: New email (trigger), Filter, Send message, Dela
 
 Store it in `frontend-labs/week-12-email-automation/`. `@xyflow/react` v12.
 
+## Picture the finished result
+
+Use a narrow palette beside a larger canvas. Each palette item has a name and one-sentence purpose, so the learner can choose without relying on icons. Dropping or keyboard-adding creates a node at a sensible position. The selected node is identified both on the canvas and in a status line. Unsupported connections produce a visible message near the canvas.
+
+```text
+┌ Email automation ─────────────────────────────────────┐
+├────────────────┬──────────────────────────────────────┤
+│ Steps          │ Canvas                               │
+│ New email      │ [New email] → [Filter] → [Send]     │
+│ Starts a flow  │                         ↓            │
+│ Filter         │                      [Delay]          │
+│ Checks fields  │                                      │
+│ Send message   │ Selected: Send message               │
+│ Delay          │ [Add without dragging]               │
+└────────────────┴──────────────────────────────────────┘
+```
+
+Use the [React Flow workflow editor reference](https://reactflow.dev/ui/templates/workflow-editor) to understand palette, canvas, and selection regions. Do not copy the template or add its broader feature set.
+
 ## Must work
 
 - Palette listing the four types with a text description of each.

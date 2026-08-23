@@ -10,6 +10,23 @@ A small greenhouse dashboard lets a volunteer wire four steps: Sensor, Filter, A
 
 Store it in `frontend-labs/week-12-iot-pipeline/`. Vite 8, React 19.2, `@xyflow/react` v12.
 
+## Picture the finished result
+
+Most of the screen is a canvas containing four clearly named nodes. Sensor begins the flow, Storage ends it, and Filter or Alert can sit between them. Small handles indicate allowed connection points. A selected node has a visible outline and its ID appears in text outside the canvas. Include a Delete selected button so keyboard users are not forced to discover a key command.
+
+```text
+┌ Greenhouse pipeline                    [Delete selected] ┐
+│ Selected: filter-1                                        │
+├────────────────────────────────────────────────────────────┤
+│ [Sensor] ─────→ [Filter] ─────→ [Alert] ─────→ [Storage]  │
+│ source          input/output       input/output    target  │
+│                                                            │
+│ Canvas controls: zoom in · zoom out · fit view             │
+└────────────────────────────────────────────────────────────┘
+```
+
+Study node anatomy and connection handles in the [official React Flow examples](https://reactflow.dev/examples). Keep only the four node types and interactions required here.
+
 ## Must work
 
 - Four custom node types: Sensor, Filter, Alert, Storage. Distinct colour or heading text, not colour alone.

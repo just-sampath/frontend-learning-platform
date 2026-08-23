@@ -10,6 +10,35 @@ Maya now checks the dashboard on a laptop and a narrow tablet, reviews team memb
 
 The Week 1 page is meaningful but desktop-only. Dense cards, navigation, forms, and tables must adapt without hiding content or breaking keyboard access.
 
+## Picture the finished result
+
+AdminKit now feels like a small three-page product. On a laptop, the header navigation stays in one row, the KPI cards form a compact grid, and the activity table has enough room to scan. The Users page shows team members as tidy rows or cards. The Settings page is a narrow form with grouped preferences and a clear save action.
+
+On a phone, content becomes one column. The important point is not to shrink the desktop screen. Cards stack, navigation remains usable, long text wraps, and the activity data gets a planned narrow-screen treatment. The document order must remain sensible even when the layout changes.
+
+```text
+Laptop
+┌ Header and navigation ───────────────┐
+│ KPI │ KPI │ KPI │ KPI               │
+│ Activity table      │ Queue health   │
+└──────────────────────────────────────┘
+Users: search-free team list
+Settings: grouped fields and Save
+
+Phone
+┌ AdminKit                 Menu ┐
+├───────────────────────────────┤
+│ Daily overview                │
+│ KPI                           │
+│ KPI                           │
+│ KPI                           │
+│ Recent activity               │
+│ Queue health                  │
+└───────────────────────────────┘
+```
+
+Read the diagrams in [Responsive web design basics](https://web.dev/articles/responsive-web-design-basics). Study how layout follows available space instead of a named device. Use that idea for AdminKit, but keep the pages and components defined in this milestone.
+
 ## Inherited baseline
 
 - [ ] AK-01 through AK-06 from Week 1 are frozen baseline requirements

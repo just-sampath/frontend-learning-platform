@@ -10,6 +10,25 @@ Create a responsive checkout-details page for shipping and delivery choices, wit
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+The form reads in checkout order: recipient, address, delivery, then order summary. On a narrow screen, every field and the summary are one column. On a wider screen, related short fields may share a row and the summary may sit to the side, but the HTML reading order still puts it after the form details. Errors appear at the top and beside the field that needs attention.
+
+```text
+┌ Checkout details ─────────────┬───────────────┐
+│ There is a problem            │ Order summary │
+│ • Enter a postal code         │ Desk lamp     │
+│                               │ £28.00         │
+│ Recipient [                ]  │ Delivery £4.00 │
+│ Address   [                ]  │ Total £32.00   │
+│ City [          ] Post [   ]  └───────────────┘
+│ Delivery ( ) Standard ( ) Next day            │
+│ [Continue]                                      │
+└─────────────────────────────────────────────────┘
+```
+
+Study the placement rules in the [GOV.UK error summary guidance](https://design-system.service.gov.uk/components/error-summary/). Apply the relationship between summary, link, and field error without copying its visual branding.
+
 ## Must work
 
 - Collect recipient, address, city, postal code, phone, and delivery option

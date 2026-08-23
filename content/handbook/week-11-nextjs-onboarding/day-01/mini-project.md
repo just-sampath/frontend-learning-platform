@@ -10,6 +10,24 @@ A warehouse engineering group needs a tiny internal knowledge base. People open 
 
 Store in `frontend-labs/week-11-knowledge-base/`.
 
+## Picture the finished result
+
+The knowledge base uses one documentation shell on every route. A compact header and navigation sit above or beside the article area. The home page offers two clear starting links. The article index is a simple list with title, category, and summary. An article route shows one readable column and a way back. A bad slug receives a real not-found page inside the same visual family.
+
+```text
+┌ Warehouse knowledge base ─────────────────────┐
+│ Home  Articles  Operations                    │
+├───────────────┬───────────────────────────────┤
+│ Articles      │ Reset a handheld scanner      │
+│ Scanner reset │ Operations · 4 min read       │
+│ Print labels  │                               │
+│ Wi-Fi help    │ Step-by-step article content  │
+│               │ with useful headings.         │
+└───────────────┴───────────────────────────────┘
+```
+
+Study the shared shell and nested content areas in the [official Next.js dashboard course](https://nextjs.org/learn/dashboard-app). Keep the knowledge-base content local and use Server Components unless an actual browser interaction needs a client boundary.
+
 ## Must work
 
 - Shared documentation layout with a short nav (Home, Articles, a category)

@@ -25,6 +25,27 @@ mkdir -p src/modules/runs
 
 Set `"type": "module"`. Use the same `dev`, `typecheck`, `test`, `build`, and `start` scripts and NodeNext TypeScript settings introduced in IssueOps. The Express service is internal, so do not enable browser CORS. Next.js calls it with a server-only runner key. Commit the runner lockfile.
 
+## Picture the finished result
+
+The run page reads like an operations console. A compact summary at the top shows run status, overall progress, current step, and connection state. Actions such as cancel or retry sit next to the status they affect. The lower half is a log viewer with filters, follow mode, and a jump-to-latest action.
+
+New events enter the log without replacing the page. If the connection drops, existing lines stay readable while the connection badge changes and the client retries according to the stated policy. A long run remains smooth because only visible log rows are mounted. When the user scrolls up, follow mode pauses instead of pulling the view back down.
+
+```text
+┌ Run #1842      Running  62%      Connection: live [Cancel] ┐
+│ Current step: Request manager approval                      │
+│ [████████████████░░░░░░░░]                                 │
+├─────────────────────────────────────────────────────────────┤
+│ Logs  [All levels ▾]  Follow: on          [Jump to latest]  │
+│ 10:42:01  info   Run started                                │
+│ 10:42:02  info   Approval request sent                       │
+│ 10:42:05  warn   Waiting for response                        │
+│                         visible window of a much larger log   │
+└─────────────────────────────────────────────────────────────┘
+```
+
+Study the row behaviour in the [official TanStack virtualized rows example](https://tanstack.com/table/latest/docs/framework/react/examples/virtualized-rows) and the connection lifecycle in [MDN's server-sent events guide](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events). FlowOps needs both ideas in its own run screen.
+
 ## Inherited baseline
 
 - [ ] FO-01 through FO-12 are complete

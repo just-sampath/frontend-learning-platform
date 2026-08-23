@@ -10,6 +10,23 @@ Create a pricing page for a small SaaS product with three plans that remain read
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+Place the product name and a short pricing sentence above three plan cards. Each card uses the same internal order: plan name, price, intended customer, feature list, then action link. One plan may be marked as the common choice, but it should not become twice as loud as the others. The action links line up along the bottom even when one feature list is longer.
+
+```text
+┌ Starter ──────┐ ┌ Team ─────────┐ ┌ Business ─────┐
+│ £0 / month    │ │ £18 / month   │ │ £45 / month  │
+│ For one user  │ │ For small teams│ │ For growing...│
+│ • 2 projects  │ │ • 20 projects │ │ • Unlimited   │
+│ • Email help  │ │ • Reports     │ │ • Audit log   │
+│               │ │ • Shared work │ │ • Priority    │
+│ [Choose]      │ │ [Choose]      │ │ [Contact us]  │
+└───────────────┘ └───────────────┘ └────────────────┘
+```
+
+Study the content grouping in the [Material card guidance](https://m3.material.io/components/cards). Use it as a reference for consistent card anatomy, not as a reason to add Material or copy its styling.
+
 ## Must work
 
 - Build three semantic plan cards with name, price, audience, features, and action link

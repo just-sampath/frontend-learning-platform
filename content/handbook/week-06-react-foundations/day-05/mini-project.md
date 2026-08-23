@@ -8,6 +8,25 @@ Time box: 60 to 75 minutes. Stop at pass criteria. Appearance can be plain.
 
 A three-step local checkout for a single product: customer details, delivery method, review. Back must not wipe what you typed. There is no payment provider.
 
+## Picture the finished result
+
+One checkout panel changes its body by step while keeping the title, progress text, and Back or Continue actions in stable places. Details asks for name and email. Delivery asks for pickup or courier and conditionally shows the address. Review displays the captured answers before Confirm. Returning to a previous step shows what was typed.
+
+```text
+┌ Checkout                 Step 2 of 3 ┐
+│ Details  >  Delivery  >  Review      │
+│                                      │
+│ Delivery method                      │
+│ ( ) Pick up                          │
+│ (•) Courier                          │
+│ Address [                         ]   │
+│                                      │
+│ [Back]                    [Continue]  │
+└──────────────────────────────────────┘
+```
+
+Study completion and current-state wording in the [GOV.UK task list](https://design-system.service.gov.uk/components/task-list/). Keep the three-step checkout as one reducer-owned journey rather than separate unrelated forms.
+
 ## Must work
 
 - Steps: `details`, `delivery`, `review` (a union, not three booleans)

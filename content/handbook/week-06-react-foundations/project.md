@@ -27,6 +27,26 @@ Keep the generated `package-lock.json`. Run `npm ls vite react react-dom typescr
 
 Delete the sample counter and logo files after the untouched template has run once. Keep `<StrictMode>` in `src/main.tsx`. Add a `typecheck` script that runs `tsc --noEmit` if the template does not supply one.
 
+## Picture the finished result
+
+Task Board is one focused work screen. The page header contains the product name and an Add task action. Under it, three labelled columns show Todo, In Progress, and Done. Each task card shows a short title and only the details needed to identify it. Creating or editing a task happens in an inline form or a dialog. Deleting asks for confirmation.
+
+The board should remain useful when a column is empty, a title is long, or a form has an error. Moving a task changes its column immediately. There is no drag and drop requirement unless the project file explicitly adds one.
+
+```text
+┌ Task Board                                      [Add task] ┐
+├────────────────────────────────────────────────────────────┤
+│ Todo              In Progress         Done                 │
+│ ┌ Reset password┐ ┌ Review refund  ┐  ┌ Update macro    ┐  │
+│ │ High priority │ │ Sam, due today │  │ Completed       │  │
+│ └───────────────┘ └────────────────┘  └─────────────────┘  │
+│ ┌ Call customer ┐ Empty message                              │
+│ └───────────────┘                                            │
+└────────────────────────────────────────────────────────────┘
+```
+
+Use the [GOV.UK task list](https://design-system.service.gov.uk/components/task-list/) to study clear labels and visible status text. Task Board uses columns rather than that exact component, so borrow the clarity, not the markup or branding.
+
 ## Inherited baseline
 
 - [ ] This is a new React project

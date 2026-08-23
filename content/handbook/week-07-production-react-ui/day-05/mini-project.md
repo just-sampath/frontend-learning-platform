@@ -12,6 +12,24 @@ Store in `frontend-labs/week-07-team-directory/`.
 
 Mantine 9, React 19.2, Vite 8.
 
+## Picture the finished result
+
+At laptop width, the app shell has a header, a narrow department navigation, and a main grid of member cards. Search sits above the grid. On a small screen, the navigation closes behind a burger control and the cards become one column. Selecting a member opens a modal with the person's details and a Copy email action.
+
+```text
+┌ Team directory                              ☼ Theme ┐
+├──────────────┬─────────────────────────────────────┤
+│ Departments  │ Search people [                 ]  │
+│ All          │ ┌ Asha Rao ──┐ ┌ Imran Ali ──┐    │
+│ Support      │ │ Support    │ │ Finance     │    │
+│ Finance      │ │ Available  │ │ Away        │    │
+│ Product      │ └────────────┘ └─────────────┘    │
+└──────────────┴─────────────────────────────────────┘
+Modal: Asha Rao · email · department · [Copy email]
+```
+
+Use the [official Mantine AppShell examples](https://mantine.dev/core/app-shell/) to understand header, navbar, and mobile collapse behaviour. Keep the member data and product states defined in this assignment.
+
 ## Must work
 
 - `MantineProvider` and a `createTheme` (primary colour, default radius, font family)

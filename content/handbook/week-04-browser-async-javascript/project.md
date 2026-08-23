@@ -10,6 +10,28 @@ Arun wants shareable filters, saved favourites, and clear feedback when product 
 
 Async responses can arrive late or fail, browser state can become corrupt, and shareable filters should survive reload and navigation without duplicate sources of truth.
 
+## Picture the finished result
+
+The page keeps the same catalogue shape from Week 3, but it now communicates that data may take time or fail. The controls remain at the top. Directly below them is one stable status region for loading, errors, retry, or the result count. Product cards include a favourite control, and the current filters can be represented in the URL.
+
+Do not place every state on screen at once. A normal result shows the grid. A loading state keeps the page frame steady and replaces the result area with honest progress. An error shows a short message and Retry. A no-results state explains that the request worked but no product matched.
+
+```text
+┌ Product Explorer ──────────────────────────────────────────┐
+│ [Search             ] [Category ▾] [Sort ▾]                │
+│                                                            │
+│ Loading products...                                        │
+│                     or                                     │
+│ Could not load products. [Retry]                            │
+│                     or                                     │
+│ 6 products shown                                            │
+│ ┌ Product card                         Favourite: ☆ ┐       │
+│ └───────────────────────────────────────────────────┘       │
+└────────────────────────────────────────────────────────────┘
+```
+
+Study the state changes in the [Material progress indicator guidance](https://m3.material.io/components/progress-indicators/overview). The useful idea is that progress belongs near the content being loaded. Product Explorer does not need Material styling or a component library.
+
 ## Inherited baseline
 
 - [ ] PE-01 through PE-06 are complete and must remain

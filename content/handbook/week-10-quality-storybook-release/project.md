@@ -10,6 +10,24 @@ Priya's critical triage, creation, and status workflows must remain reliable acr
 
 A feature-complete demo is not production quality unless risks are protected, difficult states are reviewable, releases are repeatable, and failures are diagnosable.
 
+## Picture the finished result
+
+The IssueOps application itself should remain familiar. This milestone adds a review surface around it. Storybook acts like a component showroom: the left side lists components and the main canvas shows one component in a chosen state. CI, deployment, and handoff documents provide evidence that another developer can reproduce the release.
+
+For the product, polish means predictable states and accessible interactions, not decorative animation. A reviewer should be able to open the deployed app, complete its main journey, open Storybook, inspect difficult states such as empty, error, and long content, then follow the README without asking for hidden setup steps.
+
+```text
+Deployed IssueOps              Storybook
+┌ Routes and workflows ────┐   ┌ Components │ Canvas ───────────┐
+│ Login                    │   │ IssueRow    │ High priority     │
+│ Issue list and details   │   │ StatusTag   │ Long title        │
+│ Create and edit          │   │ EmptyState  │ Error state       │
+│ Settings                 │   │ Dialog      │ Keyboard example  │
+└──────────────────────────┘   └────────────────────────────────┘
+```
+
+Use the [official Storybook home page](https://storybook.js.org/) to understand the catalogue and canvas layout. Build stories for IssueOps components and states only. A large generic design system is out of scope.
+
 ## Inherited baseline
 
 - [ ] IO-01 through IO-18 are complete

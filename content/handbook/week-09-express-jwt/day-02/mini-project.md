@@ -10,6 +10,25 @@ Build a notes API with create, list, detail, update, delete, request IDs, Zod va
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+The main evidence is the API contract, but a tiny notes client makes it easier to see. Place a create form above a note list. Selecting a note opens its details and edit or delete actions. Errors display their HTTP status, stable code, message, and request ID. A 204 delete leaves no response body and removes the note from the list.
+
+```text
+┌ Notes API client ────────────────────────────┐
+│ Title [                    ] [Create note]  │
+│                                             │
+│ N-12  Morning checklist       [Open]        │
+│ N-11  Printer code            [Open]        │
+│                                             │
+│ Error 409 · NOTE_EXISTS                     │
+│ A note with that title exists.              │
+│ Request ID: req-7f31                         │
+└─────────────────────────────────────────────┘
+```
+
+Study middleware order and central error handling in the [Express middleware guide](https://expressjs.com/en/guide/using-middleware/). A browser client is helpful, but API tests and contract examples are the required proof.
+
 ## Must work
 
 - Validate params, query, and JSON bodies

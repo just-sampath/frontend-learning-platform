@@ -8,6 +8,27 @@ Time box: 60 to 75 minutes. Stop at pass criteria.
 
 A tiny bookstore page: search, details, basket, checkout. One card-decline failure. You are proving the journey, not cataloguing every novel.
 
+## Picture the finished result
+
+Treat this as a four-screen journey inside one small bookstore: search, details, basket, and checkout. Reuse the same header and basket count. The checkout form is intentionally fake, but success and card decline must be mutually exclusive. Playwright should walk the screen in the same order as a shopper.
+
+```text
+Search             → Details
+┌ Find a book ──┐    ┌ The Guide ─────┐
+│ [query]       │    │ Author         │
+│ result row    │    │ [Add to basket]│
+└───────────────┘    └────────────────┘
+          ↓
+Basket             → Checkout
+┌ 1 item ───────┐    ┌ Your details ──┐
+│ The Guide ₹499│    │ Name [       ] │
+│ [Checkout]    │    │ Card [       ] │
+└───────────────┘    │ [Pay]          │
+                     └────────────────┘
+```
+
+Use the current-state language in the [GOV.UK task list](https://design-system.service.gov.uk/components/task-list/) as a reference for journey progress. Do not add a real payment provider or a large catalogue.
+
 ## Must work
 
 - Search for a book from a short in-memory list

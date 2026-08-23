@@ -8,6 +8,27 @@ Time box: 60 to 75 minutes. Stop at pass criteria. Appearance can be plain.
 
 A staff intranet needs a small account form. People will tab through it. A manager will later change the email and hit a "already taken" conflict from the server.
 
+## Picture the finished result
+
+Use a narrow account form with a visible title and one Save action. Client errors sit below their fields after submit. The simulated email conflict appears in the same place as a normal email error. A successful save shows confirmation near the form and does not leave stale errors behind.
+
+```text
+┌ Account details ──────────────────────┐
+│ Name                                 │
+│ [                                  ] │
+│ Enter your name.                     │
+│ Email                                │
+│ [manager@example.com               ] │
+│ That email is already in use.        │
+│ Password                             │
+│ [                                  ] │
+│ Use at least 8 characters.           │
+│ [Save account]                       │
+└──────────────────────────────────────┘
+```
+
+Study error placement in the [GOV.UK error message guidance](https://design-system.service.gov.uk/components/error-message/). Tests should prove what a keyboard user experiences, including Enter submission and server conflict.
+
 ## Must work
 
 - Name, email, password, Save

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceDigest": "sha256:6292e1413b64e5b4a13c3a9227d047c41eb68eebbcc91c84829b1c302a3b18a5",
+  "sourceDigest": "sha256:d03e4a4edc2903ca3fc4b851209a360ced79bae6aa14946b018ac7e951ac6d8e",
   "selectedWeekNumbers": [
     1,
     2,
@@ -31,7 +31,7 @@
     "interviewQuestions": 280,
     "fixtures": 15,
     "orientationDocuments": 17,
-    "contentWords": 136407
+    "contentWords": 144192
   },
   "weeks": [
     {

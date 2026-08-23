@@ -10,6 +10,26 @@ A clinic desk books a 20-minute slot. Staff need to see every dialog state witho
 
 Store it in `frontend-labs/week-14-booking-dialog/`. Vite 8, React 19.2, TypeScript 7.0, Mantine 9, Storybook 10.4, `@storybook/addon-vitest`, `@storybook/addon-a11y`.
 
+## Picture the finished result
+
+The main story opens from a Book appointment button into a small dialog. The dialog title, name field, slot field, Cancel, and Book actions stay in stable positions across stories. Validation and server failures appear inside the open dialog. The success story shows confirmation without leaving a stale submitting indicator.
+
+```text
+Page: [Book appointment]
+
+┌ Book a 20-minute appointment ───────────┐
+│ Name                                   │
+│ [                                    ] │
+│ Enter the patient's name.              │
+│ Slot [10:20                         ▾]  │
+│ Server version: This slot was taken.    │
+│                                        │
+│ [Cancel]                    [Book]      │
+└────────────────────────────────────────┘
+```
+
+Study focus entry, containment, Escape, and focus return in the [W3C modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). Stories and interaction tests should prove those behaviours rather than only displaying the dialog.
+
 ## Must work
 
 Stories for a booking dialog:

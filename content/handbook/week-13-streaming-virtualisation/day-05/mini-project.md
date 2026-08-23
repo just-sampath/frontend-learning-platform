@@ -10,6 +10,24 @@ A tiny host walks a user through their first deployment: start, watch stages, fa
 
 Store it in `frontend-labs/week-13-first-deploy/`.
 
+## Picture the finished result
+
+Use a short deployment stepper above one status panel. Start begins the journey, streamed stages replace one another in the panel, and the first attempt fails with Retry. The second attempt continues toward success. Done becomes complete only after the success event arrives. Refresh restores the current step and last known status.
+
+```text
+┌ First deployment                         Step 2 of 3 ┐
+│ Connect  >  Deploy  >  Done                          │
+│                                                      │
+│ Deployment failed while uploading assets.            │
+│ Attempt 1 · last stage: upload                        │
+│ [Retry deployment]                                   │
+│                                                      │
+│ Done remains incomplete until a success event.       │
+└──────────────────────────────────────────────────────┘
+```
+
+Use the [Material progress indicator guidance](https://m3.material.io/components/progress-indicators/overview) to distinguish active work from completion. Persistence and the failure-to-retry test are the core of the lab.
+
 ## Must work
 
 - Stepper copy: connect → deploy → done

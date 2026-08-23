@@ -10,6 +10,24 @@ Build a basket whose cross-page cart and recently viewed items use Redux Toolkit
 
 Keep it in a separate `frontend-labs/` folder. This is a complete small product, not a code snippet and not part of the main project.
 
+## Picture the finished result
+
+Use a simple two-route shop. The product route has URL-owned filters and Add to basket actions. A basket indicator remains in the header as the user moves between routes. The basket page lists quantity, line total, and grand total. A Recently viewed strip proves that cross-route history also lives in the store.
+
+```text
+┌ Small shop                    Basket (3) ┐
+│ Products  Basket                         │
+│ Search [tea ] Category [All ▾]           │
+│                                         │
+│ Assam tea      ₹240        [Add]         │
+│ Green tea      ₹310        [Add]         │
+│                                         │
+│ Recently viewed: Assam tea, Green tea    │
+└─────────────────────────────────────────┘
+```
+
+Study the application structure in the [official Redux Toolkit tutorial](https://redux.js.org/tutorials/essentials/part-2-app-structure). The tutorial's counter and feed are references for data flow, not visual templates for this shop.
+
 ## Must work
 
 - Configure typed store and hooks

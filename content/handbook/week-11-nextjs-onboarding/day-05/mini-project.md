@@ -10,6 +10,25 @@ A five-minute habit setup: choose a habit, a schedule, a reminder, then confirm.
 
 Store in `frontend-labs/week-11-habit-stepper/`.
 
+## Picture the finished result
+
+Use a compact four-step setup. A step label or route title shows Habit, Schedule, Reminder, and Confirm. Only one step's fields appear at a time. Back and Continue stay in the same place. Refresh returns to the first incomplete step, while a future-step URL quietly redirects rather than displaying an empty confirmation.
+
+```text
+┌ Set up a habit                  Step 2 of 4 ┐
+│ Habit  >  Schedule  >  Reminder  >  Confirm │
+│                                               │
+│ When will you do it?                          │
+│ [ ] Monday  [ ] Wednesday  [ ] Friday        │
+│ Time [07:30]                                  │
+│                                               │
+│ [Back]                             [Continue] │
+│ [Restart setup]                               │
+└───────────────────────────────────────────────┘
+```
+
+Use the [Mantine Stepper examples](https://mantine.dev/core/stepper/) to study current and completed step labels. Whether you use Mantine or headings, the persisted state and route guard must enforce the journey.
+
 ## Must work
 
 - Four steps: habit, schedule, reminder, confirm
