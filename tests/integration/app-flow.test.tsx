@@ -134,4 +134,32 @@ describe('beginner flow', () => {
     for (const checkbox of screen.getAllByRole('checkbox')) expect(checkbox).toBeDisabled();
     for (const textbox of screen.getAllByRole('textbox')) expect(textbox).toBeDisabled();
   });
+
+  it('previews future weeks and days in both roadmap layouts without exposing the old row action', async () => {
+    seedStartedProgress();
+    window.location.hash = '#/roadmap';
+    const user = userEvent.setup();
+    renderApp();
+
+    expect(await screen.findByRole('heading', { name: 'The sequence' })).toBeVisible();
+    expect(screen.queryByRole('link', { name: /Open Week/i })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /View Week 2:/i }));
+    const preview = await screen.findByRole('region', { name: 'Week 2 day preview' });
+    const weekTwo = files.get('weeks/week-02.json') as { days: Array<{ title: string }>; dailyMap: Array<{ learning: string }> };
+    const fifthDay = weekTwo.days[4];
+    const fifthRow = weekTwo.dailyMap[4];
+
+    expect(fifthDay).toBeDefined();
+    expect(fifthRow).toBeDefined();
+    await user.click(within(preview).getByRole('button', { name: new RegExp(`Day 5: ${fifthDay?.title ?? ''}`, 'i') }));
+    expect(within(preview).getByRole('heading', { name: fifthDay?.title ?? '' })).toBeVisible();
+    expect(within(preview).getAllByText(fifthRow?.learning ?? '').length).toBeGreaterThan(0);
+    expect(within(preview).getByText('Preview only.')).toBeVisible();
+
+    await user.click(screen.getByRole('button', { name: 'Chart' }));
+    expect(screen.getByRole('button', { name: 'Chart' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('list', { name: '14-week chart roadmap' })).toBeVisible();
+    expect(screen.getByRole('region', { name: 'Week 2 day preview' })).toBeVisible();
+  });
 });

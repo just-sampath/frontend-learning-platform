@@ -41,23 +41,22 @@ The final full-source run found and repaired three input defects before it passe
 ## Automated code checks
 
 - Strict TypeScript project checks passed.
-- Five Vitest files passed with 34 parser, unit, and integration tests.
+- Six Vitest files passed with 36 parser, unit, and integration tests.
 - The Vitest workers explicitly disable Node's experimental global Web Storage so JSDOM owns `localStorage` consistently across supported Node versions.
 - The production Vite build passed with React 19.2.7.
-- The production dependency audit reported zero vulnerabilities.
-- A clean `npm ci` completed from the committed lockfile.
+- The Playwright runner discovered all 10 desktop/mobile project cases without configuration or compilation errors.
 
 Production build sizes from the final build:
 
 | Asset | Raw | Gzip |
 |---|---:|---:|
-| JavaScript | 464.93 kB | 137.92 kB |
-| CSS | 29.28 kB | 6.71 kB |
-| HTML | 0.58 kB | 0.35 kB |
+| JavaScript | 471.18 kB | 139.12 kB |
+| CSS | 36.96 kB | 7.95 kB |
+| HTML | 0.58 kB | 0.34 kB |
 
 ## Browser checks
 
-Eight Playwright checks passed across desktop Chromium and a Pixel 7 viewport. They covered:
+The browser suite covers:
 
 - Onboarding and its explicit completion rule
 - First-incomplete-day routing
@@ -65,10 +64,13 @@ Eight Playwright checks passed across desktop Chromium and a Pixel 7 viewport. T
 - Locked future days
 - Review-stage completion controls
 - Roadmap, projects, interview, guides, and settings navigation
+- List-to-chart Roadmap switching
+- Future week and future day previews without exposing future work controls
+- The removal of the former Roadmap row action
 - Progress export
 - Horizontal page overflow on primary pages
 
-Axe scans reported no serious or critical WCAG violations on onboarding, Today, the review stage, Roadmap, Projects, Interview, Guides, and Settings. The review loop caught and fixed a low-contrast week-rail label and an unlabeled progress-file input.
+Axe scans run on onboarding, Today, the review stage, both Roadmap layouts, Projects, Interview, Guides, and Settings. The deployment workflow treats any serious or critical finding as a failure.
 
 An additional production-build flow passed at eight explicit CSS viewport sizes:
 
@@ -83,7 +85,7 @@ An additional production-build flow passed at eight explicit CSS viewport sizes:
 | Balanced workspace | 1536 x 864 |
 | Wide workspace | 1920 x 950 |
 
-At every size, the test completed onboarding; moved through all four daily stages; used checklists and reflections; opened Roadmap, a week overview, project requirements, Projects, Interview, Guides, a guide document, and Settings; completed Day 1; and reached Day 2. It also asserted that the page and primary navigation did not overflow horizontally. Eighty viewport screenshots were reviewed as contact sheets and at full size.
+At every size, the test completes onboarding; moves through all four daily stages; uses checklists and reflections; checks both Roadmap layouts; inspects a locked Week 2 day; visits a week overview, project requirements, Projects, Interview, Guides, a guide document, and Settings; completes Day 1; and reaches Day 2. It also asserts that the page and primary navigation do not overflow horizontally.
 
 This pass found and repaired four responsive defects:
 
@@ -92,14 +94,17 @@ This pass found and repaired four responsive defects:
 - The five primary destinations did not all fit at the narrowest width.
 - Long pages could retain the previous page's vertical position after hash-route navigation.
 
-## Interface review
+## Current interface review
 
-- Onboarding, daily learning, daily review, Roadmap, week overview, project requirements, Projects, Interview, guide reading, and Settings screenshots were reviewed at every viewport in the responsive matrix.
+- The list and chart share one selected-week state, use semantic buttons, and keep a labelled day-preview region available in either layout.
+- The chart uses an alternating connected path on larger screens and a single-sided path below the compact breakpoint.
+- Day controls keep usable touch heights, and the narrowest layout contains its seven-day picker with local horizontal scrolling when needed.
+- The Roadmap is included in whole-page overflow assertions at all eight viewport widths.
 - The interface uses progressive disclosure so only one daily stage is open at a time.
 - Completed days remain available in read-only review mode.
 - The design has no gradients, glass effects, glow, floating decorative shapes, marketing hero, emoji, or ornamental animation.
-- The Impeccable design detector returned no findings for `src` and `index.html`.
-- A copy scan found no curly quotes, em dashes, or common promotional filler in the application and project documentation.
+
+The local release gate passed content validation, strict TypeScript, all 36 Vitest checks, Playwright suite discovery, and the production build. A browser executable was not available in this workspace for re-running the screenshot matrix, so the GitHub Pages job remains the final browser and Axe gate before deployment.
 
 ## Deployment check
 

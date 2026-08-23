@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { InterviewQuestion } from '../content/data';
 import { useProgress, useProgressActions } from '../progress/progress-context';
 import { MarkdownView } from './markdown-view';
@@ -17,6 +17,10 @@ export function InterviewQuestionCard({
   const attempt = progress.questionAttempts[question.id] ?? { attempted: false, notes: '' };
   const [revealed, setRevealed] = useState(false);
 
+  useEffect(() => {
+    if (!attempt.attempted) setRevealed(false);
+  }, [attempt.attempted]);
+
   return (
     <article className={`question-card ${compact ? 'question-card--compact' : ''}`}>
       <div className="question-heading">
@@ -29,9 +33,11 @@ export function InterviewQuestionCard({
           type="checkbox"
           checked={attempt.attempted}
           disabled={readOnly}
-          onChange={(event) =>
-            setQuestionAttempt(question.id, { ...attempt, attempted: event.currentTarget.checked })
-          }
+          onChange={(event) => {
+            const attempted = event.currentTarget.checked;
+            if (!attempted) setRevealed(false);
+            setQuestionAttempt(question.id, { ...attempt, attempted });
+          }}
         />
         <span>I answered this aloud before checking the model answer.</span>
       </label>

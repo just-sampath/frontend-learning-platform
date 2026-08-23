@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ContentDocumentView } from '../components/content-document';
 import { ErrorPage, LoadingPage } from '../components/resource-state';
 import { loadWeek, type Manifest, type Week } from '../content/data';
@@ -13,46 +14,299 @@ function weekCompletion(manifest: Manifest, weekId: string, completedDayIds: str
     .filter((dayId) => completed.has(dayId)).length;
 }
 
+type RoadmapMode = 'list' | 'chart';
+type RoadmapStatus = 'Complete' | 'Current' | 'Started' | 'Later';
+type ManifestWeek = Manifest['weeks'][number];
+
+function roadmapStatus(done: number, current: boolean): RoadmapStatus {
+  if (done === 7) return 'Complete';
+  if (current) return 'Current';
+  if (done > 0) return 'Started';
+  return 'Later';
+}
+
+function currentDayNumber(currentDayId: string | null, weekId: string): number {
+  if (!currentDayId?.startsWith(`${weekId}-day-`)) return 1;
+  const parsed = Number(currentDayId.slice(-2));
+  return Number.isInteger(parsed) && parsed >= 1 && parsed <= 7 ? parsed : 1;
+}
+
+function RoadmapList({
+  manifest,
+  selectedWeekId,
+  currentDayId,
+  completedDayIds,
+  onSelectWeek
+}: {
+  manifest: Manifest;
+  selectedWeekId: string;
+  currentDayId: string | null;
+  completedDayIds: string[];
+  onSelectWeek: (week: ManifestWeek) => void;
+}) {
+  return (
+    <ol className="roadmap-list" aria-label={`${manifest.totals.weeks}-week list roadmap`}>
+      {manifest.weeks.map((week) => {
+        const done = weekCompletion(manifest, week.id, completedDayIds);
+        const current = currentDayId?.startsWith(week.id) ?? false;
+        const status = roadmapStatus(done, current);
+        const selected = selectedWeekId === week.id;
+
+        return (
+          <li className={`${current ? 'is-current' : ''} ${selected ? 'is-selected' : ''}`} key={week.id}>
+            <button
+              className="roadmap-week-button"
+              type="button"
+              aria-label={`View Week ${week.number}: ${week.title}`}
+              aria-pressed={selected}
+              aria-controls="roadmap-week-preview"
+              onClick={() => onSelectWeek(week)}
+            >
+              <span className="roadmap-number">{String(week.number).padStart(2, '0')}</span>
+              <span className="roadmap-main">
+                <span className="roadmap-title-row">
+                  <span>
+                    <strong>{week.title}</strong>
+                    <small>{week.mainProject}: {week.milestone.replace(/^Milestone \d+:\s*/i, '')}</small>
+                  </span>
+                  <span className={`status-label status-label--${status.toLowerCase()}`}>{status}</span>
+                </span>
+                <span className="week-progress" aria-label={`${done} of 7 days complete`} role="progressbar" aria-valuemin={0} aria-valuemax={7} aria-valuenow={done}>
+                  {Array.from({ length: 7 }, (_, index) => <span className={index < done ? 'is-done' : ''} key={index} />)}
+                </span>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function RoadmapChart({
+  manifest,
+  selectedWeekId,
+  currentDayId,
+  completedDayIds,
+  onSelectWeek
+}: {
+  manifest: Manifest;
+  selectedWeekId: string;
+  currentDayId: string | null;
+  completedDayIds: string[];
+  onSelectWeek: (week: ManifestWeek) => void;
+}) {
+  return (
+    <ol className="roadmap-chart" aria-label={`${manifest.totals.weeks}-week chart roadmap`}>
+      {manifest.weeks.map((week) => {
+        const done = weekCompletion(manifest, week.id, completedDayIds);
+        const current = currentDayId?.startsWith(week.id) ?? false;
+        const status = roadmapStatus(done, current);
+        const selected = selectedWeekId === week.id;
+
+        return (
+          <li className={`roadmap-chart-item ${current ? 'is-current' : ''} ${selected ? 'is-selected' : ''}`} key={week.id}>
+            <button
+              className="roadmap-chart-node"
+              type="button"
+              aria-label={`View Week ${week.number}: ${week.title}`}
+              aria-pressed={selected}
+              aria-controls="roadmap-week-preview"
+              onClick={() => onSelectWeek(week)}
+            >
+              <span className="roadmap-chart-kicker">Week {String(week.number).padStart(2, '0')}</span>
+              <strong>{week.title}</strong>
+              <small>{week.mainProject}</small>
+              <span className="roadmap-chart-footer">
+                <span>{done} / 7 days</span>
+                <span className={`status-label status-label--${status.toLowerCase()}`}>{status}</span>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function RoadmapWeekPreview({ manifest, weekId, currentDayId }: { manifest: Manifest; weekId: string; currentDayId: string | null }) {
+  const resource = useResource(() => loadWeek(manifest, weekId), [weekId]);
+  const progress = useProgress();
+  const initialDay = currentDayNumber(currentDayId, weekId);
+  const [selectedDayNumber, setSelectedDayNumber] = useState(initialDay);
+
+  if (resource.status === 'loading') {
+    return (
+      <section className="roadmap-preview roadmap-preview--state" id="roadmap-week-preview" aria-label="Week day preview" aria-live="polite">
+        <p>Loading the week preview…</p>
+      </section>
+    );
+  }
+
+  if (resource.status === 'error') {
+    return (
+      <section className="roadmap-preview roadmap-preview--state" id="roadmap-week-preview" aria-label="Week day preview">
+        <h2>The preview could not load</h2>
+        <p>{resource.error.message}</p>
+        <button className="secondary-button" type="button" onClick={resource.retry}>Try again</button>
+      </section>
+    );
+  }
+
+  const week = resource.data;
+  const selectedDay = week.days.find((day) => day.number === selectedDayNumber) ?? week.days[0];
+  const selectedRow = week.dailyMap.find((row) => row.dayNumber === selectedDayNumber) ?? week.dailyMap[0];
+
+  if (!selectedDay || !selectedRow) return null;
+
+  const dayId = selectedDay.id;
+  const completed = progress.completedDayIds.includes(dayId);
+  const current = currentDayId === dayId;
+  const unlocked = isDayUnlocked(manifest, progress, dayId);
+  const dayStatus = completed ? 'Complete' : current ? 'Current' : 'Preview';
+
+  return (
+    <section
+      className="roadmap-preview"
+      id="roadmap-week-preview"
+      aria-label={`Week ${week.number} day preview`}
+    >
+      <header className="roadmap-preview-heading">
+        <div>
+          <span>Week {week.number}</span>
+          <h2>{week.title}</h2>
+        </div>
+        <a href={`#/week/${week.id}`}>Week overview</a>
+      </header>
+
+      <p className="roadmap-preview-intro">Choose any day to inspect its plan. Future days remain read-only until they become current.</p>
+
+      <ol className="roadmap-day-picker" aria-label={`Days in Week ${week.number}`}>
+        {week.days.map((day) => {
+          const isSelected = day.number === selectedDay.number;
+          const isComplete = progress.completedDayIds.includes(day.id);
+          const isCurrent = currentDayId === day.id;
+          const label = isComplete ? 'Done' : isCurrent ? 'Now' : 'View';
+          return (
+            <li key={day.id}>
+              <button
+                type="button"
+                aria-label={`${day.weekday}, Day ${day.number}: ${day.title}`}
+                aria-pressed={isSelected}
+                onClick={() => setSelectedDayNumber(day.number)}
+              >
+                <span>{day.weekday.slice(0, 3)}</span>
+                <strong>{day.number}</strong>
+                <small>{label}</small>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+
+      <article className="roadmap-day-card" aria-live="polite">
+        <header>
+          <div>
+            <span>{selectedDay.weekday} · Day {selectedDay.number}</span>
+            <h3>{selectedDay.title}</h3>
+          </div>
+          <span className={`roadmap-day-status roadmap-day-status--${dayStatus.toLowerCase()}`}>{dayStatus}</span>
+        </header>
+
+        <dl className="roadmap-day-plan">
+          <div>
+            <dt>Learning focus</dt>
+            <dd>{selectedRow.learning}</dd>
+          </div>
+          <div>
+            <dt>Mini project</dt>
+            <dd>{selectedRow.miniProject}</dd>
+          </div>
+          <div>
+            <dt>Main project slice</dt>
+            <dd>{selectedRow.mainProjectSlice}</dd>
+          </div>
+          <div>
+            <dt>Interview gate</dt>
+            <dd>{selectedDay.questionIds.length > 0 ? selectedDay.questionIds.join(', ') : 'No assigned questions'}</dd>
+          </div>
+        </dl>
+
+        <footer className="roadmap-preview-actions">
+          <a className="secondary-button" href={`#/project/${week.id}`}>Project requirements</a>
+          {unlocked ? (
+            <a className="primary-button" href={`#/day/${dayId}`}>{current ? 'Continue current day' : 'Review completed day'}</a>
+          ) : (
+            <p><strong>Preview only.</strong> Finish the current day before doing this work.</p>
+          )}
+        </footer>
+      </article>
+    </section>
+  );
+}
+
 export function RoadmapPage({ manifest }: { manifest: Manifest }) {
   const progress = useProgress();
   const currentDayId = firstIncompleteDayId(manifest, progress);
+  const currentWeekId = manifest.weeks.find((week) => currentDayId?.startsWith(week.id))?.id;
+  const [selectedWeekId, setSelectedWeekId] = useState(currentWeekId ?? manifest.weeks[0]?.id ?? 'week-01');
+  const [mode, setMode] = useState<RoadmapMode>('list');
+
+  function selectWeek(week: ManifestWeek) {
+    setSelectedWeekId(week.id);
+    if (typeof window.matchMedia !== 'function' || !window.matchMedia('(max-width: 980px)').matches) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        document.getElementById('roadmap-week-preview')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
+  }
 
   return (
     <main className="wide-page" id="main-content">
       <header className="page-heading roadmap-heading">
         <div>
           <h1>The sequence</h1>
-          <p>Open a week for its outcome and daily map. Future daily work stays locked until its turn.</p>
+          <p>Choose any week, then preview all seven days. Completion still moves one day at a time.</p>
         </div>
         <p className="roadmap-count"><strong>{completedDayCount(manifest, progress)}</strong> of {manifest.totals.days} days closed</p>
       </header>
 
-      <ol className="roadmap-list">
-        {manifest.weeks.map((week) => {
-          const done = weekCompletion(manifest, week.id, progress.completedDayIds);
-          const current = currentDayId?.startsWith(week.id) ?? false;
-          const status = done === 7 ? 'Complete' : current ? 'Current' : done > 0 ? 'Started' : 'Later';
+      <div className="roadmap-toolbar">
+        <div>
+          <strong>Roadmap layout</strong>
+          <span>Switch views without losing your selected week.</span>
+        </div>
+        <div className="roadmap-view-toggle" role="group" aria-label="Roadmap layout">
+          <button type="button" aria-pressed={mode === 'list'} onClick={() => setMode('list')}>List</button>
+          <button type="button" aria-pressed={mode === 'chart'} onClick={() => setMode('chart')}>Chart</button>
+        </div>
+      </div>
 
-          return (
-            <li className={current ? 'is-current' : ''} key={week.id}>
-              <span className="roadmap-number">{String(week.number).padStart(2, '0')}</span>
-              <div className="roadmap-main">
-                <div className="roadmap-title-row">
-                  <div>
-                    <h2><a href={`#/week/${week.id}`}>{week.title}</a></h2>
-                    <p>{week.mainProject}: {week.milestone.replace(/^Milestone \d+:\s*/i, '')}</p>
-                  </div>
-                  <span className={`status-label status-label--${status.toLowerCase()}`}>{status}</span>
-                </div>
-                <div className="week-progress" aria-label={`${done} of 7 days complete`} role="progressbar" aria-valuemin={0} aria-valuemax={7} aria-valuenow={done}>
-                  {Array.from({ length: 7 }, (_, index) => <span className={index < done ? 'is-done' : ''} key={index} />)}
-                </div>
-              </div>
-              <a className="row-link" href={`#/week/${week.id}`} aria-label={`Open Week ${week.number}`}>Open</a>
-            </li>
-          );
-        })}
-      </ol>
+      <div className="roadmap-explorer-layout">
+        <div className="roadmap-view" data-view={mode}>
+          {mode === 'list' ? (
+            <RoadmapList
+              manifest={manifest}
+              selectedWeekId={selectedWeekId}
+              currentDayId={currentDayId}
+              completedDayIds={progress.completedDayIds}
+              onSelectWeek={selectWeek}
+            />
+          ) : (
+            <RoadmapChart
+              manifest={manifest}
+              selectedWeekId={selectedWeekId}
+              currentDayId={currentDayId}
+              completedDayIds={progress.completedDayIds}
+              onSelectWeek={selectWeek}
+            />
+          )}
+        </div>
+
+        <RoadmapWeekPreview key={selectedWeekId} manifest={manifest} weekId={selectedWeekId} currentDayId={currentDayId} />
+      </div>
     </main>
   );
 }

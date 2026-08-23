@@ -69,6 +69,16 @@ test.describe('started learner', () => {
       await page.getByRole('link', { name: link, exact: true }).click();
       await expect(page.locator('#main-content')).toBeVisible();
       await expectNoSeriousAccessibilityViolations(page);
+
+      if (link === 'Roadmap') {
+        await expect(page.getByRole('link', { name: /Open Week/i })).toHaveCount(0);
+        await page.getByRole('button', { name: 'Chart', exact: true }).click();
+        await expect(page.getByRole('list', { name: '14-week chart roadmap' })).toBeVisible();
+        await page.getByRole('button', { name: /View Week 2:/ }).click();
+        await expect(page.getByRole('region', { name: 'Week 2 day preview' })).toBeVisible();
+        await expectNoSeriousAccessibilityViolations(page);
+      }
+
       const pageOverflows = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
       expect(pageOverflows, `${link} page has horizontal overflow`).toBe(false);
     }

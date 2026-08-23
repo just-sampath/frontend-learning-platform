@@ -9,8 +9,9 @@ The Today page always opens the first unfinished day. A date change does not ski
 - Three-step onboarding that explains the schedule and completion rule
 - Four-part daily flow: learn, mini project, main project, and review
 - Interactive pass criteria, interview practice, notes, and retrospectives
-- Locked future days with completed-day review
-- Roadmap, project milestone requirements, working guides, and fixture viewer
+- Locked future work with read-only previews for every week and day
+- List and connected-chart roadmap layouts with direct day-plan inspection
+- Project milestone requirements, working guides, and fixture viewer
 - Versioned local progress with JSON export, import, and reset
 - Typed Markdown-to-JSON compiler for any selected set of weeks
 - Unit, integration, accessibility, desktop, and mobile browser tests
@@ -86,6 +87,10 @@ tests/e2e/              Browser, responsive, and accessibility tests
 ```
 
 `DESIGN.md` records the visual and copy constraints used by the interface. `VALIDATION.md` records the tested sample and release checks.
+
+## Roadmap behavior
+
+The Roadmap defaults to a compact list and can switch to a connected chart without losing the selected week. Selecting any week reveals its seven-day plan, including the learning focus, mini project, main-project slice, and interview gate. Future plans can be inspected, but their working pages remain read-only until the learner reaches them.
 
 ## GitHub Pages
 

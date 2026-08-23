@@ -17,6 +17,9 @@ Frontend Fieldbook is a working curriculum reader, not a course marketplace or a
 - Show one of the four daily steps in the reading area at a time.
 - Keep the current week and close-day gates visible on wide screens.
 - Convert the week rail to a horizontal, scrollable list on narrow screens.
+- Keep the list roadmap as the calm default and offer the connected chart as an alternate view.
+- Let learners inspect every day from the Roadmap without weakening completion-based progression.
+- Collapse the chart to one side of its path on narrow screens; do not squeeze alternating nodes.
 - Keep prose between 65 and 75 characters wide where practical.
 - Use rows and dividers for collections. Do not turn every item into a floating card.
 
