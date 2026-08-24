@@ -11,7 +11,7 @@ The Today page always opens the first unfinished day. A date change does not ski
 - Interactive pass criteria, interview practice, notes, and retrospectives
 - Locked future work with read-only previews for every week and day
 - List and connected-chart roadmap layouts with direct day-plan inspection
-- Learning summary with dated activity, current and best streaks, profile details, and SVG export
+- Progress summary with the next day, seven-day week status, current project milestone, activity, streaks, and SVG export
 - Project milestone requirements, working guides, and fixture viewer
 - Versioned local progress with JSON export, import, and reset
 - Typed Markdown-to-JSON compiler for any selected set of weeks

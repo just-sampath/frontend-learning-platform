@@ -82,7 +82,8 @@ test.describe('started learner', () => {
       }
 
       if (link === 'Summary') {
-        await expect(page.getByRole('heading', { name: 'Learning summary' })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Your progress' })).toBeVisible();
+        await expect(page.getByRole('region', { name: 'Your current week' })).toContainText('0 / 7 days complete');
         await expect(page.getByRole('region', { name: 'Completion activity calendar' })).toBeVisible();
       }
 
@@ -102,7 +103,7 @@ test.describe('started learner', () => {
   test('exports a shareable summary SVG', async ({ page }) => {
     await page.getByRole('link', { name: 'Summary', exact: true }).click();
     const downloadPromise = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'Export summary' }).click();
+    await page.getByRole('button', { name: 'Download summary image' }).click();
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toMatch(/^frontend-fieldbook-summary-\d{4}-\d{2}-\d{2}\.svg$/);
   });

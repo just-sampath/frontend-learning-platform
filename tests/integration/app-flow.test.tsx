@@ -173,7 +173,24 @@ describe('beginner flow', () => {
     const user = userEvent.setup();
     renderApp();
 
-    expect(await screen.findByRole('heading', { name: 'Learning summary' })).toBeVisible();
+    expect(await screen.findByRole('heading', { name: 'Your progress' })).toBeVisible();
+    const primaryLinks = within(screen.getByRole('navigation', { name: 'Primary navigation' }))
+      .getAllByRole('link')
+      .map((link) => link.textContent);
+    expect(primaryLinks).toEqual(['Today', 'Roadmap', 'Projects', 'Interview', 'Guides', 'Summary']);
+    expect(screen.getByRole('heading', { name: 'Start with Week 1, Day 1' })).toBeVisible();
+    const currentWeek = screen.getByRole('region', { name: 'Your current week' });
+    expect(within(currentWeek).getByText(/Week 1: Development Setup/)).toBeVisible();
+    expect(within(currentWeek).getByText('0 / 7 days complete')).toBeVisible();
+    expect(within(within(currentWeek).getByRole('list', { name: 'Week 1 progress' })).getAllByRole('listitem')).toHaveLength(7);
+    expect(within(currentWeek).getByRole('link', { name: 'View Week 1 plan' })).toHaveAttribute('href', '#/week/week-01');
+    expect(within(currentWeek).getByRole('link', { name: 'View requirements' })).toHaveAttribute('href', '#/project/week-01');
+    expect(screen.getByText('Project milestones').closest('.summary-metric')).toHaveTextContent('0 / 14');
+    expect(screen.getByText('No completion dates yet')).toBeVisible();
+    const activityHelp = screen.getByText('How activity and streaks work').closest('details');
+    expect(activityHelp).not.toHaveAttribute('open');
+    await user.click(screen.getByText('How activity and streaks work'));
+    expect(activityHelp).toHaveAttribute('open');
     await user.click(screen.getByRole('button', { name: 'Edit profile' }));
     await user.type(screen.getByRole('textbox', { name: 'Name' }), 'Maya Rao');
     const role = screen.getByRole('textbox', { name: 'Target role' });
@@ -187,5 +204,26 @@ describe('beginner flow', () => {
       profile?: { name: string; targetRole: string };
     };
     expect(stored.profile).toEqual({ name: 'Maya Rao', targetRole: 'React developer' });
+  });
+
+  it('shows the final milestone when the curriculum is complete', async () => {
+    const manifest = files.get('manifest.json') as { weeks: Array<{ id: string }> };
+    const completedDayIds = manifest.weeks.flatMap((week) =>
+      Array.from({ length: 7 }, (_, index) => `${week.id}-day-${String(index + 1).padStart(2, '0')}`)
+    );
+    localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify({
+      ...createEmptyProgress(),
+      onboardingComplete: true,
+      completedDayIds
+    }));
+    window.location.hash = '#/summary';
+    renderApp();
+
+    expect(await screen.findByRole('heading', { name: 'Curriculum complete' })).toBeVisible();
+    const currentWeek = screen.getByRole('region', { name: 'Your current week' });
+    expect(within(currentWeek).getByText(/Week 14:/)).toBeVisible();
+    expect(within(currentWeek).getByText('7 / 7 days complete')).toBeVisible();
+    expect(within(currentWeek).getAllByText('Done')).toHaveLength(7);
+    expect(screen.getByText('Project milestones').closest('.summary-metric')).toHaveTextContent('14 / 14');
   });
 });

@@ -20,6 +20,8 @@ Frontend Fieldbook is a working curriculum reader, not a course marketplace or a
 - Keep the list roadmap as the calm default and offer the connected chart as an alternate view.
 - Let learners inspect every day from the Roadmap without weakening completion-based progression.
 - Let the Summary show dated completions and streaks without turning ordinary page visits into activity.
+- Keep Summary last in the primary navigation and put the next unfinished day before historical activity.
+- Show the current seven-day sequence and project milestone together so the learner can connect daily work to the weekly build.
 - Keep the yearly activity calendar inside its own horizontal scroll area on narrow screens.
 - Collapse the chart to one side of its path on narrow screens; do not squeeze alternating nodes.
 - Keep prose between 65 and 75 characters wide where practical.

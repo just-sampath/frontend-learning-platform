@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { ActivityCalendarView } from '../components/activity-calendar';
 import type { Manifest } from '../content/data';
+import { routeHref } from '../navigation/routes';
 import {
   activityCountsFromProgress,
   buildActivityCalendar,
@@ -38,14 +39,6 @@ function dayPosition(dayId: string | null): string {
   return `Week ${Number(match[1])}, Day ${Number(match[2])}`;
 }
 
-function completedWeekCount(manifest: Manifest, completedDayIds: string[]): number {
-  const completed = new Set(completedDayIds);
-  return manifest.weeks.filter((week) =>
-    Array.from({ length: 7 }, (_, index) => `${week.id}-day-${String(index + 1).padStart(2, '0')}`)
-      .every((dayId) => completed.has(dayId))
-  ).length;
-}
-
 function ProfilePanel({
   profile,
   place,
@@ -64,6 +57,7 @@ function ProfilePanel({
   const displayName = profile.name.trim() || 'Frontend learner';
   const displayRole = profile.targetRole.trim() || 'Frontend developer';
   const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+  const position = place === 'Curriculum complete' ? place : `Up next: ${place}`;
 
   const openEditor = () => {
     setDraft(profile);
@@ -86,7 +80,7 @@ function ProfilePanel({
         <div className="profile-copy">
           <h2 id="learner-profile-heading">{displayName}</h2>
           <p>{displayRole}</p>
-          <span>{place}</span>
+          <span>{position}</span>
         </div>
         <div className="profile-progress">
           <div>
@@ -161,9 +155,20 @@ export function SummaryPage({ manifest }: { manifest: Manifest }) {
   const currentDayId = firstIncompleteDayId(manifest, progress);
   const place = dayPosition(currentDayId);
   const questionAttempts = Object.values(progress.questionAttempts).filter((attempt) => attempt.attempted).length;
-  const fullWeeks = completedWeekCount(manifest, progress.completedDayIds);
   const displayName = progress.profile.name.trim() || 'Frontend learner';
   const displayRole = progress.profile.targetRole.trim() || 'Frontend developer';
+  const currentWeek = currentDayId
+    ? manifest.weeks.find((week) => currentDayId.startsWith(week.id))
+    : manifest.weeks[manifest.weeks.length - 1];
+  const currentWeekDayIds = currentWeek
+    ? Array.from({ length: 7 }, (_, index) => `${currentWeek.id}-day-${String(index + 1).padStart(2, '0')}`)
+    : [];
+  const currentWeekCompleted = currentWeekDayIds.filter((dayId) => completedValidDayIds.has(dayId)).length;
+  const currentWeekPercent = Math.round((currentWeekCompleted / 7) * 100);
+  const completedMilestones = manifest.weeks.filter((week) =>
+    Array.from({ length: 7 }, (_, index) => `${week.id}-day-${String(index + 1).padStart(2, '0')}`)
+      .every((dayId) => completedValidDayIds.has(dayId))
+  ).length;
 
   const activity = useMemo(() => {
     const counts = activityCountsFromProgress(
@@ -196,11 +201,12 @@ export function SummaryPage({ manifest }: { manifest: Manifest }) {
   const undatedCompletions = [...new Set(progress.completedDayIds)]
     .filter((dayId) => validDayIds.has(dayId) && !datedDayIds.has(dayId)).length;
 
+  const nextSessionHeading = currentDayId
+    ? `${completed === 0 ? 'Start' : 'Continue'} with ${place}`
+    : 'Curriculum complete';
   const nextSessionText = currentDayId
-    ? activity.streaks.current > 0
-      ? `Your place is ${place}. Keep the next session focused on that day.`
-      : `Resume at ${place}. The sequence stays where you left it, even after a gap.`
-    : 'All curriculum days are closed. Use the roadmap to choose what to review or rebuild.';
+    ? 'This is the first unfinished day. Your place stays here until you mark it complete.'
+    : 'Every curriculum day is complete. Use the roadmap to choose what to review or rebuild.';
 
   const exportSummary = () => {
     const now = new Date();
@@ -211,7 +217,7 @@ export function SummaryPage({ manifest }: { manifest: Manifest }) {
       totalDays: manifest.totals.days,
       currentStreak: activity.streaks.current,
       longestStreak: activity.streaks.longest,
-      activeDays: activity.calendar.activeDaysInRange,
+      activeDays: activity.streaks.activeDays,
       questionAttempts,
       calendar: activity.calendar,
       generatedOn: formatActivityDate(localDateKey(now))
@@ -230,19 +236,9 @@ export function SummaryPage({ manifest }: { manifest: Manifest }) {
   return (
     <main className="wide-page summary-page" id="main-content">
       <header className="summary-heading">
-        <div>
-          <h1>Learning summary</h1>
-          <p>The calendar records a date when you close a curriculum day. Opening a page does not add activity.</p>
-        </div>
-        <div className="summary-heading-actions">
-          <button className="primary-button" type="button" onClick={exportSummary}>Export summary</button>
-          <a className="text-button" href="#/settings">Back up progress</a>
-        </div>
+        <h1>Your progress</h1>
+        <p>See where you stopped and continue from there. The calendar records each date when you mark a curriculum day complete.</p>
       </header>
-
-      {exportNotice ? (
-        <p className="notice notice--success" role="status">SVG summary downloaded. Use the progress backup when you need a file that can be restored.</p>
-      ) : null}
 
       <ProfilePanel
         profile={progress.profile}
@@ -252,57 +248,125 @@ export function SummaryPage({ manifest }: { manifest: Manifest }) {
         onSave={setProfile}
       />
 
+      <section className="next-session" aria-labelledby="next-session-heading">
+        <div>
+          <h2 id="next-session-heading">{nextSessionHeading}</h2>
+          <p>{nextSessionText}</p>
+        </div>
+        <a className="primary-button" href={currentDayId ? '#/today' : '#/roadmap'}>
+          {currentDayId ? `Continue ${place}` : 'Review the roadmap'}
+        </a>
+      </section>
+
       <dl className="summary-metrics">
         <Metric
           label="Current streak"
           value={`${activity.streaks.current} ${activity.streaks.current === 1 ? 'day' : 'days'}`}
-          detail={activity.streaks.current > 0 ? 'Active today or yesterday' : 'Close a day to start'}
+          detail={activity.streaks.current > 0 ? 'Consecutive completion dates' : 'Complete a day to start'}
         >
           <FlameIcon />
         </Metric>
         <Metric
           label="Best streak"
           value={`${activity.streaks.longest} ${activity.streaks.longest === 1 ? 'day' : 'days'}`}
-          detail="Longest run of active dates"
+          detail="Longest run so far"
         />
         <Metric
-          label="Curriculum"
-          value={`${completed} / ${manifest.totals.days}`}
-          detail={`${fullWeeks} full ${fullWeeks === 1 ? 'week' : 'weeks'} closed`}
+          label="Project milestones"
+          value={`${completedMilestones} / ${manifest.totals.weeks}`}
+          detail="Weekly checkpoints completed"
         />
         <Metric
           label="Interview answers"
           value={String(questionAttempts)}
-          detail="Marked answered aloud"
+          detail="Questions answered aloud"
         />
       </dl>
+
+      {currentWeek ? (
+        <section className="current-week-summary" aria-labelledby="current-week-heading">
+          <div className="current-week-heading">
+            <div>
+              <h2 id="current-week-heading">Your current week</h2>
+              <p>Week {currentWeek.number}: {currentWeek.title}</p>
+            </div>
+            <strong>{currentWeekCompleted} / 7 days complete</strong>
+          </div>
+
+          <div className="current-week-layout">
+            <div className="week-day-progress">
+              <div
+                className="week-progress-track"
+                role="progressbar"
+                aria-label={`${currentWeekPercent}% of Week ${currentWeek.number} complete`}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={currentWeekPercent}
+              >
+                <span style={{ width: `${currentWeekPercent}%` }} />
+              </div>
+              <ol aria-label={`Week ${currentWeek.number} progress`}>
+                {currentWeekDayIds.map((dayId, index) => {
+                  const state = completedValidDayIds.has(dayId)
+                    ? 'done'
+                    : dayId === currentDayId
+                      ? 'next'
+                      : 'later';
+                  return (
+                    <li className={`week-day-status week-day-status--${state}`} key={dayId}>
+                      <span aria-hidden="true">{index + 1}</span>
+                      <small aria-hidden="true">{state === 'done' ? 'Done' : state === 'next' ? 'Next' : 'Later'}</small>
+                      <span className="sr-only">Day {index + 1}: {state === 'done' ? 'complete' : state === 'next' ? 'up next' : 'not started'}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+              <a className="text-button" href={routeHref({ page: 'week', weekId: currentWeek.id })}>
+                View Week {currentWeek.number} plan
+              </a>
+            </div>
+
+            <aside className="week-milestone" aria-labelledby="week-milestone-heading">
+              <span>Project milestone</span>
+              <h3 id="week-milestone-heading">{currentWeek.mainProject}</h3>
+              <p>{currentWeek.milestone}</p>
+              <a className="text-button" href={routeHref({ page: 'project', weekId: currentWeek.id })}>
+                View requirements
+              </a>
+            </aside>
+          </div>
+        </section>
+      ) : null}
 
       <section className="activity-section" aria-labelledby="activity-heading">
         <div className="activity-section-heading">
           <div>
-            <h2 id="activity-heading">Completion activity</h2>
-            <p>Each green square marks a date with completed work. A darker square means more curriculum days were closed on that date.</p>
+            <h2 id="activity-heading">Your activity</h2>
+            <p>Each square is one date. Green means you completed at least one curriculum day on that date.</p>
           </div>
           <strong>{activity.calendar.rangeLabel}</strong>
         </div>
+        {activity.calendar.activeDaysInRange === 0 ? (
+          <div className="activity-empty-state">
+            <strong>No completion dates yet</strong>
+            <span>Mark the current curriculum day complete to add your first green square.</span>
+          </div>
+        ) : null}
         <p className="activity-scroll-hint">Scroll sideways to see earlier months.</p>
         <ActivityCalendarView calendar={activity.calendar} />
+        <details className="activity-help">
+          <summary>How activity and streaks work</summary>
+          <div>
+            <p>Only <strong>Mark day complete</strong> adds activity. Opening or reading a page does not. More than one completion on the same date makes the square darker.</p>
+            <p>A streak counts consecutive completion dates. If your last completion was yesterday, the current streak stays available today.</p>
+          </div>
+        </details>
         {undatedCompletions > 0 ? (
           <p className="activity-history-note">{undatedCompletions} earlier {undatedCompletions === 1 ? 'completion is' : 'completions are'} included in course progress without a calendar date. The app will date new completions from now on.</p>
         ) : null}
       </section>
 
       <div className="summary-lower-grid">
-        <section className="next-session" aria-labelledby="next-session-heading">
-          <div>
-            <h2 id="next-session-heading">Next session</h2>
-            <p>{nextSessionText}</p>
-          </div>
-          <a className="primary-button" href={currentDayId ? '#/today' : '#/roadmap'}>
-            {currentDayId ? `Continue ${place}` : 'Review the roadmap'}
-          </a>
-        </section>
-
         <section className="recent-completions" aria-labelledby="recent-completions-heading">
           <h2 id="recent-completions-heading">Recent completions</h2>
           {recentCompletions.length > 0 ? (
@@ -315,8 +379,20 @@ export function SummaryPage({ manifest }: { manifest: Manifest }) {
               ))}
             </ol>
           ) : (
-            <p>Your first dated completion will appear here after you close a day.</p>
+            <p>Completed days will appear here with the date they were finished.</p>
           )}
+        </section>
+
+        <section className="summary-export" aria-labelledby="summary-export-heading">
+          <h2 id="summary-export-heading">Save or share</h2>
+          <p>Download a summary image for sharing. Use a progress backup when you need to move or restore your saved work.</p>
+          <div className="summary-export-actions">
+            <button className="secondary-button" type="button" onClick={exportSummary}>Download summary image</button>
+            <a className="text-button" href="#/settings">Back up progress</a>
+          </div>
+          {exportNotice ? (
+            <p className="notice notice--success" role="status">Summary image downloaded. It cannot restore progress.</p>
+          ) : null}
         </section>
       </div>
     </main>

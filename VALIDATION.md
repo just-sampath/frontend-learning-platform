@@ -41,7 +41,7 @@ The final full-source run found and repaired three input defects before it passe
 ## Automated code checks
 
 - Strict TypeScript project checks passed.
-- Seven Vitest files passed with 42 parser, unit, and integration tests.
+- Seven Vitest files passed with 43 parser, unit, and integration tests.
 - The Vitest workers explicitly disable Node's experimental global Web Storage so JSDOM owns `localStorage` consistently across supported Node versions.
 - The production Vite build passed with React 19.2.7.
 - The Playwright runner discovered all 12 desktop/mobile project cases without configuration or compilation errors.
@@ -50,8 +50,8 @@ Production build sizes from the final build:
 
 | Asset | Raw | Gzip |
 |---|---:|---:|
-| JavaScript | 488.34 kB | 144.63 kB |
-| CSS | 44.42 kB | 9.27 kB |
+| JavaScript | 491.23 kB | 145.33 kB |
+| CSS | 47.65 kB | 9.73 kB |
 | HTML | 0.65 kB | 0.38 kB |
 
 ## Browser checks
@@ -71,10 +71,11 @@ The browser suite covers:
 - Learner profile persistence and backward-compatible progress loading
 - Dated completion activity, current and best streak calculations, and a 52-week calendar
 - Accessible text equivalents for the activity grid
+- Current-week day states, project milestone links, and the completed-curriculum state
 - Shareable SVG summary export and favicon packaging
 - Horizontal page overflow on primary pages
 
-Axe scans run on onboarding, Today, the review stage, both Roadmap layouts, Projects, Interview, Guides, and Settings. The deployment workflow treats any serious or critical finding as a failure.
+Axe scans run on onboarding, Today, the review stage, both Roadmap layouts, Projects, Interview, Guides, Summary, and Settings. The deployment workflow treats any serious or critical finding as a failure.
 
 An additional production-build flow passed at eight explicit CSS viewport sizes:
 
@@ -95,7 +96,7 @@ This pass found and repaired four responsive defects:
 
 - The three-column working layout collapsed too early at common scaled-laptop widths.
 - A daily-map table widened the root page on compact screens instead of staying inside its own scroll container.
-- The five primary destinations did not all fit at the narrowest width.
+- The six primary destinations did not all fit at the narrowest width.
 - Long pages could retain the previous page's vertical position after hash-route navigation.
 
 ## Current interface review
@@ -107,11 +108,13 @@ This pass found and repaired four responsive defects:
 - The interface uses progressive disclosure so only one daily stage is open at a time.
 - Completed days remain available in read-only review mode.
 - The Summary counts only closed curriculum days, keeps undated older completions in the course total without inventing calendar history, and stores new dates in the existing versioned backup.
+- The Summary presents the next unfinished day before statistics and history, explains its activity rules on demand, and keeps export tools at the end of the page.
+- The current-week section shows all seven day states beside the main project and exact milestone, with direct links to the week plan and requirements.
 - The activity calendar uses local dates, visible month and weekday labels, a text equivalent, and local horizontal scrolling on narrow screens.
 - The learner can edit a name and target role, then export a standalone SVG that contains no notes or reflection text.
 - The design has no gradients, glass effects, glow, floating decorative shapes, marketing hero, emoji, or ornamental animation.
 
-The local release gate passed content validation, strict TypeScript, all 42 Vitest checks, Playwright suite discovery, and the production build. The generated SVG summary and favicon were rendered and inspected at full size. A browser executable was not available in this workspace for re-running the updated screenshot matrix, so the GitHub Pages job remains the final browser and Axe gate before deployment.
+The local release gate passed content validation, strict TypeScript, all 43 Vitest checks, Playwright suite discovery, and the production build. The generated SVG summary and favicon were rendered and inspected at full size. A browser executable was not available in this workspace for re-running the updated screenshot matrix, so the GitHub Pages job remains the final browser and Axe gate before deployment.
 
 ## Deployment check
 
